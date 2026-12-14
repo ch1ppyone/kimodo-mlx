@@ -1,16 +1,28 @@
 # Kimodo MLX → Blender
 
-[Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/kimodo_bvh-0.1.1.zip) · [Download a sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-Walk.zip) · [Measurements](../reports/blender/README.md) · [Retargeting](#retargeting)
+[Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/kimodo_bvh-0.1.2.zip) · [Download a sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-Walk.zip) · [Measurements](../reports/blender/README.md) · [Retargeting](#retargeting)
+
+The Blender extension is a separate ZIP. Installing or upgrading `kimodo-mlx` with pip updates the Python tools only.
+
+<p align="center">
+  <img src="images/kimodo-bvh.png" width="720" alt="Kimodo BVH in Blender 5.3 with the right foot in predicted contact at frame 94">
+</p>
 
 ## Try it in Blender
 
-1. Download **kimodo_bvh-0.1.1.zip**. Leave this ZIP intact. In Blender, open **Edit → Preferences → Add-ons**, open the menu at the top right and choose **Install from Disk**. Select the ZIP and enable **Kimodo BVH**. Keep Blender's built-in BioVision Motion Capture importer enabled.
-2. Extract **Kimodo-MLX-0.1.1-Walk.zip** separately. Leave the two BVHs and both JSON files in one directory. The sample requires no Python environment, MLX or model weights.
+1. Download **kimodo_bvh-0.1.2.zip**. Leave this ZIP intact. In Blender, open **Edit → Preferences → Add-ons**, open the menu at the top right and choose **Install from Disk**. Select the ZIP and enable **Kimodo BVH**. Keep Blender's built-in BioVision Motion Capture importer enabled.
+2. Extract **Kimodo-MLX-0.1.2-Walk.zip** separately. Leave the two BVHs and both JSON files in one directory. The sample requires no Python environment, MLX or model weights.
 3. In Object Mode open the 3D Viewport sidebar with **N → Kimodo → Import Kimodo BVH**. Select `walk.bvh` and confirm. **File → Import → Kimodo Motion (.bvh)** opens the same operator. Use an empty 30 fps scene for the first comparison.
-4. Select the imported armature and press Space. The **Kimodo** panel shows the mean and 95th percentile of sliding speed in cm/s for each foot. Use **Go to peak slip** to inspect the end of the fastest contact interval. **Measure in scene** samples the current armature and restores the playhead.
+4. Select the armature, enable **Contact overlay** in the Kimodo sidebar and press Space. The left foot lights up in teal and the right in amber when Kimodo predicts contact. **Go to peak slip** jumps to frame 94 of the original walk at 30 fps. **Measure in scene** checks the current armature and restores the playhead.
 5. For the comparison, import `walk.bvh` again with **Use Foot Lock copy** enabled. This reads the separately prepared `walk.locked.bvh`. Hide one armature at a time to compare the two takes without changing their positions.
 
 The extension targets Blender 5.0+ and was tested with Blender 5.3.0 on macOS. It runs locally and reads files only. It adds a new armature and action on each import. Save your scene before changing its playback rate.
+
+### Read the contact panel
+
+The progress bar reports the nearest source sample. The peak label uses the scene frame, which can be fractional when keeping a different frame rate. **L** and **R** show contact if any marker on that foot is active. **Swing** means all three predictions are off. The table shows mean and 95th percentile sliding speeds in cm/s. **From file** identifies the exported report. **In scene** identifies a fresh measurement.
+
+The overlay starts off. Enable viewport overlays and select the imported armature to see it. Dots mark individual active joints. The ring groups the active markers for each foot. It can sit above or below the floor because it follows the predicted contact positions. The guides disappear outside the clip, add no scene objects and stay out of renders. They do not apply Foot Lock.
 
 ### Timing and units
 

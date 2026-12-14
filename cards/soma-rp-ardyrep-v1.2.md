@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>SOMA RP ArdyRep 1.2 for Apple Silicon</strong><br>
-  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.1.1">Release notes</a> · 77 joints at 30 Hz
+  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.1.2">Release notes</a> · 77 joints at 30 Hz
 </p>
 
 <p align="center">
@@ -65,9 +65,17 @@ python scripts/pure_demo.py --model soma-rp-ardyrep-v1.2 --out outputs/replay --
 
 ## Blender
 
-[Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/kimodo_bvh-0.1.1.zip) · [Watch SOMA RP ArdyRep before and after](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-ArdyRep-Foot-Lock.mp4) · [Import guide](../docs/BLENDER.md)
+[Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/kimodo_bvh-0.1.2.zip) · [Watch SOMA RP ArdyRep before and after](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-ArdyRep-Foot-Lock.mp4) · [Import guide](../docs/BLENDER.md)
 
-Import at scale 0.01 and match 30 fps or keep the current scene rate. To inspect the contact predictions, prepare the NPZ exported by the viewer and keep each BVH next to its JSON report.
+Install the Blender ZIP separately from pip. In 0.1.2, **Contact overlay** shows the active foot markers on the selected rig. Teal marks the left foot and amber marks the right. The sidebar shows the source sample and the peak sliding speed with its scene frame. The overlay displays predictions without changing the motion.
+
+[Try the sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-Walk.zip) · [See the Blender panel](../docs/BLENDER.md#read-the-contact-panel)
+
+<p align="center">
+  <img src="../docs/images/kimodo-bvh.png" width="720" alt="Kimodo BVH in Blender 5.3 with the right foot in predicted contact at frame 94">
+</p>
+
+Import at scale 0.01 and match 30 fps or keep the current scene rate. To inspect your own clip, export an NPZ from the viewer and keep each BVH next to its JSON report.
 
 ```sh
 kimodo-mlx blender outputs/walk.npz --output outputs/walk.bvh --foot-lock

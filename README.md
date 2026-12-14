@@ -72,7 +72,7 @@ Reuse the pipeline to keep weights and repeated prompts in memory. Joint positio
 For the research scripts and locked dependencies, clone the release with Git and use [uv](https://docs.astral.sh/uv/).
 
 ```sh
-git clone --branch v0.1.1 https://github.com/ch1ppyone/kimodo-mlx.git
+git clone --branch v0.1.2 https://github.com/ch1ppyone/kimodo-mlx.git
 cd kimodo-mlx
 uv sync --locked --python 3.12
 source .venv/bin/activate
@@ -81,9 +81,15 @@ kimodo-mlx demo --download
 
 ## Blender
 
-[Install Kimodo BVH](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/kimodo_bvh-0.1.1.zip) · [Sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-Walk.zip) · [Setup and controls](docs/BLENDER.md)
+[Install Kimodo BVH](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/kimodo_bvh-0.1.2.zip) · [Sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-Walk.zip) · [Setup and controls](docs/BLENDER.md)
 
-Import a SOMA77 BVH at scale 0.01 and match its 30 fps timing or keep the current scene rate. The sample includes both versions of a walk and their predicted contacts. Open **N → Kimodo** in the 3D Viewport to inspect sliding and jump to the largest slip. The sample works without model weights.
+**New in 0.1.2** · See predicted foot contacts in the Blender viewport. Open **N → Kimodo**, import `walk.bvh` and turn on **Contact overlay**. Teal marks the left foot and amber marks the right. **Go to peak slip** takes the sample to frame 94 at 30 fps.
+
+<p align="center">
+  <img src="docs/images/kimodo-bvh.png" width="720" alt="Kimodo BVH in Blender 5.3 with the right foot in predicted contact at frame 94">
+</p>
+
+Install the Blender ZIP separately from the Python package. The sample works without model weights. The importer sets scale to 0.01 and can match the BVH at 30 fps or keep the scene rate. The rings show model predictions. They do not detect the floor or change the animation.
 
 To prepare your own comparison, export an NPZ from the viewer and run the following command.
 
@@ -93,7 +99,7 @@ kimodo-mlx blender outputs/walk.npz --output outputs/walk.bvh --foot-lock
 
 The original BVH and its contact report stay separate from the optional `walk.locked.bvh` copy. Across ten clips the mean speed during predicted contact fell from **4.93 to 2.27 cm/s** with equal weight per clip. Foot Lock runs after generation and is disabled by default.
 
-**Watch the comparisons** · [SOMA RP, 20 s](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-SOMA-RP-Foot-Lock.mp4) · [ArdyRep, 20 s](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-ArdyRep-Foot-Lock.mp4) · [Per-clip results and limitations](reports/blender/README.md)
+**Watch the comparisons** · [SOMA RP, 20 s](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-SOMA-RP-Foot-Lock.mp4) · [ArdyRep, 20 s](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-ArdyRep-Foot-Lock.mp4) · [Per-clip results and limitations](reports/blender/README.md)
 
 ## Choose a checkpoint
 

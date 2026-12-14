@@ -9,7 +9,30 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
+from . import overlay
 from .report import measure, read_take
+
+
+def active_take(context):
+    """Distinguish a bare BVH from a selection unrelated to Kimodo."""
+    arm = context.active_object
+    if not arm or arm.type != "ARMATURE" or "kimodo_report" not in arm:
+        return None, None
+    try:
+        if not (arm["kimodo_rate"] > 0 and arm["kimodo_frames"] >= 2):
+            return None, None
+        report = json.loads(arm["kimodo_report"])
+        if report is None:
+            return arm, None
+        if (
+            report["schema"] != "kimodo.contacts.v1"
+            or report["frames"] != arm["kimodo_frames"]
+            or len(report["foot_contacts"]) != report["frames"]
+        ):
+            return arm, None
+    except (KeyError, ValueError, TypeError):
+        return None, None
+    return arm, report
 
 
 def prepare_action(arm, ratio):
@@ -119,8 +142,7 @@ class KIMODO_OT_check(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        arm = context.active_object
-        return arm and arm.type == "ARMATURE" and arm.get("kimodo_report", "null") != "null"
+        return active_take(context)[1] is not None
 
     def execute(self, context):
         scene = context.scene
@@ -148,13 +170,13 @@ class KIMODO_OT_check(bpy.types.Operator):
 class KIMODO_OT_peak(bpy.types.Operator):
     bl_idname = "kimodo.peak"
     bl_label = "Go to peak slip"
+    bl_description = "Jump to the end of the fastest interval in predicted contact"
     bl_options = {"UNDO"}  # noqa: RUF012
 
     @classmethod
     def poll(cls, context):
-        if not KIMODO_OT_check.poll(context):
-            return False
-        return json.loads(context.active_object["kimodo_report"])["sliding"]["all"]["pairs"] > 0
+        _, report = active_take(context)
+        return report is not None and report["sliding"]["all"]["pairs"] > 0
 
     def execute(self, context):
         arm = context.active_object
@@ -171,34 +193,85 @@ class KIMODO_PT_motion(bpy.types.Panel):
     bl_region_type = "UI"
     bl_category = "Kimodo"
 
+    def draw_header(self, context):
+        self.layout.label(text="", icon="ARMATURE_DATA")
+
     def draw(self, context):
         ui = self.layout
-        ui.operator("kimodo.import_bvh", icon="IMPORT")
-        arm = context.active_object
-        if not arm or "kimodo_report" not in arm:
+        action = ui.row()
+        action.scale_y = 1.35
+        action.operator("kimodo.import_bvh", icon="IMPORT")
+        arm, report = active_take(context)
+        if not arm:
+            ui.label(text="SOMA77   ·   30 Hz   ·   0.01 scale", icon="INFO")
             return
-        ui.label(text=f"{arm['kimodo_frames']} samples   •   30 Hz   •   0.01")
-        report = json.loads(arm["kimodo_report"])
+
+        ui.separator(factor=0.45)
+        take = ui.box()
+        row = take.row(align=True)
+        row.label(text=arm.name, icon="ACTION")
+        rate = arm["kimodo_rate"]
+        row.label(text=f"{rate:.5g} fps")
+        count = arm["kimodo_frames"]
+        index = overlay.sample_at(context.scene.frame_current_final, rate, count)
+        if index is None:
+            take.label(text=f"Outside clip   ·   {count} samples")
+        else:
+            take.progress(factor=index / (count - 1), text=f"Sample {index + 1} / {count}")
+
         if not report:
             ui.label(text="Contact data unavailable", icon="INFO")
+            ui.label(text="Check the matching .contacts.json")
             return
-        ui.label(text="Foot Lock" if report["mode"] == "locked" else "Source motion", icon="ARMATURE_DATA")
-        ui.label(text="Scene slip · cm/s" if report.get("measured") else "Exported slip · cm/s")
-        row = ui.row()
-        for text in ["Foot", "Mean", "P95"]:
-            row.label(text=text)
+        locked = report["mode"] == "locked"
+        row = take.row()
+        row.label(text="Foot Lock" if locked else "Original", icon="LOCKED" if locked else "ANIM")
+        row.label(
+            text="In scene" if report.get("measured") else "From file",
+            icon="SCENE_DATA" if report.get("measured") else "FILE",
+        )
+
+        contacts = ui.box()
+        toggle = contacts.row()
+        toggle.scale_y = 1.15
+        toggle.prop(
+            context.window_manager, "kimodo_guides", text="Contact overlay", toggle=True, icon="OVERLAY"
+        )
+        row = contacts.row()
+        flags = report["foot_contacts"][index] if index is not None else None
+        for i, side in enumerate(("L", "R")):
+            contact = flags and any(flags[i * 3 : i * 3 + 3])
+            state = ("Contact" if contact else "Swing") if flags is not None else "—"
+            row.label(text=f"{side}  ·  {state}", icon="RADIOBUT_ON" if contact else "RADIOBUT_OFF")
+
+        slip = ui.box()
+        slip.label(text="Foot sliding   ·   cm/s", icon="GRAPH")
+        heads = slip.row()
+        heads.active = False
+        for text in ("Foot", "Mean", "P95"):
+            heads.label(text=text)
         for key in ("left", "right", "all"):
             data = report["sliding"][key]
-            row = ui.row()
+            if key == "all":
+                slip.separator(type="LINE")
+            row = slip.row()
             row.label(text=key.title())
             for metric in ("mean_cm_s", "p95_cm_s"):
-                row.label(text=f"{data[metric]:.2f}" if data["pairs"] else "N/A")
+                row.label(text=f"{data[metric]:.2f}" if data["pairs"] else "—")
+
         total = report["sliding"]["all"]
         if total["pairs"]:
-            ui.label(text=f"{total['pairs']} contact intervals")
-            ui.operator("kimodo.peak", icon="TIME")
+            peak = 1 + total["peak_frame"] * rate / 30
+            frame = f"{peak:.2f}".rstrip("0").rstrip(".")
+            line = slip.row()
+            line.active = False
+            line.label(text=f"{total['pairs']} contact intervals")
+            ui.label(text=f"Peak  {total['peak_cm_s']:.2f} cm/s  ·  F{frame}", icon="KEYFRAME_HLT")
+            jump = ui.row()
+            jump.scale_y = 1.25
+            jump.operator("kimodo.peak", icon="TIME")
         else:
-            ui.label(text="No sustained contact")
+            ui.label(text="No sustained contact", icon="INFO")
         ui.operator("kimodo.check_feet", icon="FILE_REFRESH")
 
 
@@ -209,13 +282,35 @@ def menu(self, context):
 CLASSES = (KIMODO_OT_import_bvh, KIMODO_OT_check, KIMODO_OT_peak, KIMODO_PT_motion)
 
 
+_handler = None
+
+
 def register():
+    global _handler
     for cls in CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.TOPBAR_MT_file_import.append(menu)
+    bpy.types.WindowManager.kimodo_guides = BoolProperty(
+        name="Contact overlay",
+        description="Show predicted contact markers on the active rig. Left in teal, right in amber",
+        default=False,
+        options={"SKIP_SAVE"},
+    )
+    if not bpy.app.background:
+        _handler = bpy.types.SpaceView3D.draw_handler_add(
+            overlay.draw, (active_take,), "WINDOW", "POST_PIXEL"
+        )
 
 
 def unregister():
+    global _handler
+    if _handler is not None:
+        bpy.types.SpaceView3D.draw_handler_remove(_handler, "WINDOW")
+        _handler = None
+    # Removing an RNA property alone leaves its value alive across add-on reloads.
+    if manager := getattr(bpy.context, "window_manager", None):
+        manager.property_unset("kimodo_guides")
+    del bpy.types.WindowManager.kimodo_guides
     bpy.types.TOPBAR_MT_file_import.remove(menu)
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)

@@ -116,7 +116,7 @@ def main():
     soma = Soma("models")
     for model, table in json.loads((folder / "sliding.json").read_text()).items():
         name = "ArdyRep" if "ardyrep" in model else "SOMA-RP"
-        video = folder / f"Kimodo-MLX-0.1.1-{name}-Foot-Lock.mp4"
+        video = folder / f"Kimodo-MLX-0.1.2-{name}-Foot-Lock.mp4"
         cmd = [
             "ffmpeg",
             "-v",

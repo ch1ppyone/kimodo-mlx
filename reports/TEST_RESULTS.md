@@ -1,5 +1,13 @@
 # Validation results
 
+## 0.1.2
+
+14 December 2026 · Apple M4 Max, 48 GiB · Blender 5.3.0
+
+All **36 tests** passed with both checkpoints and the text encoder available. The [Blender regression suite](../scripts/check_blender.py) reproduced the [24 recorded imports](blender/roundtrip.json) byte for byte, with a maximum joint error below 0.0126 mm. It also checked a bare BVH, invalid contact reports, nearest sample lookup at fractional frame rates, clip boundaries and reloading the extension.
+
+We installed the release ZIP in an isolated profile, imported the sample, jumped to frame 94 and checked the right foot overlay and toggle reset. The inference code, weights, exporter and correction pass are unchanged. Motion metrics below come from the earlier studies.
+
 ## 0.1.1
 
 14 December 2026 · Apple M4 Max, 48 GiB · Blender 5.3.0

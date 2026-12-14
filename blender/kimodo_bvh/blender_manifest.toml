@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "kimodo_bvh"
-version = "0.1.1"
+version = "0.1.2"
 name = "Kimodo BVH"
 tagline = "Import SOMA motion at the right scale and inspect foot contacts"
 maintainer = "ch1ppyone"

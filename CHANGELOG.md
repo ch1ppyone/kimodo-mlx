@@ -1,5 +1,12 @@
 # Changes
 
+## 0.1.2 · 14 December 2026 · Blender Contact Overlay
+
+- Inspect predicted contact markers for the active armature in the viewport. The optional guides disappear outside the clip and respect the viewport overlay switch.
+- Track the nearest source sample, left and right foot states, peak speed and scene frame in the redesigned Kimodo sidebar. The panel distinguishes exported and remeasured values.
+- Clear the overlay handler and its toggle when unloading the extension. Test fractional frame rates, clip boundaries and reloading.
+- Install the Blender ZIP separately. The Python release keeps the same models, inference, CLI, export formats and Foot Lock behavior as 0.1.1.
+
 ## 0.1.1 · 14 December 2026 · Blender Integration Update
 
 - Add [Kimodo BVH for Blender](docs/BLENDER.md) with centimetre conversion, 30 fps sync and a mode that preserves scene timing.

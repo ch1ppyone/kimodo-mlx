@@ -1,6 +1,6 @@
 # Foot sliding before retargeting
 
-[Watch SOMA RP](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-SOMA-RP-Foot-Lock.mp4) · [Watch ArdyRep](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-ArdyRep-Foot-Lock.mp4) · [Try the Blender extension](../../docs/BLENDER.md) · [Per-foot data and prompts](sliding.json)
+[Watch SOMA RP](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-SOMA-RP-Foot-Lock.mp4) · [Watch ArdyRep](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-ArdyRep-Foot-Lock.mp4) · [Try the Blender extension](../../docs/BLENDER.md) · [Per-foot data and prompts](sliding.json)
 
 Across ten clips, the mean horizontal speed of markers in predicted contact fell from **4.93 to 2.27 cm/s** with optional Foot Lock. Each clip contributes equally. The existing native solver reached **3.38 cm/s** on the same inputs. These are measurements of postprocessing on one Mac. The [inference agreement study](../STUDY.md) uses uncorrected motion.
 
@@ -49,7 +49,7 @@ python scripts/blender_study.py
 python scripts/compare_feet.py outputs/blender
 mkdir -p dist
 blender --command extension build --source-dir blender/kimodo_bvh --output-dir dist
-blender --background --factory-startup --python-exit-code 1 --python scripts/check_blender.py -- "$PWD/outputs/blender" "$PWD/dist/kimodo_bvh-0.1.1.zip"
+blender --background --factory-startup --python-exit-code 1 --python scripts/check_blender.py -- "$PWD/outputs/blender" "$PWD/dist/kimodo_bvh-0.1.2.zip"
 blender --background --factory-startup --python-exit-code 1 --python scripts/probe_rigify.py -- "$PWD/outputs/blender"
 ~~~
 

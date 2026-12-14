@@ -70,6 +70,14 @@ def run(folder, addon):
     rows = []
     addon.register()
     try:
+        assert not bpy.context.window_manager.kimodo_guides
+        for rate in (24, 24 / 1.001, 30, 60):
+            at = addon.overlay.sample_at
+            assert at(0, rate, 150) is None
+            assert at(1, rate, 150) == 0
+            assert at(1 + 93 * rate / 30, rate, 150) == 93
+            assert at(1 + 149 * rate / 30, rate, 150) == 149
+            assert at(1 + 150 * rate / 30, rate, 150) is None
         for path in sorted(folder.glob("soma-*/*.bvh")):
             if not path.stem.endswith(".locked"):
                 for locked in (False, True):
@@ -115,13 +123,30 @@ def run(folder, addon):
         )
     finally:
         addon.unregister()
+        assert not hasattr(bpy.types.WindowManager, "kimodo_guides")
+    addon.register()
+    try:
+        bpy.context.window_manager.kimodo_guides = True
+    finally:
+        addon.unregister()
+    addon.register()
+    try:
+        assert not bpy.context.window_manager.kimodo_guides
+    finally:
+        addon.unregister()
 
 
 if __name__ == "__main__":
     bench, archive = map(Path, sys.argv[sys.argv.index("--") + 1 :])
     with tempfile.TemporaryDirectory() as tmp:
         with zipfile.ZipFile(archive) as z:
-            assert set(z.namelist()) == {"__init__.py", "report.py", "blender_manifest.toml", "LICENSE.txt"}
+            assert set(z.namelist()) == {
+                "__init__.py",
+                "overlay.py",
+                "report.py",
+                "blender_manifest.toml",
+                "LICENSE.txt",
+            }
             z.extractall(Path(tmp) / "kimodo_bvh")
         sys.path.insert(0, tmp)
         run(bench, importlib.import_module("kimodo_bvh"))

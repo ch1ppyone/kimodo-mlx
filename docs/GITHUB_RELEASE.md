@@ -10,6 +10,20 @@ Download [Kimodo BVH](https://github.com/ch1ppyone/kimodo-mlx/releases/download/
 
 [Installation and timing](BLENDER.md) · [Videos and measurements](../reports/blender/README.md) · [Retargeting notes](BLENDER.md#retargeting)
 
+## Install from PyPI
+
+On an Apple Silicon Mac with Metal, start in an empty directory. This example uses Python 3.12. If you have Python 3.13, use `python3.13` on the first line. Review the [component terms](../ATTRIBUTION.md) before downloading the model files (about 17.5 GB).
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install kimodo-mlx==0.1.1
+kimodo-mlx diagnose
+kimodo-mlx demo --download
+```
+
+The [PyPI release](https://pypi.org/project/kimodo-mlx/0.1.1/) contains the same wheel and source archive as GitHub. For later runs, activate the environment and run `kimodo-mlx demo` from the same directory.
+
 ## Install the wheel
 
 Use a native Apple Silicon terminal with Metal, [uv](https://docs.astral.sh/uv/) and an authenticated GitHub CLI with access to the repository. Start in an empty directory. Review the [component terms](../ATTRIBUTION.md) before downloading model files. Allow about 17.5 GB for both checkpoints and the encoder, in addition to the environment and download cache.
@@ -27,7 +41,7 @@ kimodo-mlx demo --download
 
 Expect `0.1.1`, Metal enabled and two 90-frame jumps in `outputs/demo.html`. Omit `--download` to work offline after setup. Run `kimodo-mlx demo --stream-encoder` for lower peak memory. A new prompt takes longer to encode in this mode.
 
-To review the code, rerun the tests or rebuild with the locked dependencies, use the [tagged source checkout](../README.md#quick-start). The Python source distribution includes the portable tests. The full Git checkout also includes the research scripts, GIFs and reference reports.
+To review the code, rerun the tests or rebuild with the locked dependencies, use the [tagged source checkout](../README.md#install-from-source). The Python source distribution includes the portable tests. The full Git checkout also includes the research scripts, GIFs and reference reports.
 
 ## Support scope
 

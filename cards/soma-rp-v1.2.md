@@ -4,7 +4,11 @@
 
 <p align="center">
   <strong>SOMA RP 1.2 for Apple Silicon</strong><br>
-  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.1.1">MLX port v0.1.1</a> · 77 joints at 30 Hz
+  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.1.1">Release notes</a> · 77 joints at 30 Hz
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/kimodo-mlx/"><img src="https://img.shields.io/pypi/v/kimodo-mlx.svg?label=PyPI&amp;logo=pypi&amp;logoColor=white&amp;color=3775A9" alt="Kimodo MLX on PyPI"></a>
 </p>
 
 <p align="center">
@@ -37,19 +41,23 @@ Both views show the same generated motion. The renderer draws 30 joints from the
 
 ## Quick start
 
-This card provides examples and measurements. The weights download separately from the original sources. Review the [component terms](../ATTRIBUTION.md) before setup.
-
-Use an Apple Silicon Mac with Metal, [uv](https://docs.astral.sh/uv/) and access to the source repository. Allow about 17 GB for this checkpoint and the text encoder.
+Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. In a virtual environment, install [Kimodo MLX from PyPI](https://pypi.org/project/kimodo-mlx/).
 
 ```sh
-git clone --branch v0.1.1 https://github.com/ch1ppyone/kimodo-mlx.git
-cd kimodo-mlx
-uv sync --locked --python 3.12
-source .venv/bin/activate
+python -m pip install kimodo-mlx
+```
+
+Review the [NVIDIA and Meta terms](../ATTRIBUTION.md) before the first run. The demo downloads this checkpoint and the text encoder from their original sources (about **17 GB**).
+
+```sh
 kimodo-mlx demo --model soma-rp-v1.2 --download
 ```
 
-The offline viewer opens the jump and lets you export all 77 joints as BVH, NPZ or JSON. Omit `--download` on subsequent runs. To check the five examples against the recorded motion hashes, run the following command from the same checkout.
+The viewer opens the jump in `outputs/demo.html`. Export all 77 joints as BVH, NPZ or JSON. To run offline, repeat the command from the same directory without `--download`.
+
+### Reproduce the five examples
+
+The verification script is part of the [source checkout](../README.md#install-from-source). Run it from the repository root with this checkpoint and the encoder in `models/`.
 
 ```sh
 python scripts/pure_demo.py --model soma-rp-v1.2 --out outputs/replay --check

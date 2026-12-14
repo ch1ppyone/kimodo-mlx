@@ -4,7 +4,11 @@
 
 <p align="center">
   <strong>3D human motion from text on Apple Silicon</strong><br>
-  Kimodo 1.2 · SOMA77 · 30 Hz · <a href="docs/GITHUB_RELEASE.md">v0.1.1</a>
+  Kimodo 1.2 · SOMA77 · 30 Hz · <a href="docs/GITHUB_RELEASE.md">Release notes</a>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/kimodo-mlx/"><img src="https://img.shields.io/pypi/v/kimodo-mlx.svg?label=PyPI&amp;logo=pypi&amp;logoColor=white&amp;color=3775A9" alt="Kimodo MLX on PyPI"></a>
 </p>
 
 <p align="center">
@@ -30,19 +34,23 @@ Both views show the same Kimodo generation. The GIF plots 30 joints from the 77-
 
 ## Quick start
 
-Use an Apple Silicon Mac with Metal and [uv](https://docs.astral.sh/uv/). Review the [NVIDIA and Meta terms](ATTRIBUTION.md) before downloading. The two checkpoints and text encoder require about **17.5 GB** of disk space. Weights are distributed separately.
+Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. In a virtual environment, install [Kimodo MLX from PyPI](https://pypi.org/project/kimodo-mlx/).
 
 ```sh
-git clone --branch v0.1.1 https://github.com/ch1ppyone/kimodo-mlx.git
-cd kimodo-mlx
-uv sync --locked --python 3.12
-source .venv/bin/activate
+python -m pip install kimodo-mlx
+```
+
+Review the [NVIDIA and Meta terms](ATTRIBUTION.md) before downloading the weights. The first run downloads and verifies both checkpoints and the text encoder (about **17.5 GB**).
+
+```sh
 kimodo-mlx demo --download
 ```
 
-For the packaged CLI, see the [wheel installation instructions](docs/GITHUB_RELEASE.md#install-the-wheel). The first run downloads and verifies the required files, generates the jump with both models and opens `outputs/demo.html`. Drag to rotate, press Space to play and use the arrow keys to step through frames. Switch checkpoints at the same instant to compare their motion. [Viewer controls and export](docs/USAGE.md#interactive-viewer)
+The demo generates the jump with both models and opens `outputs/demo.html`. Drag to rotate, press Space to play and use the arrow keys to step through frames. Switch checkpoints at the same instant to compare their motion. [Viewer controls and export](docs/USAGE.md#interactive-viewer)
 
-After setup, run `kimodo-mlx demo` offline. Add `--stream-encoder` to reduce peak memory or `--encoder fp32` for higher precision text encoding. The gallery uses the default BF16 encoder.
+Run `kimodo-mlx demo` from the same directory to work offline. Add `--stream-encoder` to reduce peak memory or `--encoder fp32` for higher precision text encoding. The gallery uses the default BF16 encoder.
+
+[Set up a virtual environment](docs/GITHUB_RELEASE.md#install-from-pypi) · [Install from source](#install-from-source) · [Verify the release wheel](docs/GITHUB_RELEASE.md#install-the-wheel)
 
 ### Generate a clip in Python
 
@@ -58,6 +66,18 @@ pipe.save(clip, "outputs/jump.bvh")
 Reuse the pipeline to keep weights and repeated prompts in memory. Joint positions use metres with Y up. The viewer displays the skeleton and exports all 77 joints.
 
 [Python export examples](examples/walk.py) · [Path constraints](examples/path.json) · [CLI reference](docs/USAGE.md)
+
+### Install from source
+
+For the research scripts and locked dependencies, clone the release with Git and use [uv](https://docs.astral.sh/uv/).
+
+```sh
+git clone --branch v0.1.1 https://github.com/ch1ppyone/kimodo-mlx.git
+cd kimodo-mlx
+uv sync --locked --python 3.12
+source .venv/bin/activate
+kimodo-mlx demo --download
+```
 
 ## Blender
 

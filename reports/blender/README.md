@@ -40,7 +40,7 @@ The [Rigify Basic Human probe](rigify.json) transferred 23 FK bones on both 150-
 
 ## Reproduce
 
-Use the [source checkout](../../README.md#quick-start) with both checkpoints, the [native solver](../../docs/USAGE.md) for the third baseline, FFmpeg and Blender 5.3 with Rigify available. Run from the repository root. Set `blender` to the Blender executable on your system.
+Use the [source checkout](../../README.md#install-from-source) with both checkpoints, the [native solver](../../docs/USAGE.md) for the third baseline, FFmpeg and Blender 5.3 with Rigify available. Run from the repository root. Set `blender` to the Blender executable on your system.
 
 ~~~sh
 bash scripts/build_correction.sh

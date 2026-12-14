@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kimodo-mlx"
+version = "0.1.1"
+description = "Local NVIDIA Kimodo SOMA 1.2 inference on Apple Silicon"
+readme = "docs/PACKAGE.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE*", "NOTICE","ATTRIBUTION.md"]
+dependencies = ["mlx==0.32.5","numpy>=2.1","scipy>=1.14","pillow>=11","tokenizers>=0.22","gguf>=0.17","huggingface-hub>=1.0","pyyaml>=6","safetensors>=0.5"]
+
+[project.scripts]
+kimodo-mlx = "kimodo_mlx.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "build", "pybind11", "setuptools==84.2.1", "wheel"]
+
+[tool.setuptools]
+packages = ["kimodo_mlx"]
+[tool.setuptools.package-data]
+kimodo_mlx = ["assets.json", "viewer.html"]
+[tool.pytest.ini_options]
+testpaths=["tests"]
+markers=["weights: local verified model assets required"]
+[tool.ruff]
+line-length = 108
+
+[project.urls]
+Repository = "https://github.com/ch1ppyone/kimodo-mlx"
+Documentation = "https://github.com/ch1ppyone/kimodo-mlx/blob/main/docs/USAGE.md"
+Issues = "https://github.com/ch1ppyone/kimodo-mlx/issues"
+Changelog = "https://github.com/ch1ppyone/kimodo-mlx/blob/main/CHANGELOG.md"

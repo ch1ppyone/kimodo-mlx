@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.13.10"
+          enable-cache: false
+      - name: Install locked CPU test dependencies
+        run: uv sync --locked --python 3.12 --no-install-package mlx --no-install-package mlx-metal
+      - name: Lint and test portable code
+        run: |
+          source .venv/bin/activate
+          ruff check .
+          ruff format --check kimodo_mlx scripts tests benchmarks examples blender
+          python -m pytest -q -m 'not weights'
+      - name: Check media and sampling settings
+        run: .venv/bin/python scripts/check_media.py
+      - name: Recompute study summaries and check motion fingerprints
+        run: .venv/bin/python benchmarks/check_study.py
+      - name: Build and verify distributions
+        run: |
+          .venv/bin/python -m build --no-isolation
+          .venv/bin/python scripts/check_dist.py dist
+          source_root="$(mktemp -d)"
+          tar -xzf dist/kimodo_mlx-*.tar.gz -C "$source_root"
+          python_bin="$PWD/.venv/bin/python"
+          cd "$source_root"/kimodo_mlx-*
+          "$python_bin" -m pytest -q -m 'not weights'

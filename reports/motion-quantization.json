@@ -1,0 +1,90 @@
+{
+  "soma-rp-v1.2": {
+    "fp32": {
+      "packed_matrices": 0,
+      "weight_bytes": 1133127108,
+      "fp32_load_s": 0.4779867909383029,
+      "packing_s": 2.5041867047548294e-05,
+      "samples_s": [
+        0.985912375152111,
+        0.9636884580831975,
+        0.9812846670392901
+      ],
+      "peak_sampling_bytes": 1635071632,
+      "mean_joint_mm": 0.0,
+      "max_joint_mm": 0.0
+    },
+    "int8": {
+      "packed_matrices": 128,
+      "weight_bytes": 361375172,
+      "fp32_load_s": 0.5086767498869449,
+      "packing_s": 0.033164416905492544,
+      "samples_s": [
+        1.2519050410483032,
+        1.1635809999424964,
+        1.162816165946424
+      ],
+      "peak_sampling_bytes": 805220572,
+      "mean_joint_mm": 6.038152694702148,
+      "max_joint_mm": 10.448121070861816
+    },
+    "int4": {
+      "packed_matrices": 128,
+      "weight_bytes": 227157444,
+      "fp32_load_s": 0.5188535419292748,
+      "packing_s": 0.054217749973759055,
+      "samples_s": [
+        1.1612995842006058,
+        1.1177757079713047,
+        1.1169034589547664
+      ],
+      "peak_sampling_bytes": 671002844,
+      "mean_joint_mm": 93.03986358642578,
+      "max_joint_mm": 262.6570739746094
+    }
+  },
+  "soma-rp-ardyrep-v1.2": {
+    "fp32": {
+      "packed_matrices": 0,
+      "weight_bytes": 1133065656,
+      "fp32_load_s": 0.475704540964216,
+      "packing_s": 2.02918890863657e-05,
+      "samples_s": [
+        0.9866153339389712,
+        0.9773165830411017,
+        0.9920954999979585
+      ],
+      "peak_sampling_bytes": 1635006096,
+      "mean_joint_mm": 0.0,
+      "max_joint_mm": 0.0
+    },
+    "int8": {
+      "packed_matrices": 128,
+      "weight_bytes": 361313720,
+      "fp32_load_s": 0.5822874591685832,
+      "packing_s": 0.049479000037536025,
+      "samples_s": [
+        1.0223004589788616,
+        1.1053585831541568,
+        1.1337649589404464
+      ],
+      "peak_sampling_bytes": 805155036,
+      "mean_joint_mm": 7.791214942932129,
+      "max_joint_mm": 17.412609100341797
+    },
+    "int4": {
+      "packed_matrices": 128,
+      "weight_bytes": 227095992,
+      "fp32_load_s": 0.5966183331329376,
+      "packing_s": 0.05503962514922023,
+      "samples_s": [
+        1.0260113338008523,
+        1.10062470799312,
+        1.1578618329949677
+      ],
+      "peak_sampling_bytes": 670937308,
+      "mean_joint_mm": 181.8415069580078,
+      "max_joint_mm": 440.5867919921875
+    }
+  }
+}

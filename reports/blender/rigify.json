@@ -1,0 +1,42 @@
+{
+  "blender": "5.3.0",
+  "map": {
+    "spine": "Hips",
+    "spine.001": "Spine1",
+    "spine.002": "Spine2",
+    "spine.003": "Chest",
+    "spine.004": "Neck1",
+    "spine.005": "Neck2",
+    "spine.006": "Head",
+    "thigh.L": "LeftLeg",
+    "shin.L": "LeftShin",
+    "foot.L": "LeftFoot",
+    "toe.L": "LeftToeBase",
+    "shoulder.L": "LeftShoulder",
+    "upper_arm.L": "LeftArm",
+    "forearm.L": "LeftForeArm",
+    "hand.L": "LeftHand",
+    "thigh.R": "RightLeg",
+    "shin.R": "RightShin",
+    "foot.R": "RightFoot",
+    "toe.R": "RightToeBase",
+    "shoulder.R": "RightShoulder",
+    "upper_arm.R": "RightArm",
+    "forearm.R": "RightForeArm",
+    "hand.R": "RightHand"
+  },
+  "cases": [
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "frames": 150,
+      "leg_ratio": 1.1582009434332083,
+      "max_rotation_delta_deg": 4.182741615569929e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "frames": 150,
+      "leg_ratio": 1.1582011855795706,
+      "max_rotation_delta_deg": 5.8769457127313846e-05
+    }
+  ]
+}

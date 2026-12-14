@@ -1,0 +1,20 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.11",
+  "version": "0.1.0rc1",
+  "torch_installed": false,
+  "correction": false,
+  "metal": true,
+  "mlx": "0.32.5",
+  "default": "Device(gpu, 0)",
+  "device": {
+    "device_name": "Apple M4 Max",
+    "max_recommended_working_set_size": 40200896512,
+    "memory_size": 51539607552,
+    "architecture": "applegpu_g16s",
+    "max_buffer_length": 30150672384,
+    "resource_limit": 499000
+  },
+  "smoke_sum": 45
+}

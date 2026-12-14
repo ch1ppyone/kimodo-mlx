@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+id = "kimodo_bvh"
+version = "0.1.1"
+name = "Kimodo BVH"
+tagline = "Import SOMA motion at the right scale and inspect foot contacts"
+maintainer = "ch1ppyone"
+type = "add-on"
+website = "https://github.com/ch1ppyone/kimodo-mlx/blob/main/docs/BLENDER.md"
+tags = ["Import-Export", "Animation"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read the selected BVH and its adjacent Kimodo contact report"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.zip"]

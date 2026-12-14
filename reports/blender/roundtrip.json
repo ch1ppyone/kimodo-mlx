@@ -1,0 +1,221 @@
+{
+  "blender": "5.3.0",
+  "imports": [
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "dance",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.0008441215180318681,
+      "max_mean_slip_error_cm_s": 1.4771973914307068e-05
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "dance",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.0015584541699457265,
+      "max_mean_slip_error_cm_s": 7.83780290802838e-06
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "jump",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 90,
+      "max_joint_error_mm": 0.00621319457556628,
+      "max_mean_slip_error_cm_s": 0.00018298059575450054
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "jump",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 90,
+      "max_joint_error_mm": 0.00621319457556628,
+      "max_mean_slip_error_cm_s": 1.2404516902542184e-05
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "run",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.012509968565442621,
+      "max_mean_slip_error_cm_s": 0.0003830130379807173
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "run",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.012509968565442621,
+      "max_mean_slip_error_cm_s": 0.00020761396653590225
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "stop",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.009563713382401152,
+      "max_mean_slip_error_cm_s": 5.85334102400914e-05
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "stop",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.009563713382401152,
+      "max_mean_slip_error_cm_s": 0.00011077656836144811
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "walk",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 150,
+      "max_joint_error_mm": 0.0076751251135203724,
+      "max_mean_slip_error_cm_s": 5.1437022914768704e-05
+    },
+    {
+      "model": "soma-rp-ardyrep-v1.2",
+      "clip": "walk",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 150,
+      "max_joint_error_mm": 0.0076751251135203724,
+      "max_mean_slip_error_cm_s": 6.556399595791795e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "dance",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.0009123311237425191,
+      "max_mean_slip_error_cm_s": 2.8603026239082396e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "dance",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.0013417511033603552,
+      "max_mean_slip_error_cm_s": 1.2091709750805535e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "jump",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 90,
+      "max_joint_error_mm": 0.00859476708300256,
+      "max_mean_slip_error_cm_s": 5.6621048990734835e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "jump",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 90,
+      "max_joint_error_mm": 0.00859476708300256,
+      "max_mean_slip_error_cm_s": 0.00016241869283728505
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "run",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.01246749088128319,
+      "max_mean_slip_error_cm_s": 0.0002702893691255426
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "run",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.01246749088128319,
+      "max_mean_slip_error_cm_s": 0.00012602291009145006
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "stop",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.008641979789846455,
+      "max_mean_slip_error_cm_s": 3.095018884824441e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "stop",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 120,
+      "max_joint_error_mm": 0.00858824857498125,
+      "max_mean_slip_error_cm_s": 2.2818499695542727e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "walk",
+      "mode": "source",
+      "fps": 30.0,
+      "frames": 150,
+      "max_joint_error_mm": 0.00910001116148551,
+      "max_mean_slip_error_cm_s": 4.942942260699468e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "walk",
+      "mode": "locked",
+      "fps": 30.0,
+      "frames": 150,
+      "max_joint_error_mm": 0.009537494740868709,
+      "max_mean_slip_error_cm_s": 0.00016878767471695255
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "walk",
+      "mode": "source",
+      "fps": 24.0,
+      "frames": 150,
+      "max_joint_error_mm": 0.00910001116148551,
+      "max_mean_slip_error_cm_s": 4.942942260699468e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "walk",
+      "mode": "source",
+      "fps": 23.976022856742713,
+      "frames": 150,
+      "max_joint_error_mm": 0.00910001116148551,
+      "max_mean_slip_error_cm_s": 4.942942260699468e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "walk",
+      "mode": "source",
+      "fps": 29.970028570928392,
+      "frames": 150,
+      "max_joint_error_mm": 0.00910001116148551,
+      "max_mean_slip_error_cm_s": 4.942942260699468e-05
+    },
+    {
+      "model": "soma-rp-v1.2",
+      "clip": "walk",
+      "mode": "source",
+      "fps": 60.0,
+      "frames": 150,
+      "max_joint_error_mm": 0.00910001116148551,
+      "max_mean_slip_error_cm_s": 4.942942260699468e-05
+    }
+  ]
+}

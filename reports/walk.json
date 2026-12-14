@@ -1,0 +1,55 @@
+{
+  "soma-rp-v1.2": {
+    "matches_cli": true,
+    "shared": {
+      "posed_joints_mm": {
+        "mean": 0.006515945307910442,
+        "max": 0.024485396221280098
+      },
+      "root_positions_mm": {
+        "mean": 0.0064033339731395245,
+        "max": 0.02018442563712597
+      },
+      "rotation_rmse": 1.3841644204148906e-06,
+      "contact_disagreements": 0
+    },
+    "independent": {
+      "posed_joints_mm": {
+        "mean": 0.4078410863876343,
+        "max": 1.5488677024841309
+      },
+      "root_positions_mm": {
+        "mean": 0.4128408432006836,
+        "max": 0.9159020781517029
+      },
+      "rotation_rmse": 8.716005686437711e-05,
+      "contact_disagreements": 0
+    }
+  },
+  "soma-rp-ardyrep-v1.2": {
+    "shared": {
+      "posed_joints_mm": {
+        "mean": 0.004918613005429506,
+        "max": 0.020983226597309113
+      },
+      "root_positions_mm": {
+        "mean": 0.0048261298798024654,
+        "max": 0.018597085028886795
+      },
+      "rotation_rmse": 6.536180308103212e-07,
+      "contact_disagreements": 0
+    },
+    "independent": {
+      "posed_joints_mm": {
+        "mean": 1.706317663192749,
+        "max": 2.720721960067749
+      },
+      "root_positions_mm": {
+        "mean": 1.7386195659637451,
+        "max": 2.5560591220855713
+      },
+      "rotation_rmse": 5.96037607465405e-05,
+      "contact_disagreements": 0
+    }
+  }
+}

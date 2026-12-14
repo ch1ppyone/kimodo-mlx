@@ -1,0 +1,118 @@
+{
+  "precision": "fp32",
+  "encoder": "bf16",
+  "fps": 30,
+  "constraints": [],
+  "models": {
+    "soma-rp-v1.2": {
+      "revision": "0e3c89024d896064b6851201373f7834784a386b",
+      "cases": {
+        "wave": {
+          "prompt": "A person waves their right hand.",
+          "duration": 3,
+          "steps": 50,
+          "seed": 21,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 90,
+          "sha256": "0783bc59684ed17e5ac2ab0b116790367e7a3ab74d067429d75645690714b10e"
+        },
+        "walk": {
+          "prompt": "A person walks forward naturally.",
+          "duration": 5,
+          "steps": 50,
+          "seed": 42,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 150,
+          "sha256": "487fbe5c1aa7c03801b34941b991fc1d6536f2cdf8a5a2998f4f63a510721179"
+        },
+        "run": {
+          "prompt": "A person runs and gradually stops.",
+          "duration": 4,
+          "steps": 40,
+          "seed": 13,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 120,
+          "sha256": "53f8f1f65208218d5e82b7daef3ef583be4809573f932fd4d346a40a62085857"
+        },
+        "jump": {
+          "prompt": "A person jumps over a small obstacle.",
+          "duration": 3,
+          "steps": 50,
+          "seed": 87,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 90,
+          "sha256": "695dbb65b28b6f67b1b1df79f0b180ebeabb5c8547797db59de534236492c618"
+        },
+        "dance": {
+          "prompt": "A person dances energetically.",
+          "duration": 4,
+          "steps": 45,
+          "seed": 95,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 120,
+          "sha256": "97d6371aaf9d7f978f36a2b22dfbbbf29100a892122d7acbae91269b23b3df46"
+        }
+      }
+    },
+    "soma-rp-ardyrep-v1.2": {
+      "revision": "032d1ee4725587b04615d765243a9ce40ad17915",
+      "cases": {
+        "wave": {
+          "prompt": "A person waves their right hand.",
+          "duration": 3,
+          "steps": 50,
+          "seed": 21,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 90,
+          "sha256": "d783621ff82b92316e9c28090d0746e12992d9dee71339f00bcea27e62419f03"
+        },
+        "walk": {
+          "prompt": "A person walks forward naturally.",
+          "duration": 5,
+          "steps": 50,
+          "seed": 42,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 150,
+          "sha256": "a81ad96a2ac34779621d88f1e93886486fd688bc8b2c4c03761aee172461fe61"
+        },
+        "run": {
+          "prompt": "A person runs and gradually stops.",
+          "duration": 4,
+          "steps": 40,
+          "seed": 13,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 120,
+          "sha256": "d949ea0efc7a1484758c67d80f0ff2d44a4e73a1285624ce7e6d14f3256e7aa3"
+        },
+        "jump": {
+          "prompt": "A person jumps over a small obstacle.",
+          "duration": 3,
+          "steps": 50,
+          "seed": 87,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 90,
+          "sha256": "1c71f85d57c2a3b7a06e96fa10d2cc2ee40a3cb5292bb699764844b2b1620473"
+        },
+        "dance": {
+          "prompt": "A person dances energetically.",
+          "duration": 4,
+          "steps": 45,
+          "seed": 95,
+          "heading": 0.0,
+          "correct": false,
+          "frames": 120,
+          "sha256": "8d25b925a627edc074087141b37734e66375339fc65b01268ed1da60eb016ee2"
+        }
+      }
+    }
+  }
+}

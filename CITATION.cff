@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite this software for the MLX implementation and the original NVIDIA work for the model."
+type: software
+title: "Kimodo MLX"
+version: 0.1.1
+date-released: 2026-12-14
+authors:
+  - name: ch1ppyone
+repository-code: "https://github.com/ch1ppyone/kimodo-mlx"
+references:
+  - type: software
+    title: "Kimodo"
+    authors:
+      - name: NVIDIA
+    repository-code: "https://github.com/nv-tlabs/kimodo"
+    commit: e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954
+  - type: software
+    title: "kimodo-mlx"
+    authors:
+      - name: NomaDamas
+    repository-code: "https://github.com/NomaDamas/kimodo-mlx"
+    commit: bbb592aa2046361be541ab4f5e2b0e9ba4869b21

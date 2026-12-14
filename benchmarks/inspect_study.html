@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Kimodo MLX · Motion comparison</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142b3c;--soft:#516475;--blue:#0072b2;--orange:#c35806;--line:#d5e0e8;--ice:#edf5fa}
+body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);height:100dvh;min-height:640px;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header,.toolbar,.legend,.transport,.sub,.stats{display:flex;align-items:center;gap:14px}
+header{padding:16px 3.2vw;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:750}.brand span{color:var(--soft);font-weight:450;margin-left:10px}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:7px;background:white;padding:9px 13px;font-weight:550}
+button:hover,select:hover{background:#e8f4fa}
+:focus-visible{outline:3px solid #65b6dc;outline-offset:1px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29vw,485px);min-height:0}
+section{min-width:0;display:grid;grid-template-rows:auto minmax(175px,1fr) auto auto;background:linear-gradient(180deg,#f6fafd,white 58%,#edf5fa)}
+.title{padding:24px 3.2vw 0}
+h1{font-size:clamp(21px,2.1vw,30px);margin:0 0 7px;letter-spacing:-.7px;line-height:1.16}
+.sub,.hint,small{font-size:13px;color:var(--soft);line-height:1.45}
+.legend{margin-top:14px;font-weight:600;gap:22px;font-size:13px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--blue);border-radius:50%;margin-right:7px;vertical-align:-1px}
+.legend span+span:before{border-radius:0;background:var(--orange);transform:rotate(45deg);width:9px;height:9px}
+.legend button{margin-left:auto;font-size:12px;padding:6px 10px}
+.stage{position:relative;min-height:0}
+#scene{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+.hint{position:absolute;bottom:9px;left:3.2vw;pointer-events:none}
+.stats{padding:13px 3.2vw 15px;justify-content:space-between;font-size:12px;color:var(--soft);border-top:1px solid var(--line);background:#fff}
+.stats strong{display:block;color:var(--ink);font:600 clamp(14px,1.55vw,21px) ui-monospace,Menlo,monospace;margin-top:5px;letter-spacing:-.4px}
+.transport{background:#fff;padding:0 3.2vw 18px}
+#play{background:var(--ink);color:#fff;border:0;width:72px;min-height:40px}
+.graph{height:60px;position:relative;flex:1}
+#curve,#scrub{position:absolute;inset:0;width:100%;height:100%}
+#scrub{margin:0;appearance:none;background:transparent}
+#scrub::-webkit-slider-thumb{appearance:none;width:3px;border-radius:4px;height:60px;background:var(--ink)}
+#scrub::-moz-range-thumb{width:3px;border-radius:4px;height:60px;background:var(--ink)}
+output{font:12px ui-monospace,Menlo,monospace;white-space:nowrap;line-height:1.55}
+aside{min-height:0;display:grid;grid-template-rows:auto 1fr auto;border-left:1px solid var(--line);background:white}
+.filters{padding:21px 20px 10px;display:grid;gap:12px}
+.filters input{border:1px solid var(--line);border-radius:7px;padding:10px;min-width:0;cursor:text}
+.filters label{font-weight:650;font-size:16px}
+#status{color:var(--soft);font-size:12px}
+#list{overflow:auto;scrollbar-width:thin;padding:0 10px 12px}
+#list button{display:grid;text-align:left;width:100%;grid-template-columns:23px 1fr 60px;padding:13px 10px;gap:7px;align-items:start;border:0;border-bottom:1px solid var(--line);line-height:1.3;font-weight:450;border-radius:0}
+#list [aria-pressed=true]{background:#dfedf7;box-shadow:inset 3px 0 var(--blue);font-weight:650}
+#list button:focus-visible{outline-offset:-3px}
+#list b,#list em{font:12px ui-monospace,Menlo,monospace;color:var(--soft);padding-top:2px}
+#list b{text-align:right;font-weight:600;color:var(--ink)}
+#list .high{color:#ab4a00}
+aside small{padding:15px 20px;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:850px){
+body{display:block;height:auto}header{flex-wrap:wrap;gap:12px;padding:16px}
+.brand{font-size:18px}.toolbar{width:100%;gap:8px}.toolbar select{width:45%;flex-grow:1;font-size:13px;padding:9px 5px}
+main{display:block}.title{padding:19px 16px 0}.legend{gap:10px;font-size:12px}.stage{height:clamp(230px,42vh,410px)}
+.hint{font-size:11px}.stats{gap:8px;display:grid;grid-template-columns:repeat(2,1fr);padding:11px 16px}
+.stats strong{font-size:16px;margin-top:2px}.transport{padding:4px 16px 14px;gap:10px}
+aside{border-left:0;border-top:1px solid var(--line)}.filters{padding:14px 16px 9px}#list{max-height:420px}
+#play{width:64px}.graph{height:50px}#scrub::-webkit-slider-thumb{height:50px}
+}
+</style>
+<header>
+ <div class="brand">Kimodo MLX<span>Motion comparison</span></div>
+ <div class="toolbar">
+  <select id="model" aria-label="Checkpoint"><option value="0">SOMA RP</option><option value="1">ArdyRep</option></select>
+  <select id="mode" aria-label="Comparison"></select>
+ </div>
+</header>
+<main>
+ <section>
+  <div class="title">
+   <h1 id="prompt"></h1><div id="settings" class="sub"></div>
+   <div class="legend"><span id="a"></span><span id="b"></span><button id="reset">Reset view</button></div>
+  </div>
+  <div class="stage"><canvas id="scene" tabindex="0" aria-label="Two motions in shared coordinates. Drag to rotate. Space toggles playback. Arrow keys step through frames."></canvas>
+   <div class="hint">Drag to rotate · Scroll to zoom</div>
+  </div>
+  <div class="stats">
+    <div>Mean joint distance<strong id="mean"></strong></div>
+    <div>Mean pelvis distance<strong id="root"></strong></div>
+    <div>Contact flags changed<strong id="flags"></strong></div>
+    <div>Current frame mean<strong id="now"></strong></div>
+  </div>
+  <div class="transport">
+    <button id="play">Play</button>
+    <div class="graph" title="Mean joint distance by frame. Each clip uses its own vertical scale.">
+      <canvas id="curve"></canvas><input id="scrub" aria-label="Frame" type="range" min="0" step="1" value="0">
+    </div>
+    <output id="frame"></output>
+  </div>
+ </section>
+ <aside>
+   <div class="filters"><label for="filter">Prompts by mean joint distance</label>
+     <input id="filter" type="search" placeholder="Find a prompt or category" autocomplete="off">
+     <div id="status"></div>
+   </div>
+   <div id="list"></div>
+   <small id="note"></small>
+ </aside>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent);
+$("data").remove();
+const modes={bf16:"BF16 text",fp32:"FP32 text",shared:"Shared vector",int8:"INT8 vs BF16",int4:"INT4 vs BF16"};
+for(const [key,value] of Object.entries(modes))if(db.pairs[key])$("mode").add(new Option(value,key));
+const mm=x=>x.toFixed(x<.1?4:2)+" mm";
+const scene=$("scene"),plot=$("curve"),blue="#0072B2",orange="#D55E00";
+let row,stats,arrays,pos=0,yaw=.65,pitch=.20,zoom=1,drag,extent,radius;
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,previous=performance.now();
+function drawCanvas(el){
+  const w=el.clientWidth,h=el.clientHeight,dpr=Math.min(devicePixelRatio,2);
+  if(el.width!==Math.round(w*dpr)||el.height!==Math.round(h*dpr)){
+    el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);
+  }
+  const ctx=el.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  return [ctx,w,h];
+}
+function trace(){
+  const [ctx,w,h]=drawCanvas(plot);
+  const a=stats.curve,top=Math.max(...a,1e-8);
+  ctx.strokeStyle="#0072b2";ctx.fillStyle="#d3eaf7";ctx.lineWidth=1.6;
+  ctx.beginPath();
+  a.forEach((v,i)=>ctx.lineTo(w*i/(a.length-1),h-2-(h-6)*v/top));
+  ctx.stroke();ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+}
+function draw(){
+  const [ctx,w,h]=drawCanvas(scene),i=Math.floor(pos),start=i*90;
+  const vertical=extent*Math.cos(pitch)+2*radius*Math.sin(pitch);
+  const scale=zoom*Math.min((h-24)/(vertical+.18),w/(2*radius+.25));
+  const x0=(arrays[0][start]+arrays[1][start])*.5,z0=(arrays[0][start+2]+arrays[1][start+2])*.5;
+  const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch);
+  function point(x,y,z){
+    x-=x0;z-=z0;y-=extent*.5;
+    const dx=x*c+z*s,dz=z*c-x*s;
+    return [w/2+scale*dx,h/2+scale*(dz*v-y*u)];
+  }
+  function line(a,b,width,color){
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+  }
+  ctx.lineCap="round";
+  const fade=ctx.createLinearGradient(0,h*.38,0,h);
+  fade.addColorStop(0,"#93aabd00");fade.addColorStop(.68,"#93aabd55");fade.addColorStop(1,"#93aabd10");
+  for(let n=-9;n<=9;n++){
+    const x=(Math.round(x0*2)+n)/2,z=(Math.round(z0*2)+n)/2;
+    line(point(x,0,z0-5),point(x,0,z0+5),1,fade);line(point(x0-5,0,z),point(x0+5,0,z),1,fade);
+  }
+  for(const [side,data] of arrays.entries()){
+    const color=side?orange:blue;
+    const points=db.parents.map((_,j)=>{const a=start+3*j;return point(data[a],data[a+1],data[a+2])});
+    const width=Math.max(2,scale*.029);
+    ctx.globalAlpha=side?.93:.88;
+    for(let j=1;j<30;j++)line(points[db.parents[j]],points[j],width*(side?.46:1),color);
+    for(let j=0;j<30;j++){
+      const [x,y]=points[j],r=width*(side?.56:.97);
+      ctx.beginPath();
+      if(side){ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath()}
+      else ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=color;ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  $("now").textContent=mm(stats.curve[i]);
+  $("frame").innerText=(i+1)+" / "+row.frames+"\n"+(i/30).toFixed(2)+" s";
+  $("scrub").value=i;
+}
+function select(item,keep=false){
+  const mode=$("mode").value,quant=mode.startsWith("int");
+  if(!keep)pos=0;
+  row=item;stats=row.stats[mode];
+  arrays=db.pairs[mode].map(tag=>new Float32Array(Uint8Array.from(atob(row.series[tag]),c=>c.charCodeAt(0)).buffer));
+  extent=1.65;
+  radius=.63;
+  for(let f=0;f<row.frames;f++){
+    const start=f*90,xc=(arrays[0][start]+arrays[1][start])*.5,zc=(arrays[0][start+2]+arrays[1][start+2])*.5;
+    for(const data of arrays)for(let k=start;k<start+90;k+=3){
+      extent=Math.max(extent,data[k+1]);radius=Math.max(radius,Math.hypot(data[k]-xc,data[k+2]-zc));
+    }
+  }
+  $("a").textContent=quant?"MLX "+mode.toUpperCase():"MLX · Metal";
+  $("b").textContent=quant?"MLX BF16":"PyTorch · CPU";
+  $("prompt").textContent=row.prompt;
+  $("settings").textContent="Seed "+row.seed+"  ·  "+row.frames/30+" s  ·  "+db.steps+" steps  ·  "+row.category;
+  $("mean").textContent=mm(stats.joint_mm);$("root").textContent=mm(stats.root_mm);
+  $("flags").textContent=stats.flags_changed+" / "+row.frames*6;
+  $("scrub").max=row.frames-1;
+  $("note").textContent=(quant?"Only the MLX text encoder changes. ":mode==="shared"?"Both models receive the same PyTorch text vector. ":"Each runtime encodes the prompt independently. ")+
+    "Both start from the same noise. The view tracks their midpoint and shows 30 joints. The curve measures all 77 joints in world coordinates, scaled to this clip.";
+  for(const button of $("list").children)button.setAttribute("aria-pressed",Number(button.value)===row.id);
+  trace();draw();
+}
+function list(keep=true){
+  const mode=$("mode").value,filter=$("filter").value.trim().toLowerCase();
+  const data=db.models[Number($("model").value)];
+  const sorted=data.filter(r=>(r.category+" "+r.prompt).toLowerCase().includes(filter))
+    .sort((a,b)=>b.stats[mode].joint_mm-a.stats[mode].joint_mm);
+  $("list").replaceChildren();
+  $("status").textContent=sorted.length+" of "+data.length+" cases · largest first · mm";
+  for(const r of sorted){
+    const val=r.stats[mode].joint_mm;
+    const button=document.createElement("button"),id=document.createElement("em"),desc=document.createElement("span"),score=document.createElement("b");
+    button.value=r.id;id.textContent=String(r.id).padStart(2,"0");desc.textContent=r.prompt;
+    score.textContent=val.toFixed(val<.1?4:2);
+    if(val>=1&&!mode.startsWith("int"))score.className="high";
+    button.append(id,desc,score);
+    button.onclick=()=>select(r);
+    $("list").append(button);
+  }
+  const old=keep&&row&&sorted.find(r=>r.id===row.id);
+  select(old||sorted[0]||data[row?.id??0],!!old);
+  const selected=$("list").querySelector('[aria-pressed=true]');
+  if(selected)$("list").scrollTop=selected.offsetTop-$("list").offsetTop;
+}
+function toggle(value){
+  playing=value;previous=performance.now();$("play").textContent=value?"Pause":"Play";
+}
+$("model").onchange=()=>list();$("mode").onchange=()=>list();$("filter").oninput=()=>list();
+$("play").onclick=()=>toggle(!playing);
+$("scrub").oninput=e=>{toggle(false);pos=Number(e.target.value);draw()};
+$("reset").onclick=()=>{yaw=.65;pitch=.20;zoom=1;draw()};
+scene.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];scene.setPointerCapture(e.pointerId)};
+scene.onlostpointercapture=()=>drag=null;
+scene.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.009;pitch=Math.max(.02,Math.min(1.48,drag[3]+(e.clientY-drag[1])*.007));draw()}};
+scene.onwheel=e=>{e.preventDefault();zoom=Math.max(.4,Math.min(4,zoom*Math.exp(-e.deltaY*.0015)));draw()};
+document.onkeydown=e=>{
+  if(e.target.matches("input,button,select")||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==="Space"){e.preventDefault();toggle(!playing)}
+  else if(e.code==="ArrowRight"||e.code==="ArrowLeft"){
+    e.preventDefault();toggle(false);pos=(Math.floor(pos)+(e.code==="ArrowRight"?1:-1)+row.frames)%row.frames;draw();
+  }
+};
+function loop(now){
+  if(playing){
+    const last=Math.floor(pos);
+    pos=(pos+Math.max(0,now-previous)*.03)%row.frames;
+    previous=now;
+    if(last!==Math.floor(pos))draw();
+  }
+  requestAnimationFrame(loop);
+}
+list(false);toggle(playing);
+window.onresize=()=>{trace();draw()};
+requestAnimationFrame(loop);
+</script>
+</html>

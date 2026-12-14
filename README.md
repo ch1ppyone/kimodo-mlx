@@ -1,0 +1,125 @@
+<p align="center">
+  <img src="media/headers/kimodo-mlx.png" alt="Kimodo MLX" width="100%">
+</p>
+
+<p align="center">
+  <strong>3D human motion from text on Apple Silicon</strong><br>
+  Kimodo 1.2 · SOMA77 · 30 Hz · <a href="docs/GITHUB_RELEASE.md">v0.1.1</a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#blender">Blender</a> ·
+  <a href="docs/GALLERY.md">Gallery</a> ·
+  <a href="MODEL_CARD.md">Models</a> ·
+  <a href="reports/STUDY.md">Results</a> ·
+  <a href="docs/USAGE.md">Guide</a>
+</p>
+
+Kimodo MLX runs both NVIDIA SOMA RP 1.2 checkpoints on Metal. Describe an action in English, guide it with an optional path or pose, and inspect the result in an offline 3D viewer. Export motion to BVH, NPZ or JSON. Inference runs locally without PyTorch or a server.
+
+<p align="center">
+  <a href="docs/GALLERY.md#jump"><img src="media/soma-rp-v1.2/jump.gif" width="720" alt="Front and side views of the SOMA skeleton jumping"></a><br>
+  <strong>“A person jumps over a small obstacle.”</strong><br>
+  <sub>SOMA RP · 3 seconds · 50 steps · seed 87 · BF16 text</sub>
+</p>
+
+Both views show the same Kimodo generation. The GIF plots 30 joints from the 77-joint SOMA output, with no pose edits or contact correction. The obstacle exists only in the prompt. [Reproduce the motion](docs/PURE_DEMO.md) · [See all ten GIFs](docs/GALLERY.md)
+
+**Reference check.** Across [50 prompts and two checkpoints](#measurements), 26 of 100 pairs met the 1 mm target with default BF16 text. All 100 met it with FP32 text in both runtimes.
+
+## Quick start
+
+Use an Apple Silicon Mac with Metal and [uv](https://docs.astral.sh/uv/). Review the [NVIDIA and Meta terms](ATTRIBUTION.md) before downloading. The two checkpoints and text encoder require about **17.5 GB** of disk space. Weights are distributed separately.
+
+```sh
+git clone --branch v0.1.1 https://github.com/ch1ppyone/kimodo-mlx.git
+cd kimodo-mlx
+uv sync --locked --python 3.12
+source .venv/bin/activate
+kimodo-mlx demo --download
+```
+
+For the packaged CLI, see the [wheel installation instructions](docs/GITHUB_RELEASE.md#install-the-wheel). The first run downloads and verifies the required files, generates the jump with both models and opens `outputs/demo.html`. Drag to rotate, press Space to play and use the arrow keys to step through frames. Switch checkpoints at the same instant to compare their motion. [Viewer controls and export](docs/USAGE.md#interactive-viewer)
+
+After setup, run `kimodo-mlx demo` offline. Add `--stream-encoder` to reduce peak memory or `--encoder fp32` for higher precision text encoding. The gallery uses the default BF16 encoder.
+
+### Generate a clip in Python
+
+```python
+from kimodo_mlx import Pipeline
+
+pipe = Pipeline()
+clip = pipe.generate("A person jumps over a small obstacle.", duration=3, steps=50, seed=87)
+print(clip["posed_joints"].shape)  # (90, 77, 3)
+pipe.save(clip, "outputs/jump.bvh")
+```
+
+Reuse the pipeline to keep weights and repeated prompts in memory. Joint positions use metres with Y up. The viewer displays the skeleton and exports all 77 joints.
+
+[Python export examples](examples/walk.py) · [Path constraints](examples/path.json) · [CLI reference](docs/USAGE.md)
+
+## Blender
+
+[Install Kimodo BVH](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/kimodo_bvh-0.1.1.zip) · [Sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-Walk.zip) · [Setup and controls](docs/BLENDER.md)
+
+Import a SOMA77 BVH at scale 0.01 and match its 30 fps timing or keep the current scene rate. The sample includes both versions of a walk and their predicted contacts. Open **N → Kimodo** in the 3D Viewport to inspect sliding and jump to the largest slip. The sample works without model weights.
+
+To prepare your own comparison, export an NPZ from the viewer and run the following command.
+
+```sh
+kimodo-mlx blender outputs/walk.npz --output outputs/walk.bvh --foot-lock
+```
+
+The original BVH and its contact report stay separate from the optional `walk.locked.bvh` copy. Across ten clips the mean speed during predicted contact fell from **4.93 to 2.27 cm/s** with equal weight per clip. Foot Lock runs after generation and is disabled by default.
+
+**Watch the comparisons** · [SOMA RP, 20 s](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-SOMA-RP-Foot-Lock.mp4) · [ArdyRep, 20 s](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-ArdyRep-Foot-Lock.mp4) · [Per-clip results and limitations](reports/blender/README.md)
+
+## Choose a checkpoint
+
+| Checkpoint | Root motion | Features per frame | Hugging Face |
+|:--|:--|--:|:--|
+| [SOMA RP](cards/soma-rp-v1.2.md) · default | Smoothed path plus hip offset | 369 | [Model card](https://huggingface.co/Ch1ppyone/Kimodo-SOMA-RP-v1.2-MLX) |
+| [SOMA RP ArdyRep](cards/soma-rp-ardyrep-v1.2.md) | Direct pelvis translation | 366 | [Model card](https://huggingface.co/Ch1ppyone/Kimodo-SOMA-RP-ArdyRep-v1.2-MLX) |
+
+Run `kimodo-mlx demo --model soma-rp-ardyrep-v1.2` to try the second representation alone. Both models read the original NVIDIA Safetensors.
+
+### One prompt, two checkpoints
+
+**“A person runs and gradually stops.”** · 4 seconds · 40 steps · seed 13
+
+| SOMA RP | SOMA RP ArdyRep |
+|:--:|:--:|
+| [![SOMA RP skeleton running and slowing to a stop](media/soma-rp-v1.2/run.gif)](docs/GALLERY.md#run-and-stop) | [![ArdyRep skeleton running and slowing to a stop](media/soma-rp-ardyrep-v1.2/run.gif)](docs/GALLERY.md#run-and-stop) |
+
+Watch the last two steps in the side view. Each checkpoint generated its own motion with the same settings. The different feature counts change the shape of the initial noise.
+
+[Jump](docs/GALLERY.md#jump) · [Wave](docs/GALLERY.md#wave) · [Walk](docs/GALLERY.md#walk) · [Dance](docs/GALLERY.md#dance) · [Motion hashes](reports/pure_demo.json)
+
+## Measurements
+
+We compared MLX on Metal with NVIDIA Kimodo on PyTorch CPU on one **Apple M4 Max with 48 GiB**. Each checkpoint ran the same 50 prompts with matched initial noise per pair, 2–6 seconds per clip, 15 diffusion steps and FP32 motion. We disabled motion correction.
+
+| Text input | SOMA RP median | ArdyRep median | Pairs below 1 mm |
+|:--|--:|--:|--:|
+| Independent BF16 · default | 2.2529 mm | 2.3366 mm | 26/100 |
+| Independent FP32 | 0.0055 mm | 0.0089 mm | 100/100 |
+| Shared PyTorch vector | 0.0051 mm | 0.0090 mm | 100/100 |
+
+Each median summarizes per-clip mean joint distances. The last column requires **both** the mean joint distance and mean pelvis distance to be below 1 mm. The shared vector isolates the motion generator. Independent runs encode the prompt separately on each side. These comparisons measure numerical agreement. They do not score realism or prompt alignment.
+
+**Memory and latency.** In a separate BF16 test, streaming reduced peak process memory from **16.50 to 2.21 GiB**. Median encoding time for a new prompt rose from 0.253 to 1.045 seconds. All 24 paired outputs across four formats matched byte for byte. Peak process memory depends on file caching and does not establish a minimum RAM requirement.
+
+[Full results and outliers](reports/STUDY.md) · [Summary data](reports/study.json) · [Earlier walk timings](reports/BENCHMARK_M4_MAX.md) · [Test results](reports/TEST_RESULTS.md) · [Reproduce the study](docs/REPRODUCE.md#fifty-prompt-comparison)
+
+## Limitations
+
+- Clips span 2–300 frames, up to 10 seconds. Fingers follow the rest pose. Check foot contact, floor clearance and self-intersections before retargeting.
+- The model sees no scene geometry. Sparse targets can drift. NVIDIA's optional native solver requires a local source build. Foot Lock ships in the wheel.
+- The study uses one Mac, a custom prompt set and a shared premerged text encoder base. Other hardware, an independent merge of the original Meta shards and the full NVIDIA benchmark remain unverified.
+
+## Credits and licensing
+
+[NVIDIA](https://github.com/nv-tlabs/kimodo) designed and trained Kimodo. This independent adaptation extends [NomaDamas/kimodo-mlx](https://github.com/NomaDamas/kimodo-mlx) with both 1.2 layouts, single-file LLM2Vec loading, sparse controls, export and reference checks. Built with Meta Llama 3.
+
+[Citation](CITATION.cff) · [Upstream paper](https://github.com/nv-tlabs/kimodo#citation) · [Licenses and media credits](ATTRIBUTION.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [CI](https://github.com/ch1ppyone/kimodo-mlx/actions/workflows/ci.yml)

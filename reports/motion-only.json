@@ -1,0 +1,214 @@
+{
+  "device": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.11",
+    "version": "0.1.0rc1",
+    "torch_installed": false,
+    "correction": true,
+    "metal": true,
+    "mlx": "0.32.5",
+    "default": "Device(gpu, 0)",
+    "device": {
+      "device_name": "Apple M4 Max",
+      "max_recommended_working_set_size": 40200896512,
+      "memory_size": 51539607552,
+      "architecture": "applegpu_g16s",
+      "max_buffer_length": 30150672384,
+      "resource_limit": 499000
+    },
+    "smoke_sum": 45
+  },
+  "model": "soma-rp-v1.2",
+  "precision": "fp32",
+  "encoder": "none",
+  "load": {
+    "motion_load_s": 0.4751377501524985,
+    "encoder_load_s": 3.6457786336541176e-05,
+    "total_load_s": 0.475174207938835
+  },
+  "setup_s": 0.6671425420790911,
+  "rows": [
+    {
+      "batch": 1,
+      "frames": 30,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 0.0002332921139895916,
+      "text_s": 3.2791867852211e-05,
+      "diffusion_s": 0.2455597911030054,
+      "post_s": 0.0010479588527232409,
+      "total_s": 0.24687383393757045,
+      "fps": 121.51956131400468,
+      "active_bytes": 1137305100,
+      "cache_bytes": 292356846,
+      "peak_bytes": 1419813968,
+      "repeat": 0,
+      "previously_cached": 0,
+      "prompts": [
+        ""
+      ],
+      "process_peak_rss_bytes": 1244790784
+    },
+    {
+      "batch": 1,
+      "frames": 30,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 6.837514229118824e-05,
+      "text_s": 2.5957822799682617e-05,
+      "diffusion_s": 0.22199012502096593,
+      "post_s": 0.0008284579962491989,
+      "total_s": 0.222912915982306,
+      "fps": 134.58170365678268,
+      "active_bytes": 1137305100,
+      "cache_bytes": 292356846,
+      "peak_bytes": 1419813968,
+      "repeat": 1,
+      "previously_cached": 0,
+      "prompts": [
+        ""
+      ],
+      "process_peak_rss_bytes": 1244872704
+    },
+    {
+      "batch": 2,
+      "frames": 30,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 7.458403706550598e-05,
+      "text_s": 2.604094333946705e-05,
+      "diffusion_s": 0.39656058396212757,
+      "post_s": 0.0014969159383326769,
+      "total_s": 0.3981581248808652,
+      "fps": 150.69389835496358,
+      "active_bytes": 1137354252,
+      "cache_bytes": 749270030,
+      "peak_bytes": 1699962880,
+      "repeat": 0,
+      "previously_cached": 0,
+      "prompts": [
+        "",
+        ""
+      ],
+      "process_peak_rss_bytes": 1245839360
+    },
+    {
+      "batch": 2,
+      "frames": 30,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 7.587508298456669e-05,
+      "text_s": 2.4250010028481483e-05,
+      "diffusion_s": 0.35314000002108514,
+      "post_s": 0.0015134578570723534,
+      "total_s": 0.35475358297117054,
+      "fps": 169.13148416284204,
+      "active_bytes": 1137354252,
+      "cache_bytes": 749270030,
+      "peak_bytes": 1699962880,
+      "repeat": 1,
+      "previously_cached": 0,
+      "prompts": [
+        "",
+        ""
+      ],
+      "process_peak_rss_bytes": 1246085120
+    },
+    {
+      "batch": 1,
+      "frames": 90,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 9.300000965595245e-05,
+      "text_s": 2.391706220805645e-05,
+      "diffusion_s": 0.3209285410121083,
+      "post_s": 0.0016813750844448805,
+      "total_s": 0.3227268331684172,
+      "fps": 278.87361926621355,
+      "active_bytes": 1137403404,
+      "cache_bytes": 1258257350,
+      "peak_bytes": 1699962880,
+      "repeat": 0,
+      "previously_cached": 0,
+      "prompts": [
+        ""
+      ],
+      "process_peak_rss_bytes": 1247674368
+    },
+    {
+      "batch": 1,
+      "frames": 90,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 0.0001400420442223549,
+      "text_s": 3.970786929130554e-05,
+      "diffusion_s": 0.3261053750757128,
+      "post_s": 0.0014965839218348265,
+      "total_s": 0.3277817089110613,
+      "fps": 274.57297815364115,
+      "active_bytes": 1137403404,
+      "cache_bytes": 1258257350,
+      "peak_bytes": 1699962880,
+      "repeat": 1,
+      "previously_cached": 0,
+      "prompts": [
+        ""
+      ],
+      "process_peak_rss_bytes": 1248018432
+    },
+    {
+      "batch": 2,
+      "frames": 90,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 9.758304804563522e-05,
+      "text_s": 2.737506292760372e-05,
+      "diffusion_s": 0.5637068750802428,
+      "post_s": 0.003075916785746813,
+      "total_s": 0.5669077499769628,
+      "fps": 317.5119761677532,
+      "active_bytes": 1137534476,
+      "cache_bytes": 1953389358,
+      "peak_bytes": 2013416384,
+      "repeat": 0,
+      "previously_cached": 0,
+      "prompts": [
+        "",
+        ""
+      ],
+      "process_peak_rss_bytes": 1249345536
+    },
+    {
+      "batch": 2,
+      "frames": 90,
+      "steps": 10,
+      "seed": 42,
+      "correct": false,
+      "prep_s": 0.00011383299715816975,
+      "text_s": 2.9542017728090286e-05,
+      "diffusion_s": 0.56530591705814,
+      "post_s": 0.0029249999206513166,
+      "total_s": 0.5683742919936776,
+      "fps": 316.6927191034922,
+      "active_bytes": 1137534476,
+      "cache_bytes": 1953389358,
+      "peak_bytes": 2013416384,
+      "repeat": 1,
+      "previously_cached": 0,
+      "prompts": [
+        "",
+        ""
+      ],
+      "process_peak_rss_bytes": 1249624064
+    }
+  ],
+  "first_result_s": 0.914186584064737
+}

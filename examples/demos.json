@@ -1,0 +1,13 @@
+[
+  ["walk","A person walks forward naturally.",5,50,42],
+  ["run","A person runs and gradually stops.",4,40,13],
+  ["jump","A person jumps over a small obstacle.",3,50,87],
+  ["sit","A person sits down and stands up.",5,40,33],
+  ["guided","A person sits down and stands up.",5,40,33],
+  ["dance","A person dances energetically.",4,45,95],
+  ["wave","A person waves their right hand.",3,50,21],
+  ["turn","A person turns around and walks away.",4,40,28],
+  ["crouch","A person crouches and moves forward.",4,35,73],
+  ["slow","A person performs a slow martial arts movement.",5,45,123],
+  ["look","A person walks, stops and looks around.",6,50,109]
+]

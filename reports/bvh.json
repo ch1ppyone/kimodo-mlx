@@ -1,0 +1,22 @@
+[
+  {
+    "bvh_max_local_rad": 1.646458551812395e-09,
+    "json_max_local_rad": 1.304477828537389e-16,
+    "name": "soma-rp-ardyrep-v1.2/walk",
+    "frames": 150,
+    "joints": 77,
+    "frame_time": 0.033333333333,
+    "mean_mm": 0.0005273388555855361,
+    "max_mm": 0.002789037821413687
+  },
+  {
+    "bvh_max_local_rad": 1.6258948430879063e-09,
+    "json_max_local_rad": 1.3255981741910906e-16,
+    "name": "soma-rp-v1.2/walk",
+    "frames": 150,
+    "joints": 77,
+    "frame_time": 0.033333333333,
+    "mean_mm": 0.0006091935873642721,
+    "max_mm": 0.0033603794125237935
+  }
+]

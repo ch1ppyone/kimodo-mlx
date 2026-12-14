@@ -1,0 +1,41 @@
+# Changes
+
+## 0.1.1 · 14 December 2026 · Blender Integration Update
+
+- Add [Kimodo BVH for Blender](docs/BLENDER.md) with centimetre conversion, 30 fps sync and a mode that preserves scene timing.
+- Export predicted contact reports with `kimodo-mlx blender`. Inspect per-foot drift in the scene and jump to the peak interval.
+- Add an optional `--foot-lock` copy. The sampler, standard BVH output and existing `--correct` path remain unchanged.
+- Compare [ten motions across both checkpoints](reports/blender/README.md) and probe a 23-bone Rigify Basic Human mapping.
+
+- Show the ten original Kimodo samples as synchronized front and side views of the SOMA skeleton. Include the GIF renderer. Motion hashes and generation settings are unchanged.
+
+## 0.1.0 · 12 December 2026
+
+- Release both SOMA RP 1.2 layouts with the offline viewer, Python API, path and pose controls, and BVH, NPZ and JSON export.
+- Ship the CLI as a wheel and source distribution. Include the data and modules required by the portable tests in the source archive.
+- Verify package versions, installed module contents, license files and all gallery fingerprints. Keep the model revisions, generation defaults and numerical code from 0.1.0rc3.
+- Document the [supported interface](docs/GITHUB_RELEASE.md#support-scope), [comparison protocol](reports/STUDY.md) and separate download of model assets. The two Hugging Face cards share the release tag.
+
+## 0.1.0rc3 · preview
+
+- Compare both checkpoints on 50 prompts with shared text vectors, independent BF16 and FP32 encoding, and two local quantization modes. Include per-clip results and an offline comparison tool.
+- Add `--stream-encoder` to `demo`, `generate` and `benchmark`. Read only requested token rows and load each encoder block on demand. Support the same option through `Pipeline(stream_encoder=True)`.
+- Reduce transient memory during resident GGUF loading. Release the first checkpoint before loading the second one in `demo`.
+- Check stored measurements, seeds and paired fingerprints in CI. Keep all existing defaults, model revisions and gallery fingerprints.
+
+## 0.1.0rc2 · preview
+
+- Generate both model variants with `demo` and inspect existing motion with `view`. The self-contained HTML includes a 3D camera, contact tracks, playback controls and full SOMA77 export.
+- Add optional FP32 text arithmetic and independent MLX and PyTorch comparisons. Keep BF16 as the default for all ten original prompts.
+- Measure identical first and cached requests in ten fresh processes per checkpoint. Keep new reports and differences separate from committed reference measurements.
+- Add portable checks for the CLI, package contents, synthetic inputs and all eleven GIFs.
+
+## 0.1.0rc1 · preview
+- Adapt NomaDamas' MLX transformer to NVIDIA SOMA RP 1.2 and ArdyRep 1.2 with strict Safetensors schemas, NVIDIA-compatible schedule rounding and sparse conditions.
+- Load LocalAI's single BF16 LLM2Vec GGUF and the McGill tokenizer. Cache embeddings and reuse the encoder across requests.
+- Reconstruct SOMA77, optionally run native ARM MotionCorrection and export NPZ, JSON or BVH. Add synchronized GIF and MP4 previews.
+- Provide separate reference checks, benchmarks, installation instructions and model cards.
+- Compare independent PyTorch and MLX text passes followed by identical-noise motion. Record the end-to-end ArdyRep discrepancy.
+- Add experimental local INT8 and INT4 LLM2Vec projections and a separate in-memory experiment for the denoiser.
+- Add a dual-player offline gallery and a guided sitting example with three reference poses.
+- Pair ten text-only GIFs with prompts, seeds and motion fingerprints.

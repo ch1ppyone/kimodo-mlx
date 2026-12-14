@@ -1,0 +1,3 @@
+include benchmarks/study.py benchmarks/analyze_study.py benchmarks/prompts.json
+include docs/PACKAGE.md
+include CHANGELOG.md CITATION.cff uv.lock

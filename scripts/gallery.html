@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimodo 1.2 · Motion comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vh 3vw;max-width:1800px;background:#0c141d;color:#eef4f7;font:16px/1.45 system-ui,sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}header b{font-size:21px}small,footer,aside{color:#aac1cf}
+h1{font-size:clamp(23px,2.4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:28px 0 12px}
+h2{font-size:18px;margin:0}nav{margin:25px 0 10px;gap:7px}button,a{color:#72dfd6;font:inherit;cursor:pointer;text-decoration:none}
+button{color:#e2eef7;background:#172635;padding:9px 14px;border:1px solid #2d4454;border-radius:8px}
+button:hover,a:hover{color:white;border-color:#72dfd6;text-decoration:underline}button[aria-pressed=true],#both{background:#65dbce;color:#0c141d;font-weight:650}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:25px 0}
+section{padding:10px 0;border-top:1px solid #2d4454}section .row{justify-content:space-between;padding:4px 0}
+video{width:100%;display:block;aspect-ratio:16/9;border-radius:9px;margin:9px 0;background:#101923}
+footer{border-top:1px solid #2d4454;padding-top:16px;font-size:14px}small{font-size:14px}aside{font-variant-numeric:tabular-nums}
+@media(max-width:940px){main{grid-template-columns:1fr}nav button{padding:7px 10px}body{padding:20px}}
+</style>
+<header><b>Kimodo 1.2 <span style="color:#65dbce">/ MLX</span></b><small>SOMA 77 · 30 fps · Apple M4 Max</small></header>
+<nav aria-label="Motions"></nav>
+<h1 lang="en"></h1>
+<div class="row"><button id="both">▶ Restart both</button><button id="hold">Pause</button><aside></aside></div>
+<p id="note" style="color:#ffcb90" hidden></p><main></main>
+<footer><span>In each video, the left camera tracks the pelvis and the right camera stays fixed.</span>
+<span>Paths can differ even with the same seed.</span></footer>
+<script>
+const {models,cases}=/*DATA*/;
+const labels=['Walk','Run','Jump','Sit and stand','Sit · 3 keyframes','Dance','Wave','Turn','Crouch','Slow motion','Stop'];
+const $=q=>document.querySelector(q);
+const panes=models.map((model,i)=>{
+  const panel=document.createElement('section');
+  panel.innerHTML='<div class="row"><h2></h2><small></small></div><video controls playsinline muted preload="auto"></video><div class="row"><div class="row"></div><a target="_blank">Contact sheet ↗</a></div>';
+  panel.querySelector('h2').textContent=i?'SOMA RP · ArdyRep':'SOMA RP';
+  panel.querySelector('small').textContent=i?'Pelvis position':'Smoothed path';
+  $('main').append(panel);
+  return panel;
+});
+const videos=panes.map(p=>p.querySelector('video'));
+function select(i){
+  const [tag,prompt,seconds,steps,seed]=cases[i];
+  $('h1').textContent=prompt+(tag==='guided'?'  /  3 keyframes':'');
+  $('aside').textContent=[seconds+' s',30*seconds+' frames',steps+' steps','seed '+seed,'correction on'].join('   ·   ');
+  const note=$('#note');
+  note.hidden=!['sit','guided'].includes(tag);
+  note.textContent=tag==='guided'?'Both models received three poses from the SOMA RP clip. Each model generated the motion between those poses.':'With text alone, ArdyRep starts seated. Select “Sit · 3 keyframes” to compare.';
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  panes.forEach((p,j)=>{
+    const stem=models[j]+'/'+tag;
+    videos[j].src=stem+'.mp4';
+    p.querySelector('a').href=stem+'.sheet.png';
+    const links=p.querySelector('.row .row');
+    links.replaceChildren();
+    for(const extension of (tag==='walk'?['mp4','npz','bvh','json']:['mp4','npz'])){
+      const a=document.createElement('a');
+      a.href=stem+'.'+extension;a.download=models[j]+'-'+tag+'.'+extension;
+      a.textContent=extension.toUpperCase()+' ↓';links.append(a);
+    }
+  });
+}
+const buttons=cases.map((_,i)=>{const b=document.createElement('button');b.textContent=labels[i];b.onclick=()=>select(i);$('nav').append(b);return b});
+$('#hold').onclick=()=>videos.forEach(v=>v.pause());
+$('#both').onclick=()=>videos.forEach(v=>{v.currentTime=0;v.play().catch(()=>v.controls=true)});
+select(0);
+</script>
+</html>

@@ -1,0 +1,21 @@
+kimodo-mlx
+Copyright (c) 2026 NomaDamas
+
+This product includes software developed from:
+- NVIDIA Kimodo (Apache-2.0)
+- localai-org/kimodo.cpp (Apache-2.0)
+- GGML (MIT)
+- LLM2Vec (MIT)
+- Apple MLX (MIT)
+
+Text encoding uses converted Meta Llama 3 material.
+Built with Meta Llama 3.
+See ATTRIBUTION.md and the Meta Llama 3 Community License.
+
+Independent Kimodo SOMA 1.2 MLX adaptation
+Architecture and original models by NVIDIA Corporation.
+Includes NVIDIA prompt sanitization, copyright 2026 NVIDIA CORPORATION & AFFILIATES, Apache-2.0.
+Modified components and license boundaries are recorded in ATTRIBUTION.md.
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License (separately obtained models).
+Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+No model weights are included.

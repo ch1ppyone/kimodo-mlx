@@ -1,0 +1,62 @@
+{
+  "locomotion": [
+    "A person walks forward naturally.",
+    "A person takes three small steps backwards.",
+    "A person walks briskly in a straight line.",
+    "A person tiptoes forward very quietly.",
+    "A person takes slow heavy steps uphill.",
+    "A person sidesteps to the left.",
+    "A person walks sideways to the right, crossing their feet.",
+    "A person starts to run from a standstill.",
+    "A person runs and gradually stops.",
+    "A person alternates between walking and jogging."
+  ],
+  "gestures": [
+    "A person waves their right hand.",
+    "A person nods twice while standing still.",
+    "A person claps three times at chest height.",
+    "A person points to the left and looks in that direction.",
+    "A person raises both hands and holds them above their head.",
+    "A person shrugs their shoulders.",
+    "A person folds their arms across their chest.",
+    "A person gives a small bow and straightens up.",
+    "A person shields their eyes with one hand and looks around.",
+    "A person reaches up with the right hand, then lowers it slowly."
+  ],
+  "balance": [
+    "A person balances on the left foot.",
+    "A person raises the right knee to waist height.",
+    "A person stretches both arms out and leans to the side.",
+    "A person rises onto their toes and settles back onto both feet.",
+    "A person slowly shifts their weight from one foot to the other.",
+    "A person takes a quick step to regain balance.",
+    "A person stands still with feet shoulder width apart.",
+    "A person leans forward with both arms extended behind them.",
+    "A person crouches down and stands upright again.",
+    "A person stretches their back and rolls their shoulders."
+  ],
+  "turns": [
+    "A person turns left in place.",
+    "A person pivots to the right and stops.",
+    "A person walks forward and turns to the left.",
+    "A person turns around and takes two steps away.",
+    "A person walks in a small circle clockwise.",
+    "A person looks back over their left shoulder.",
+    "A person turns their upper body to the right while keeping both feet planted.",
+    "A person spins once with arms extended.",
+    "A person steps backwards and turns to face the other way.",
+    "A person changes direction twice while walking."
+  ],
+  "dynamics": [
+    "A person jumps straight up and lands on both feet.",
+    "A person hops forward on one foot.",
+    "A person jumps over a small obstacle.",
+    "A person does two jumping jacks.",
+    "A person takes a running start and leaps forward.",
+    "A person bounces lightly on the balls of their feet.",
+    "A person quickly steps over a low barrier.",
+    "A person performs a short dance with rhythmic arm movements.",
+    "A person skips forward with relaxed arms.",
+    "A person dances from side to side and finishes with a bow."
+  ]
+}

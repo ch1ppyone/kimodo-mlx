@@ -1,0 +1,93 @@
+{
+  "motion": "fp32",
+  "encoder_arithmetic": "fp32",
+  "base_storage": "bf16",
+  "text": {
+    "A person walks forward naturally.": {
+      "rmse": 3.917298272426706e-06,
+      "max_abs": 1.4066696166992188e-05
+    },
+    "A person waves their right hand.": {
+      "rmse": 3.8107309592305683e-06,
+      "max_abs": 1.5735626220703125e-05
+    }
+  },
+  "models": {
+    "soma-rp-v1.2": {
+      "path_60": {
+        "posed_joints_mm": {
+          "mean": 0.0028846266213804483,
+          "max": 0.02418418787419796
+        },
+        "root_positions_mm": {
+          "mean": 0.002517686691135168,
+          "max": 0.006693793926388025
+        }
+      },
+      "walk_150": {
+        "shared": {
+          "posed_joints_mm": {
+            "mean": 0.0057608215138316154,
+            "max": 0.03961337357759476
+          },
+          "root_positions_mm": {
+            "mean": 0.005404503550380468,
+            "max": 0.03720156103372574
+          },
+          "rotation_rmse": 1.441358108422719e-06,
+          "contact_disagreements": 0
+        },
+        "independent": {
+          "posed_joints_mm": {
+            "mean": 0.005469666328281164,
+            "max": 0.03577490523457527
+          },
+          "root_positions_mm": {
+            "mean": 0.0050776503048837185,
+            "max": 0.03385879471898079
+          },
+          "rotation_rmse": 1.4805260661887587e-06,
+          "contact_disagreements": 0
+        }
+      }
+    },
+    "soma-rp-ardyrep-v1.2": {
+      "path_60": {
+        "posed_joints_mm": {
+          "mean": 0.0018907852936536074,
+          "max": 0.010215075686573982
+        },
+        "root_positions_mm": {
+          "mean": 0.0012578784953802824,
+          "max": 0.004055306781083345
+        }
+      },
+      "walk_150": {
+        "shared": {
+          "posed_joints_mm": {
+            "mean": 0.00325888954102993,
+            "max": 0.016347825527191162
+          },
+          "root_positions_mm": {
+            "mean": 0.0030825252179056406,
+            "max": 0.014783469960093498
+          },
+          "rotation_rmse": 6.615836696255428e-07,
+          "contact_disagreements": 0
+        },
+        "independent": {
+          "posed_joints_mm": {
+            "mean": 0.003735323902219534,
+            "max": 0.020164575427770615
+          },
+          "root_positions_mm": {
+            "mean": 0.003567327745258808,
+            "max": 0.01669095829129219
+          },
+          "rotation_rmse": 6.615873644477688e-07,
+          "contact_disagreements": 0
+        }
+      }
+    }
+  }
+}

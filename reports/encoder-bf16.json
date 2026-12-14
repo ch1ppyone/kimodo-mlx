@@ -1,0 +1,30 @@
+{
+  "variant": "bf16",
+  "file_bytes": 15177675936,
+  "load_s": 18.293919584015384,
+  "active_bytes": 15177621504,
+  "peak_load_bytes": 15177621504,
+  "samples": [
+    {
+      "prompt": "A person walks forward naturally.",
+      "embedding_s": 1.8715025840792805,
+      "cosine": 1.0,
+      "rmse": 0.0,
+      "mean_joint_mm": 0.0,
+      "max_joint_mm": 0.0,
+      "diffusion_s": 1.3323915000073612
+    },
+    {
+      "prompt": "A person waves their right hand.",
+      "embedding_s": 0.17819895781576633,
+      "cosine": 1.0000000000000002,
+      "rmse": 0.0,
+      "mean_joint_mm": 0.0,
+      "max_joint_mm": 0.0,
+      "diffusion_s": 1.232777874916792
+    }
+  ],
+  "peak_encode_bytes": 15212714304,
+  "peak_including_motion_bytes": 16812634776,
+  "rss_high_water_bytes": 13510770688
+}

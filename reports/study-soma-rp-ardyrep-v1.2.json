@@ -1,0 +1,5002 @@
+[
+  {
+    "id": 0,
+    "category": "locomotion",
+    "prompt": "A person walks forward naturally.",
+    "frames": 60,
+    "seed": 42,
+    "fp32_pilot": true,
+    "noise_sha256": "00e812070faaa8875ad62c2a0d5f97d1ae42457f83c6a25901bcce8f1974ba78",
+    "motion_s": {
+      "mlx-shared": 0.4176517080049962,
+      "torch-bf16": 1.6903917498420924,
+      "mlx-bf16": 0.4407761669717729,
+      "mlx-fp32": 0.43453725008293986,
+      "torch-fp32": 1.69841970782727,
+      "mlx-int8": 0.4155813748948276,
+      "mlx-int4": 0.4304455411620438
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 1.9128306249622256,
+      "mlx-bf16": 0.11712424992583692,
+      "mlx-fp32": 0.27607920789159834,
+      "torch-fp32": 3.8558303751051426,
+      "mlx-int8": 0.07497520791366696,
+      "mlx-int4": 0.056640125112608075
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.01750519349692921,
+        "max_joint_mm": 0.03137754322966805,
+        "root_mm": 0.017446054528700496,
+        "end_root_mm": 0.01999249986457158,
+        "rotation_rmse": 1.72941929577064e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 3.3573273334763947,
+        "max_joint_mm": 6.802488333950226,
+        "root_mm": 3.2791118735444305,
+        "end_root_mm": 5.00808332021855,
+        "rotation_rmse": 0.0002576731494627893,
+        "flags_changed": 0,
+        "embedding_rmse": 0.015788815915584564
+      },
+      "fp32": {
+        "joint_mm": 0.019131632322084275,
+        "max_joint_mm": 0.03660858340462059,
+        "root_mm": 0.019045411856007912,
+        "end_root_mm": 0.02131597957592182,
+        "rotation_rmse": 1.7154619627035572e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.917298272426706e-06
+      },
+      "int8": {
+        "joint_mm": 3.917274582226801,
+        "max_joint_mm": 6.988547809438831,
+        "root_mm": 3.796332793347219,
+        "end_root_mm": 4.043196802810263,
+        "rotation_rmse": 0.0002766575780697167,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0341293103992939
+      },
+      "int4": {
+        "joint_mm": 230.89957012947528,
+        "max_joint_mm": 386.9607306381937,
+        "root_mm": 224.3875593361544,
+        "end_root_mm": 285.6315029916321,
+        "rotation_rmse": 0.014444048516452312,
+        "flags_changed": 7,
+        "embedding_rmse": 0.35990792512893677
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 124,
+        "slide_cm_s": 5.186524391174316,
+        "max_below_floor_mm": 4.4846720695495605,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 124,
+        "slide_cm_s": 5.193049430847168,
+        "max_below_floor_mm": 4.4702887535095215,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 124,
+        "slide_cm_s": 5.19585657119751,
+        "max_below_floor_mm": 4.461798667907715,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 127,
+        "slide_cm_s": 4.79094934463501,
+        "max_below_floor_mm": 6.048794746398926,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 1,
+    "category": "locomotion",
+    "prompt": "A person takes three small steps backwards.",
+    "frames": 90,
+    "seed": 43,
+    "fp32_pilot": false,
+    "noise_sha256": "fabff90106521548a732370922f907e7283ea25aecab42dc9736090551d7fb8c",
+    "motion_s": {
+      "mlx-shared": 0.5017318751197308,
+      "torch-bf16": 2.036336624994874,
+      "mlx-bf16": 0.49462649994529784,
+      "mlx-fp32": 0.5160540828946978,
+      "torch-fp32": 2.081780083011836,
+      "mlx-int8": 0.4961745410691947,
+      "mlx-int4": 0.5755856249015778
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7328953749965876,
+      "mlx-bf16": 0.04793604207225144,
+      "mlx-fp32": 0.36224970780313015,
+      "torch-fp32": 4.64108366612345,
+      "mlx-int8": 0.032554375007748604,
+      "mlx-int4": 0.031217625131830573
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.022797946193219117,
+        "max_joint_mm": 0.04405783267448084,
+        "root_mm": 0.02290777224569994,
+        "end_root_mm": 0.022905329029381385,
+        "rotation_rmse": 1.912557536343229e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 16.37348250589777,
+        "max_joint_mm": 32.66473874493386,
+        "root_mm": 16.153578226123706,
+        "end_root_mm": 29.08162984648488,
+        "rotation_rmse": 0.0005656903958879411,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01659255102276802
+      },
+      "fp32": {
+        "joint_mm": 0.025226712167530824,
+        "max_joint_mm": 0.0470377428765535,
+        "root_mm": 0.025392726361013123,
+        "end_root_mm": 0.026292405373694518,
+        "rotation_rmse": 1.832900693443662e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.426280611369293e-06
+      },
+      "int8": {
+        "joint_mm": 3.1107084291132105,
+        "max_joint_mm": 9.507120732356096,
+        "root_mm": 2.7660219630408815,
+        "end_root_mm": 7.277402031410483,
+        "rotation_rmse": 0.0004546373093035072,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03559810668230057
+      },
+      "int4": {
+        "joint_mm": 36.04631083430176,
+        "max_joint_mm": 108.56092254892646,
+        "root_mm": 34.08884613052857,
+        "end_root_mm": 60.94345404132369,
+        "rotation_rmse": 0.005250122398138046,
+        "flags_changed": 9,
+        "embedding_rmse": 0.36870139837265015
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 144,
+        "slide_cm_s": 4.768306255340576,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 144,
+        "slide_cm_s": 4.737235069274902,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 144,
+        "slide_cm_s": 4.799696922302246,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 142,
+        "slide_cm_s": 5.006451606750488,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 2,
+    "category": "locomotion",
+    "prompt": "A person walks briskly in a straight line.",
+    "frames": 120,
+    "seed": 44,
+    "fp32_pilot": false,
+    "noise_sha256": "42b22e39998b0039e3fda4b75a12670da17dcd8f8ec051fc80e8d1f7d5816543",
+    "motion_s": {
+      "mlx-shared": 0.6112392079085112,
+      "torch-bf16": 2.489619000116363,
+      "mlx-bf16": 0.6141427080146968,
+      "mlx-fp32": 0.587096834089607,
+      "torch-fp32": 2.5104613329749554,
+      "mlx-int8": 0.6222232920117676,
+      "mlx-int4": 0.741376708028838
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7683269581757486,
+      "mlx-bf16": 0.17196195805445313,
+      "mlx-fp32": 0.2121229579206556,
+      "torch-fp32": 0.5875276669394225,
+      "mlx-int8": 0.03340554190799594,
+      "mlx-int4": 0.03169291699305177
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.02106982039247899,
+        "max_joint_mm": 0.06975044823179179,
+        "root_mm": 0.02109235652258856,
+        "end_root_mm": 0.044833679149539424,
+        "rotation_rmse": 2.3862082798586925e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.4467467208121423,
+        "max_joint_mm": 5.14302378211419,
+        "root_mm": 1.2772935929856517,
+        "end_root_mm": 1.511064850266351,
+        "rotation_rmse": 0.00037272367626428604,
+        "flags_changed": 0,
+        "embedding_rmse": 0.016212549060583115
+      },
+      "fp32": {
+        "joint_mm": 0.019010595477854764,
+        "max_joint_mm": 0.06200699585903982,
+        "root_mm": 0.018919377061826344,
+        "end_root_mm": 0.014912868907221488,
+        "rotation_rmse": 2.308501279912889e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.20476453655283e-06
+      },
+      "int8": {
+        "joint_mm": 14.175098961791006,
+        "max_joint_mm": 23.11184979814924,
+        "root_mm": 12.159184679199303,
+        "end_root_mm": 7.684635636841827,
+        "rotation_rmse": 0.000897939084097743,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03668753430247307
+      },
+      "int4": {
+        "joint_mm": 35.89094734197,
+        "max_joint_mm": 105.93200584788634,
+        "root_mm": 38.002041764051235,
+        "end_root_mm": 91.99364197724506,
+        "rotation_rmse": 0.003516021417453885,
+        "flags_changed": 5,
+        "embedding_rmse": 0.37339767813682556
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 53,
+        "slide_cm_s": 13.930606842041016,
+        "max_below_floor_mm": 24.791404724121094,
+        "frames_below_1cm": 28
+      },
+      "torch-bf16": {
+        "contact_pairs": 53,
+        "slide_cm_s": 13.931378364562988,
+        "max_below_floor_mm": 24.816871643066406,
+        "frames_below_1cm": 28
+      },
+      "mlx-int8": {
+        "contact_pairs": 53,
+        "slide_cm_s": 14.018051147460938,
+        "max_below_floor_mm": 25.15396499633789,
+        "frames_below_1cm": 29
+      },
+      "mlx-int4": {
+        "contact_pairs": 55,
+        "slide_cm_s": 15.039448738098145,
+        "max_below_floor_mm": 26.163597106933594,
+        "frames_below_1cm": 31
+      }
+    }
+  },
+  {
+    "id": 3,
+    "category": "locomotion",
+    "prompt": "A person tiptoes forward very quietly.",
+    "frames": 150,
+    "seed": 45,
+    "fp32_pilot": false,
+    "noise_sha256": "cfc683aa1a7fec6777f7ddaa61622dea1d037a581079a446eb8a87e99c59dec2",
+    "motion_s": {
+      "mlx-shared": 0.6513645411469042,
+      "torch-bf16": 2.979202125221491,
+      "mlx-bf16": 0.743138040881604,
+      "mlx-fp32": 0.6232912500854582,
+      "torch-fp32": 3.0438760840334,
+      "mlx-int8": 0.6434713338967413,
+      "mlx-int4": 0.7742362499702722
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7174147921614349,
+      "mlx-bf16": 0.048888167133554816,
+      "mlx-fp32": 0.20186887495219707,
+      "torch-fp32": 0.46611754200421274,
+      "mlx-int8": 0.032585584092885256,
+      "mlx-int4": 0.0313121669460088
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.01221385301250767,
+        "max_joint_mm": 0.024860459720000224,
+        "root_mm": 0.011193581685175055,
+        "end_root_mm": 0.014290151917422226,
+        "rotation_rmse": 2.2079955215303926e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 4.8760758278781795,
+        "max_joint_mm": 10.755406685093693,
+        "root_mm": 4.925043625642294,
+        "end_root_mm": 10.053043042688357,
+        "rotation_rmse": 0.00029843428637832403,
+        "flags_changed": 3,
+        "embedding_rmse": 0.015339109115302563
+      },
+      "fp32": {
+        "joint_mm": 0.011537183461033136,
+        "max_joint_mm": 0.022478530076260383,
+        "root_mm": 0.010595464522112408,
+        "end_root_mm": 0.011935319098751484,
+        "rotation_rmse": 2.2326835278363433e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.0264885683427565e-06
+      },
+      "int8": {
+        "joint_mm": 7.016111771837421,
+        "max_joint_mm": 17.798651741101775,
+        "root_mm": 7.088040468266382,
+        "end_root_mm": 15.038273166800208,
+        "rotation_rmse": 0.0008255070424638689,
+        "flags_changed": 3,
+        "embedding_rmse": 0.035845719277858734
+      },
+      "int4": {
+        "joint_mm": 33.26851557862475,
+        "max_joint_mm": 95.96597952196856,
+        "root_mm": 29.50311069398905,
+        "end_root_mm": 65.41428244960312,
+        "rotation_rmse": 0.005357253830879927,
+        "flags_changed": 34,
+        "embedding_rmse": 0.36441683769226074
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 289,
+        "slide_cm_s": 5.061373233795166,
+        "max_below_floor_mm": 4.489339828491211,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 285,
+        "slide_cm_s": 5.06671142578125,
+        "max_below_floor_mm": 4.53794002532959,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 285,
+        "slide_cm_s": 5.026668071746826,
+        "max_below_floor_mm": 4.473708629608154,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 255,
+        "slide_cm_s": 5.51326847076416,
+        "max_below_floor_mm": 4.758561134338379,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 4,
+    "category": "locomotion",
+    "prompt": "A person takes slow heavy steps uphill.",
+    "frames": 180,
+    "seed": 46,
+    "fp32_pilot": false,
+    "noise_sha256": "351af94d8e2599b43611a5ea6060bdf0a8fa115a907e1f5e425654786a912e45",
+    "motion_s": {
+      "mlx-shared": 0.7350594578310847,
+      "torch-bf16": 3.321223041974008,
+      "mlx-bf16": 0.9810394172091037,
+      "mlx-fp32": 0.7181994169950485,
+      "torch-fp32": 3.352135041030124,
+      "mlx-int8": 0.7822997919283807,
+      "mlx-int4": 0.8666517920792103
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6715819160453975,
+      "mlx-bf16": 0.04756870795972645,
+      "mlx-fp32": 0.20911454199813306,
+      "torch-fp32": 0.4816631251014769,
+      "mlx-int8": 0.03245954099111259,
+      "mlx-int4": 0.031138167018070817
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.01624174698189159,
+        "max_joint_mm": 0.03253819960379985,
+        "root_mm": 0.015263447796221517,
+        "end_root_mm": 0.016110684527536594,
+        "rotation_rmse": 1.6760578773755697e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 8.036464129610488,
+        "max_joint_mm": 25.735545954388265,
+        "root_mm": 8.631342478332632,
+        "end_root_mm": 20.20075376774652,
+        "rotation_rmse": 0.0005744610680267215,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01567118614912033
+      },
+      "fp32": {
+        "joint_mm": 0.016423306524904927,
+        "max_joint_mm": 0.03699043317201388,
+        "root_mm": 0.015162069254664203,
+        "end_root_mm": 0.016139656738708277,
+        "rotation_rmse": 1.7358092918584589e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.008353698736755e-06
+      },
+      "int8": {
+        "joint_mm": 21.102435686922192,
+        "max_joint_mm": 60.95048312752982,
+        "root_mm": 23.036397418294754,
+        "end_root_mm": 52.71025388948871,
+        "rotation_rmse": 0.0018516709096729755,
+        "flags_changed": 4,
+        "embedding_rmse": 0.033893879503011703
+      },
+      "int4": {
+        "joint_mm": 479.78786422869734,
+        "max_joint_mm": 1047.397893014969,
+        "root_mm": 501.89150128620315,
+        "end_root_mm": 1009.6909618896946,
+        "rotation_rmse": 0.028505444526672363,
+        "flags_changed": 184,
+        "embedding_rmse": 0.36774495244026184
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 236,
+        "slide_cm_s": 5.677178859710693,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 236,
+        "slide_cm_s": 5.665744781494141,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 234,
+        "slide_cm_s": 5.714057922363281,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 102,
+        "slide_cm_s": 5.713696002960205,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 5,
+    "category": "locomotion",
+    "prompt": "A person sidesteps to the left.",
+    "frames": 60,
+    "seed": 47,
+    "fp32_pilot": true,
+    "noise_sha256": "c9aa16cee940cdd612f26f755e6b251ba75c46056d7d4fafa23502eb62c5ae81",
+    "motion_s": {
+      "mlx-shared": 0.42142141703516245,
+      "torch-bf16": 1.671330874785781,
+      "mlx-bf16": 0.6017841249704361,
+      "mlx-fp32": 0.41802595905028284,
+      "torch-fp32": 1.7137403339147568,
+      "mlx-int8": 0.4501107921823859,
+      "mlx-int4": 0.4868105840869248
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7163085001520813,
+      "mlx-bf16": 0.048871499951928854,
+      "mlx-fp32": 0.20711620803922415,
+      "torch-fp32": 0.5263591250404716,
+      "mlx-int8": 0.03225987497717142,
+      "mlx-int4": 0.031352875055745244
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.011386071250249104,
+        "max_joint_mm": 0.036657505854135075,
+        "root_mm": 0.011463243076268882,
+        "end_root_mm": 0.013585553002066928,
+        "rotation_rmse": 3.5105158531223424e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 36.50328209936597,
+        "max_joint_mm": 91.45139509912721,
+        "root_mm": 24.637675982668405,
+        "end_root_mm": 71.22686773063108,
+        "rotation_rmse": 0.008769635111093521,
+        "flags_changed": 13,
+        "embedding_rmse": 0.017218366265296936
+      },
+      "fp32": {
+        "joint_mm": 0.01406999708233805,
+        "max_joint_mm": 0.027117968175744526,
+        "root_mm": 0.014785775115833287,
+        "end_root_mm": 0.020720486594196764,
+        "rotation_rmse": 2.9648379040736472e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.674452156905318e-06
+      },
+      "int8": {
+        "joint_mm": 53.43047590040672,
+        "max_joint_mm": 186.80205535733387,
+        "root_mm": 32.65098868440701,
+        "end_root_mm": 93.96414938385495,
+        "rotation_rmse": 0.015308461152017117,
+        "flags_changed": 21,
+        "embedding_rmse": 0.03582894429564476
+      },
+      "int4": {
+        "joint_mm": 108.50182540032216,
+        "max_joint_mm": 330.32843871386535,
+        "root_mm": 54.162841181226185,
+        "end_root_mm": 107.89897470340141,
+        "rotation_rmse": 0.029325295239686966,
+        "flags_changed": 17,
+        "embedding_rmse": 0.3706485629081726
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 199,
+        "slide_cm_s": 3.385432004928589,
+        "max_below_floor_mm": 6.960324764251709,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 201,
+        "slide_cm_s": 3.289874792098999,
+        "max_below_floor_mm": 7.328033447265625,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 206,
+        "slide_cm_s": 3.8709261417388916,
+        "max_below_floor_mm": 5.4954047203063965,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 183,
+        "slide_cm_s": 3.9481711387634277,
+        "max_below_floor_mm": 8.079949378967285,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 6,
+    "category": "locomotion",
+    "prompt": "A person walks sideways to the right, crossing their feet.",
+    "frames": 90,
+    "seed": 48,
+    "fp32_pilot": false,
+    "noise_sha256": "fc49d0e1fb15273dc03bc6c583a73149f85d24de8875b6629bf810e01e7cc98c",
+    "motion_s": {
+      "mlx-shared": 0.5064705838449299,
+      "torch-bf16": 2.1253029161598533,
+      "mlx-bf16": 0.7247619999106973,
+      "mlx-fp32": 0.4902310420293361,
+      "torch-fp32": 2.0298120831139386,
+      "mlx-int8": 0.5168554589617997,
+      "mlx-int4": 0.5655850840266794
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8540850421413779,
+      "mlx-bf16": 0.07524691708385944,
+      "mlx-fp32": 0.21536224987357855,
+      "torch-fp32": 0.44507791684009135,
+      "mlx-int8": 0.056672707898542285,
+      "mlx-int4": 0.12648841715417802
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.014810161248145362,
+        "max_joint_mm": 0.027912925787939587,
+        "root_mm": 0.014419742402990815,
+        "end_root_mm": 0.0166664009005249,
+        "rotation_rmse": 2.2072870251577115e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.8241273114571438,
+        "max_joint_mm": 3.372183547337684,
+        "root_mm": 0.7796798343279794,
+        "end_root_mm": 1.5898094752946583,
+        "rotation_rmse": 0.0002974846283905208,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0200835969299078
+      },
+      "fp32": {
+        "joint_mm": 0.014613133157544736,
+        "max_joint_mm": 0.0283340476515094,
+        "root_mm": 0.014259850626885923,
+        "end_root_mm": 0.021391674377762477,
+        "rotation_rmse": 2.3778438844601624e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.03983574162703e-06
+      },
+      "int8": {
+        "joint_mm": 13.358153880289768,
+        "max_joint_mm": 50.1470115534383,
+        "root_mm": 12.601061277669062,
+        "end_root_mm": 25.93681450500942,
+        "rotation_rmse": 0.0026750261895358562,
+        "flags_changed": 4,
+        "embedding_rmse": 0.0404386892914772
+      },
+      "int4": {
+        "joint_mm": 84.59130759252027,
+        "max_joint_mm": 197.7207837192446,
+        "root_mm": 81.55022338595303,
+        "end_root_mm": 163.9072954374043,
+        "rotation_rmse": 0.0074655842036008835,
+        "flags_changed": 16,
+        "embedding_rmse": 0.4173605442047119
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 119,
+        "slide_cm_s": 9.421773910522461,
+        "max_below_floor_mm": 2.152111291885376,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 119,
+        "slide_cm_s": 9.413727760314941,
+        "max_below_floor_mm": 2.124786376953125,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 117,
+        "slide_cm_s": 9.57715129852295,
+        "max_below_floor_mm": 2.2090766429901123,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 122,
+        "slide_cm_s": 9.27797794342041,
+        "max_below_floor_mm": 2.474238157272339,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 7,
+    "category": "locomotion",
+    "prompt": "A person starts to run from a standstill.",
+    "frames": 120,
+    "seed": 49,
+    "fp32_pilot": false,
+    "noise_sha256": "1240c8d90d7e1f946c14b9dbf4f2a11b74bf235a9c066377bea93078e9d0f946",
+    "motion_s": {
+      "mlx-shared": 0.6041602077893913,
+      "torch-bf16": 2.511512041091919,
+      "mlx-bf16": 0.8271038751117885,
+      "mlx-fp32": 0.5885793748311698,
+      "torch-fp32": 2.5302204999607056,
+      "mlx-int8": 0.6169087497983128,
+      "mlx-int4": 0.6705868751741946
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7587001251522452,
+      "mlx-bf16": 0.07432775013148785,
+      "mlx-fp32": 0.20648395805619657,
+      "torch-fp32": 0.45489166700281203,
+      "mlx-int8": 0.033573833061382174,
+      "mlx-int4": 0.031565000070258975
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.12108176045115966,
+        "max_joint_mm": 0.3445858868218449,
+        "root_mm": 0.12057994023410837,
+        "end_root_mm": 0.31303369367027767,
+        "rotation_rmse": 3.0900343972461997e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 8.671369956499758,
+        "max_joint_mm": 17.27501465813666,
+        "root_mm": 8.146905524151572,
+        "end_root_mm": 14.484307743585058,
+        "rotation_rmse": 0.0005364663666114211,
+        "flags_changed": 1,
+        "embedding_rmse": 0.016503706574440002
+      },
+      "fp32": {
+        "joint_mm": 0.10795823478763085,
+        "max_joint_mm": 0.3135716345864716,
+        "root_mm": 0.1075815018637032,
+        "end_root_mm": 0.2825169244945134,
+        "rotation_rmse": 2.8939668936800444e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.280759640096221e-06
+      },
+      "int8": {
+        "joint_mm": 9.899833004238172,
+        "max_joint_mm": 23.29473456420813,
+        "root_mm": 8.899613068261301,
+        "end_root_mm": 17.79535539511631,
+        "rotation_rmse": 0.0007768222130835056,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0371098518371582
+      },
+      "int4": {
+        "joint_mm": 170.1483254432061,
+        "max_joint_mm": 331.2706104389149,
+        "root_mm": 161.2436536458327,
+        "end_root_mm": 177.92369853520415,
+        "rotation_rmse": 0.010846767574548721,
+        "flags_changed": 17,
+        "embedding_rmse": 0.38511231541633606
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 227,
+        "slide_cm_s": 3.109369993209839,
+        "max_below_floor_mm": 16.921422958374023,
+        "frames_below_1cm": 13
+      },
+      "torch-bf16": {
+        "contact_pairs": 226,
+        "slide_cm_s": 3.1292221546173096,
+        "max_below_floor_mm": 16.971826553344727,
+        "frames_below_1cm": 13
+      },
+      "mlx-int8": {
+        "contact_pairs": 227,
+        "slide_cm_s": 3.10188627243042,
+        "max_below_floor_mm": 17.154865264892578,
+        "frames_below_1cm": 14
+      },
+      "mlx-int4": {
+        "contact_pairs": 213,
+        "slide_cm_s": 3.7145817279815674,
+        "max_below_floor_mm": 17.179336547851562,
+        "frames_below_1cm": 7
+      }
+    }
+  },
+  {
+    "id": 8,
+    "category": "locomotion",
+    "prompt": "A person runs and gradually stops.",
+    "frames": 150,
+    "seed": 50,
+    "fp32_pilot": false,
+    "noise_sha256": "4f3122d3e388a90931c1cf3d9e78a3bbdbd3e174db10efbf3042829d18c488f6",
+    "motion_s": {
+      "mlx-shared": 0.650179750053212,
+      "torch-bf16": 2.9066693750210106,
+      "mlx-bf16": 0.8629992911592126,
+      "mlx-fp32": 0.6282121669501066,
+      "torch-fp32": 2.948700125096366,
+      "mlx-int8": 0.6506535408552736,
+      "mlx-int4": 0.7046749170403928
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6339634999167174,
+      "mlx-bf16": 0.04738958412781358,
+      "mlx-fp32": 0.20370416692458093,
+      "torch-fp32": 0.4759279580321163,
+      "mlx-int8": 0.032856457866728306,
+      "mlx-int4": 0.031056666979566216
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.02265103732757746,
+        "max_joint_mm": 0.06207511307560746,
+        "root_mm": 0.02251858042735017,
+        "end_root_mm": 0.016703404114880454,
+        "rotation_rmse": 2.124124875990674e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 5.584027018232957,
+        "max_joint_mm": 8.549440488687258,
+        "root_mm": 5.587026350584708,
+        "end_root_mm": 7.737755876935962,
+        "rotation_rmse": 0.00014964335423428565,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01614484190940857
+      },
+      "fp32": {
+        "joint_mm": 0.02578803140355655,
+        "max_joint_mm": 0.06722157428094735,
+        "root_mm": 0.025299023699240142,
+        "end_root_mm": 0.063651795690454,
+        "rotation_rmse": 2.169469098589616e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.673422270367155e-06
+      },
+      "int8": {
+        "joint_mm": 48.136100333115714,
+        "max_joint_mm": 107.5249568301183,
+        "root_mm": 47.41176497714872,
+        "end_root_mm": 104.35507709791884,
+        "rotation_rmse": 0.0015008534537628293,
+        "flags_changed": 4,
+        "embedding_rmse": 0.035397008061409
+      },
+      "int4": {
+        "joint_mm": 513.6547138118834,
+        "max_joint_mm": 996.2330471133015,
+        "root_mm": 506.32576306734944,
+        "end_root_mm": 943.7493409934175,
+        "rotation_rmse": 0.010501012206077576,
+        "flags_changed": 36,
+        "embedding_rmse": 0.3782840669155121
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 275,
+        "slide_cm_s": 8.578059196472168,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 275,
+        "slide_cm_s": 8.569901466369629,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 271,
+        "slide_cm_s": 8.596341133117676,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 310,
+        "slide_cm_s": 6.47114896774292,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 9,
+    "category": "locomotion",
+    "prompt": "A person alternates between walking and jogging.",
+    "frames": 180,
+    "seed": 51,
+    "fp32_pilot": false,
+    "noise_sha256": "822e5a299387f101ade6992a9ee5010ff49020bd4340344db6f0922e709dc2be",
+    "motion_s": {
+      "mlx-shared": 0.7440720410086215,
+      "torch-bf16": 3.2687490419484675,
+      "mlx-bf16": 1.0361033340450376,
+      "mlx-fp32": 0.7259780410677195,
+      "torch-fp32": 3.3265878329984844,
+      "mlx-int8": 0.8130075829103589,
+      "mlx-int4": 0.8025845841038972
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7167740419972688,
+      "mlx-bf16": 0.049968875013291836,
+      "mlx-fp32": 0.20279816701076925,
+      "torch-fp32": 0.4588403331581503,
+      "mlx-int8": 0.032748666824772954,
+      "mlx-int4": 0.031191332964226604
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.03489512994826517,
+        "max_joint_mm": 0.12701792106598242,
+        "root_mm": 0.03432366374222177,
+        "end_root_mm": 0.11218387474866816,
+        "rotation_rmse": 1.9132153283862863e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 51.2191706642684,
+        "max_joint_mm": 103.44437493795881,
+        "root_mm": 48.718401453999284,
+        "end_root_mm": 100.88036291339267,
+        "rotation_rmse": 0.0022363965399563313,
+        "flags_changed": 4,
+        "embedding_rmse": 0.016391459852457047
+      },
+      "fp32": {
+        "joint_mm": 0.03161912413095127,
+        "max_joint_mm": 0.12149643663518428,
+        "root_mm": 0.030627844860527435,
+        "end_root_mm": 0.10785938089246092,
+        "rotation_rmse": 2.0481611500144936e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.158975571044721e-06
+      },
+      "int8": {
+        "joint_mm": 51.57348165179101,
+        "max_joint_mm": 107.4276715155157,
+        "root_mm": 47.975391953451265,
+        "end_root_mm": 24.091240486603716,
+        "rotation_rmse": 0.003970480524003506,
+        "flags_changed": 3,
+        "embedding_rmse": 0.03575422614812851
+      },
+      "int4": {
+        "joint_mm": 306.15974605402033,
+        "max_joint_mm": 714.8690617323795,
+        "root_mm": 304.80445812265293,
+        "end_root_mm": 64.41717398387797,
+        "rotation_rmse": 0.015378529205918312,
+        "flags_changed": 82,
+        "embedding_rmse": 0.3737802505493164
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 122,
+        "slide_cm_s": 7.004706382751465,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 121,
+        "slide_cm_s": 7.3308939933776855,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 120,
+        "slide_cm_s": 7.365325450897217,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 47,
+        "slide_cm_s": 3.121138334274292,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 10,
+    "category": "gestures",
+    "prompt": "A person waves their right hand.",
+    "frames": 60,
+    "seed": 52,
+    "fp32_pilot": false,
+    "noise_sha256": "3312fb13db269400825b0ba998784b8b67207906f056fd9b0ab54946974bb3d1",
+    "motion_s": {
+      "mlx-shared": 0.4293466249946505,
+      "torch-bf16": 1.6260521248914301,
+      "mlx-bf16": 0.5880725409369916,
+      "mlx-fp32": 0.4230048330500722,
+      "torch-fp32": 1.637574499938637,
+      "mlx-int8": 0.4520951670128852,
+      "mlx-int4": 0.459317791974172
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6266993330791593,
+      "mlx-bf16": 0.049399583134800196,
+      "mlx-fp32": 0.20986912515945733,
+      "torch-fp32": 0.4934881250374019,
+      "mlx-int8": 0.0317930830642581,
+      "mlx-int4": 0.03072862490080297
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.003287933250981441,
+        "max_joint_mm": 0.014945380698717512,
+        "root_mm": 0.000818397945690151,
+        "end_root_mm": 0.00050488036710434,
+        "rotation_rmse": 2.167528919017059e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.432697268408488,
+        "max_joint_mm": 5.600642012824162,
+        "root_mm": 0.1905774434815687,
+        "end_root_mm": 0.19302825251592554,
+        "rotation_rmse": 0.0006409513298422098,
+        "flags_changed": 0,
+        "embedding_rmse": 0.015053115785121918
+      },
+      "fp32": {
+        "joint_mm": 0.003174085890164808,
+        "max_joint_mm": 0.01668620193882405,
+        "root_mm": 0.0008516243582254103,
+        "end_root_mm": 0.00033811222937540696,
+        "rotation_rmse": 2.068558387691155e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.8107309592305683e-06
+      },
+      "int8": {
+        "joint_mm": 5.343298527419408,
+        "max_joint_mm": 35.501952037284845,
+        "root_mm": 0.2870187148569981,
+        "end_root_mm": 0.23471825062936294,
+        "rotation_rmse": 0.002217099769040942,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03314928710460663
+      },
+      "int4": {
+        "joint_mm": 76.19703105458382,
+        "max_joint_mm": 534.5538677342436,
+        "root_mm": 2.0535341429627247,
+        "end_root_mm": 1.8299624980754725,
+        "rotation_rmse": 0.02913113497197628,
+        "flags_changed": 0,
+        "embedding_rmse": 0.35121506452560425
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.9782141447067261,
+        "max_below_floor_mm": 1.4778859615325928,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.9794203042984009,
+        "max_below_floor_mm": 1.4652609825134277,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.9903990030288696,
+        "max_below_floor_mm": 1.5107319355010986,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.9910643100738525,
+        "max_below_floor_mm": 1.484323263168335,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 11,
+    "category": "gestures",
+    "prompt": "A person nods twice while standing still.",
+    "frames": 90,
+    "seed": 53,
+    "fp32_pilot": true,
+    "noise_sha256": "f1f2f3a8489ef55e4e56a61433097b31f8fd5c3cdf74281f3a4a599e64412bdd",
+    "motion_s": {
+      "mlx-shared": 0.5080609167926013,
+      "torch-bf16": 2.0182267089840025,
+      "mlx-bf16": 0.6846864589024335,
+      "mlx-fp32": 0.501615459099412,
+      "torch-fp32": 2.0325123339425772,
+      "mlx-int8": 0.5294181671924889,
+      "mlx-int4": 0.5295542499516159
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.670923582976684,
+      "mlx-bf16": 0.051389167085289955,
+      "mlx-fp32": 0.2026943750679493,
+      "torch-fp32": 0.4820389999076724,
+      "mlx-int8": 0.03223420889116824,
+      "mlx-int4": 0.03097970806993544
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0069128438516437634,
+        "max_joint_mm": 0.01265112589270526,
+        "root_mm": 0.0061687532164924055,
+        "end_root_mm": 0.004576328489900809,
+        "rotation_rmse": 1.6357128060917603e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.3277340268196624,
+        "max_joint_mm": 0.6202447170614694,
+        "root_mm": 0.2938044210972631,
+        "end_root_mm": 0.19792512200883927,
+        "rotation_rmse": 8.573329250793904e-05,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0205230675637722
+      },
+      "fp32": {
+        "joint_mm": 0.006999869227120436,
+        "max_joint_mm": 0.012654806208988572,
+        "root_mm": 0.006250481610960274,
+        "end_root_mm": 0.005011512504638111,
+        "rotation_rmse": 1.611980223970022e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.07747881783871e-06
+      },
+      "int8": {
+        "joint_mm": 0.34677999071509447,
+        "max_joint_mm": 1.2770909218044755,
+        "root_mm": 0.43237326823165656,
+        "end_root_mm": 0.2757726667113375,
+        "rotation_rmse": 0.00023084235726855695,
+        "flags_changed": 0,
+        "embedding_rmse": 0.038386378437280655
+      },
+      "int4": {
+        "joint_mm": 7.785429701459847,
+        "max_joint_mm": 14.977790176324065,
+        "root_mm": 0.733441060715071,
+        "end_root_mm": 0.3438763652951695,
+        "rotation_rmse": 0.0058744545094668865,
+        "flags_changed": 0,
+        "embedding_rmse": 0.4057343304157257
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.5636997222900391,
+        "max_below_floor_mm": 1.8236581087112427,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.5635080337524414,
+        "max_below_floor_mm": 1.8185973167419434,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.563802182674408,
+        "max_below_floor_mm": 1.83006751537323,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.5647435784339905,
+        "max_below_floor_mm": 2.002537250518799,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 12,
+    "category": "gestures",
+    "prompt": "A person claps three times at chest height.",
+    "frames": 120,
+    "seed": 54,
+    "fp32_pilot": false,
+    "noise_sha256": "03b804cc60febb336381b878b1c7a4e2d3ff04d902c6f03390743a562933d3d7",
+    "motion_s": {
+      "mlx-shared": 0.6075278338976204,
+      "torch-bf16": 2.5146397498901933,
+      "mlx-bf16": 0.8206087499856949,
+      "mlx-fp32": 0.6031634579412639,
+      "torch-fp32": 2.4912008340470493,
+      "mlx-int8": 0.6741089578717947,
+      "mlx-int4": 0.6548491248395294
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7605048748664558,
+      "mlx-bf16": 0.08280199998989701,
+      "mlx-fp32": 0.21123316697776318,
+      "torch-fp32": 0.4582175000105053,
+      "mlx-int8": 0.032904457999393344,
+      "mlx-int4": 0.031098874984309077
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.002725267971331632,
+        "max_joint_mm": 0.011440836707155481,
+        "root_mm": 0.0009943397276413796,
+        "end_root_mm": 0.0011486741748082479,
+        "rotation_rmse": 2.0832044356211554e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.1414562313785488,
+        "max_joint_mm": 7.371639578107373,
+        "root_mm": 0.11317544536518646,
+        "end_root_mm": 0.1403910401445782,
+        "rotation_rmse": 0.00046420376747846603,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017797019332647324
+      },
+      "fp32": {
+        "joint_mm": 0.0026871609038883817,
+        "max_joint_mm": 0.011459780134767925,
+        "root_mm": 0.0008664385381404819,
+        "end_root_mm": 0.0008979055738237015,
+        "rotation_rmse": 2.0550075987557648e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.3838872443302535e-06
+      },
+      "int8": {
+        "joint_mm": 1.6037832024372933,
+        "max_joint_mm": 7.323119479813507,
+        "root_mm": 0.07501473240805613,
+        "end_root_mm": 0.05313061298884236,
+        "rotation_rmse": 0.0007153885089792311,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03725506737828255
+      },
+      "int4": {
+        "joint_mm": 47.09060385395809,
+        "max_joint_mm": 517.840467982099,
+        "root_mm": 4.929520090441662,
+        "end_root_mm": 5.670443231663817,
+        "rotation_rmse": 0.02201506681740284,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3700501024723053
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.0060045719146729,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 0.9923114776611328,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.0081419944763184,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 714,
+        "slide_cm_s": 0.9840946197509766,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 13,
+    "category": "gestures",
+    "prompt": "A person points to the left and looks in that direction.",
+    "frames": 150,
+    "seed": 55,
+    "fp32_pilot": false,
+    "noise_sha256": "a82264b8f90af528451ae5dbde968194ee42e7a92115728215f2e86e002779d3",
+    "motion_s": {
+      "mlx-shared": 0.6568014160729945,
+      "torch-bf16": 2.944441458210349,
+      "mlx-bf16": 0.8316286250483245,
+      "mlx-fp32": 0.6321156248450279,
+      "torch-fp32": 2.9574854171369225,
+      "mlx-int8": 0.6501353750936687,
+      "mlx-int4": 0.6967502909246832
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8506516669876873,
+      "mlx-bf16": 0.0876400419510901,
+      "mlx-fp32": 0.21610200009308755,
+      "torch-fp32": 0.4558537919074297,
+      "mlx-int8": 0.05488141695968807,
+      "mlx-int4": 0.05554145900532603
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0032900761096021887,
+        "max_joint_mm": 0.013199106752685368,
+        "root_mm": 0.0014663907992213216,
+        "end_root_mm": 0.002734939702345595,
+        "rotation_rmse": 1.459427721783868e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.2773744889723081,
+        "max_joint_mm": 1.1539876195650196,
+        "root_mm": 0.03526259719779308,
+        "end_root_mm": 0.057185506492887006,
+        "rotation_rmse": 0.00011790981807280332,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01721242442727089
+      },
+      "fp32": {
+        "joint_mm": 0.003384553978255728,
+        "max_joint_mm": 0.014450873563960208,
+        "root_mm": 0.0015925501814307466,
+        "end_root_mm": 0.0024811621984192774,
+        "rotation_rmse": 1.4653300013378612e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.280170742276823e-06
+      },
+      "int8": {
+        "joint_mm": 2.555383497113293,
+        "max_joint_mm": 17.855268317988216,
+        "root_mm": 0.23826350597602902,
+        "end_root_mm": 0.05495046913522411,
+        "rotation_rmse": 0.0008883774862624705,
+        "flags_changed": 0,
+        "embedding_rmse": 0.036481477320194244
+      },
+      "int4": {
+        "joint_mm": 20.611240619820848,
+        "max_joint_mm": 55.52466616097303,
+        "root_mm": 4.724395325173984,
+        "end_root_mm": 3.635833538392336,
+        "rotation_rmse": 0.008982602506875992,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3836371898651123
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6939661502838135,
+        "max_below_floor_mm": 5.663007736206055,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6937255859375,
+        "max_below_floor_mm": 5.669355392456055,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6917551159858704,
+        "max_below_floor_mm": 5.6559295654296875,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6670235395431519,
+        "max_below_floor_mm": 4.074988842010498,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 14,
+    "category": "gestures",
+    "prompt": "A person raises both hands and holds them above their head.",
+    "frames": 180,
+    "seed": 56,
+    "fp32_pilot": false,
+    "noise_sha256": "b46ab1a5fd223ce398f8c779e3ff1a44a50b21da0329b6c2490f10aa458debcb",
+    "motion_s": {
+      "mlx-shared": 0.7531088751275092,
+      "torch-bf16": 3.2790774169843644,
+      "mlx-bf16": 0.8926791250705719,
+      "mlx-fp32": 0.7253326668869704,
+      "torch-fp32": 3.3416438749991357,
+      "mlx-int8": 0.7980053329374641,
+      "mlx-int4": 0.7790512919891626
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8593570829834789,
+      "mlx-bf16": 0.09116141684353352,
+      "mlx-fp32": 0.21988666709512472,
+      "torch-fp32": 0.4226326250936836,
+      "mlx-int8": 0.05540800001472235,
+      "mlx-int4": 0.05489370785653591
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.003372814174753388,
+        "max_joint_mm": 0.01295174952035857,
+        "root_mm": 0.001779954679319093,
+        "end_root_mm": 0.0023849554630969464,
+        "rotation_rmse": 2.315297479071887e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 2.6283741599668113,
+        "max_joint_mm": 51.826138605505456,
+        "root_mm": 0.2597344482083071,
+        "end_root_mm": 0.863502811071053,
+        "rotation_rmse": 0.0027650243137031794,
+        "flags_changed": 0,
+        "embedding_rmse": 0.015685098245739937
+      },
+      "fp32": {
+        "joint_mm": 0.003619835968484095,
+        "max_joint_mm": 0.020506623747655894,
+        "root_mm": 0.0016278709177178345,
+        "end_root_mm": 0.002306412035603522,
+        "rotation_rmse": 2.525277977838414e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.6443000226427102e-06
+      },
+      "int8": {
+        "joint_mm": 7.471655352041207,
+        "max_joint_mm": 142.5116915737207,
+        "root_mm": 0.7708240879903056,
+        "end_root_mm": 3.0263063345998718,
+        "rotation_rmse": 0.007824577391147614,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03709245100617409
+      },
+      "int4": {
+        "joint_mm": 31.764821398515505,
+        "max_joint_mm": 208.76648646483824,
+        "root_mm": 1.5991721394230065,
+        "end_root_mm": 1.500071279521092,
+        "rotation_rmse": 0.017020029947161674,
+        "flags_changed": 0,
+        "embedding_rmse": 0.38614651560783386
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.9951220750808716,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.9992705583572388,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.9818742871284485,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.9934395551681519,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 15,
+    "category": "gestures",
+    "prompt": "A person shrugs their shoulders.",
+    "frames": 60,
+    "seed": 57,
+    "fp32_pilot": false,
+    "noise_sha256": "576cb681d9ace0741fdc307879961db29931dc9aa9d019d7f5b3e878cd2931a6",
+    "motion_s": {
+      "mlx-shared": 0.43477425002492964,
+      "torch-bf16": 1.6957167501095682,
+      "mlx-bf16": 0.5119979579467326,
+      "mlx-fp32": 0.4328006661962718,
+      "torch-fp32": 1.6639367919415236,
+      "mlx-int8": 0.44033833406865597,
+      "mlx-int4": 0.43419950013048947
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6344037090893835,
+      "mlx-bf16": 0.05588825000450015,
+      "mlx-fp32": 0.21048624999821186,
+      "torch-fp32": 0.4589155421126634,
+      "mlx-int8": 0.032400250202044845,
+      "mlx-int4": 0.030959249939769506
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0029189753592831886,
+        "max_joint_mm": 0.00659790454583222,
+        "root_mm": 0.0007631286993625766,
+        "end_root_mm": 0.000468061638278617,
+        "rotation_rmse": 2.4435139494016767e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.1386633266693538,
+        "max_joint_mm": 4.471301303518545,
+        "root_mm": 0.040360680125006536,
+        "end_root_mm": 0.08050599102047326,
+        "rotation_rmse": 0.0010037294123321772,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017168207094073296
+      },
+      "fp32": {
+        "joint_mm": 0.0027787927628347884,
+        "max_joint_mm": 0.005944410138467549,
+        "root_mm": 0.0008284823702914841,
+        "end_root_mm": 0.0006406450135894251,
+        "rotation_rmse": 2.493060719643836e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.446717412065482e-06
+      },
+      "int8": {
+        "joint_mm": 2.487964333035864,
+        "max_joint_mm": 9.895454394176658,
+        "root_mm": 0.08528995215609642,
+        "end_root_mm": 0.08983168717940464,
+        "rotation_rmse": 0.0022584337275475264,
+        "flags_changed": 0,
+        "embedding_rmse": 0.036967381834983826
+      },
+      "int4": {
+        "joint_mm": 4.080244732833275,
+        "max_joint_mm": 14.17588587639562,
+        "root_mm": 0.5418893778932152,
+        "end_root_mm": 0.6335229921976788,
+        "rotation_rmse": 0.0034063791390508413,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3666975498199463
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 1.1329184770584106,
+        "max_below_floor_mm": 1.189293384552002,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 1.1286524534225464,
+        "max_below_floor_mm": 1.214742660522461,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 354,
+        "slide_cm_s": 1.1260415315628052,
+        "max_below_floor_mm": 1.2335498332977295,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 354,
+        "slide_cm_s": 1.1451345682144165,
+        "max_below_floor_mm": 1.208878993988037,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 16,
+    "category": "gestures",
+    "prompt": "A person folds their arms across their chest.",
+    "frames": 90,
+    "seed": 58,
+    "fp32_pilot": true,
+    "noise_sha256": "d8abb52f8e1cba55cbeecf25c834e67f14f77046ba9abf2e04c0ccc2fc3402d5",
+    "motion_s": {
+      "mlx-shared": 0.5161562920548022,
+      "torch-bf16": 2.0301353328395635,
+      "mlx-bf16": 0.5925076249986887,
+      "mlx-fp32": 0.505919833201915,
+      "torch-fp32": 2.0002006660215557,
+      "mlx-int8": 0.5284284169320017,
+      "mlx-int4": 0.5215081670321524
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7223836658522487,
+      "mlx-bf16": 0.0593858330976218,
+      "mlx-fp32": 0.20374616608023643,
+      "torch-fp32": 0.4775877499487251,
+      "mlx-int8": 0.032367083011195064,
+      "mlx-int4": 0.03083337494172156
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.004860590828148727,
+        "max_joint_mm": 0.014332539191173653,
+        "root_mm": 0.0022227261508639727,
+        "end_root_mm": 0.0028421554177668596,
+        "rotation_rmse": 2.543161372159375e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 2.36454078714844,
+        "max_joint_mm": 17.24663960589242,
+        "root_mm": 0.22260161760393504,
+        "end_root_mm": 0.332752369262258,
+        "rotation_rmse": 0.0009619917254894972,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017549779266119003
+      },
+      "fp32": {
+        "joint_mm": 0.005616709121047968,
+        "max_joint_mm": 0.0162947195574528,
+        "root_mm": 0.002175760047286014,
+        "end_root_mm": 0.003101466940891459,
+        "rotation_rmse": 2.803207507895422e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.282689926389139e-06
+      },
+      "int8": {
+        "joint_mm": 2.6366710012031134,
+        "max_joint_mm": 7.562534932838397,
+        "root_mm": 1.0854986692993918,
+        "end_root_mm": 1.3775768540729008,
+        "rotation_rmse": 0.0015733009204268456,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03823693469166756
+      },
+      "int4": {
+        "joint_mm": 101.4278806777674,
+        "max_joint_mm": 758.4960058869428,
+        "root_mm": 25.53604511912375,
+        "end_root_mm": 24.293758232923334,
+        "rotation_rmse": 0.05861024931073189,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3857136368751526
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.710940957069397,
+        "max_below_floor_mm": 1.7507095336914062,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.7179436087608337,
+        "max_below_floor_mm": 1.7781257629394531,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.7091912627220154,
+        "max_below_floor_mm": 1.6967412233352661,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.8874379992485046,
+        "max_below_floor_mm": 1.4951974153518677,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 17,
+    "category": "gestures",
+    "prompt": "A person gives a small bow and straightens up.",
+    "frames": 120,
+    "seed": 59,
+    "fp32_pilot": false,
+    "noise_sha256": "c5a10a94336264c9b854ee5d138d2be671b34e98b01f3ba614dcb0121426cd4a",
+    "motion_s": {
+      "mlx-shared": 0.6127052090596408,
+      "torch-bf16": 2.3925086660310626,
+      "mlx-bf16": 0.7525775828398764,
+      "mlx-fp32": 0.5934695841278881,
+      "torch-fp32": 2.5440147081390023,
+      "mlx-int8": 0.6456724170129746,
+      "mlx-int4": 0.6521730001550168
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8115051670465618,
+      "mlx-bf16": 0.09964166698046029,
+      "mlx-fp32": 0.21750045893713832,
+      "torch-fp32": 0.4552806669380516,
+      "mlx-int8": 0.05639266595244408,
+      "mlx-int4": 0.05523400008678436
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0024233978687917207,
+        "max_joint_mm": 0.009476119281284242,
+        "root_mm": 0.0010026935762834635,
+        "end_root_mm": 0.0011094037881792303,
+        "rotation_rmse": 1.4175908518154756e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.394015915761524,
+        "max_joint_mm": 1.473711142361078,
+        "root_mm": 0.1859407012612904,
+        "end_root_mm": 0.06475340169897198,
+        "rotation_rmse": 0.0002076868840958923,
+        "flags_changed": 0,
+        "embedding_rmse": 0.014632508158683777
+      },
+      "fp32": {
+        "joint_mm": 0.002476026114650657,
+        "max_joint_mm": 0.009984061258663229,
+        "root_mm": 0.0008519029675679109,
+        "end_root_mm": 0.0012456320190805915,
+        "rotation_rmse": 1.4365264178195503e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.272083970136009e-06
+      },
+      "int8": {
+        "joint_mm": 1.1392732001327952,
+        "max_joint_mm": 4.968850047361336,
+        "root_mm": 0.34405317322419293,
+        "end_root_mm": 0.26524858046271027,
+        "rotation_rmse": 0.0005745825474150479,
+        "flags_changed": 0,
+        "embedding_rmse": 0.036070533096790314
+      },
+      "int4": {
+        "joint_mm": 10.072064042393192,
+        "max_joint_mm": 38.86180465951961,
+        "root_mm": 2.375918729157625,
+        "end_root_mm": 3.535367379194433,
+        "rotation_rmse": 0.004749102983623743,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3862607777118683
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.0782777070999146,
+        "max_below_floor_mm": 5.473779678344727,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.077721118927002,
+        "max_below_floor_mm": 5.468606948852539,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.0803128480911255,
+        "max_below_floor_mm": 5.504995346069336,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.0540223121643066,
+        "max_below_floor_mm": 5.439942836761475,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 18,
+    "category": "gestures",
+    "prompt": "A person shields their eyes with one hand and looks around.",
+    "frames": 150,
+    "seed": 60,
+    "fp32_pilot": false,
+    "noise_sha256": "2cd17428e79d28345228e1b11cf33627dc3e2b9d5e8918d05d45a7a39dfcd766",
+    "motion_s": {
+      "mlx-shared": 0.654986958950758,
+      "torch-bf16": 2.8373140420299023,
+      "mlx-bf16": 0.7535669167991728,
+      "mlx-fp32": 0.6370035829022527,
+      "torch-fp32": 3.0088915419764817,
+      "mlx-int8": 0.6451254580169916,
+      "mlx-int4": 0.7331724169198424
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.9171606248710304,
+      "mlx-bf16": 0.10251758410595357,
+      "mlx-fp32": 0.2145496248267591,
+      "torch-fp32": 0.4310929998755455,
+      "mlx-int8": 0.05534474994055927,
+      "mlx-int4": 0.055776875000447035
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.003090590248310874,
+        "max_joint_mm": 0.01212452830428496,
+        "root_mm": 0.0011247810622990754,
+        "end_root_mm": 0.0009154055011561099,
+        "rotation_rmse": 2.1412761270767078e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.8000427495412605,
+        "max_joint_mm": 9.143244008532838,
+        "root_mm": 0.3079867470949868,
+        "end_root_mm": 0.1483421105478452,
+        "rotation_rmse": 0.001000091666355729,
+        "flags_changed": 0,
+        "embedding_rmse": 0.014606406912207603
+      },
+      "fp32": {
+        "joint_mm": 0.0032876383771983193,
+        "max_joint_mm": 0.01214242586341957,
+        "root_mm": 0.0012363989474886946,
+        "end_root_mm": 0.0009490803378933322,
+        "rotation_rmse": 2.1078592453704914e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.074709067936055e-06
+      },
+      "int8": {
+        "joint_mm": 4.8165260023338705,
+        "max_joint_mm": 21.883324647392165,
+        "root_mm": 1.053962709482152,
+        "end_root_mm": 0.45562770459059104,
+        "rotation_rmse": 0.0025806257035583258,
+        "flags_changed": 0,
+        "embedding_rmse": 0.036345258355140686
+      },
+      "int4": {
+        "joint_mm": 3.7045847850181786,
+        "max_joint_mm": 21.62543229903177,
+        "root_mm": 0.5503544504817685,
+        "end_root_mm": 0.5261926370338919,
+        "rotation_rmse": 0.0032724335324019194,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3594096601009369
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6558495163917542,
+        "max_below_floor_mm": 3.717940330505371,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6541740298271179,
+        "max_below_floor_mm": 3.7102699279785156,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6603315472602844,
+        "max_below_floor_mm": 3.8186702728271484,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.6632587909698486,
+        "max_below_floor_mm": 3.55175518989563,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 19,
+    "category": "gestures",
+    "prompt": "A person reaches up with the right hand, then lowers it slowly.",
+    "frames": 180,
+    "seed": 61,
+    "fp32_pilot": false,
+    "noise_sha256": "622a72c81e7f173bfbac223821917dc628abda22bf0e7506a5d02368e377b249",
+    "motion_s": {
+      "mlx-shared": 0.7483157499227673,
+      "torch-bf16": 3.186302291927859,
+      "mlx-bf16": 0.8514843750745058,
+      "mlx-fp32": 0.7302879998460412,
+      "torch-fp32": 3.3800674171652645,
+      "mlx-int8": 0.7466581671033055,
+      "mlx-int4": 0.8575009170453995
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.9406496670562774,
+      "mlx-bf16": 0.10581920808181167,
+      "mlx-fp32": 0.22245712508447468,
+      "torch-fp32": 0.4245224171318114,
+      "mlx-int8": 0.056289708940312266,
+      "mlx-int4": 0.05543866707012057
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0023779156546223736,
+        "max_joint_mm": 0.01494229867007288,
+        "root_mm": 0.001536190048635246,
+        "end_root_mm": 0.0011612214484525729,
+        "rotation_rmse": 1.7799745819502277e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 2.0953424978777773,
+        "max_joint_mm": 10.958619095494804,
+        "root_mm": 1.2310136383970625,
+        "end_root_mm": 0.1674970648671463,
+        "rotation_rmse": 0.001258860225789249,
+        "flags_changed": 13,
+        "embedding_rmse": 0.015727782621979713
+      },
+      "fp32": {
+        "joint_mm": 0.002304712598197741,
+        "max_joint_mm": 0.016166736695658036,
+        "root_mm": 0.001549958262209788,
+        "end_root_mm": 0.0016984434194163604,
+        "rotation_rmse": 1.6950818917393917e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.14609894505702e-06
+      },
+      "int8": {
+        "joint_mm": 5.470714947144436,
+        "max_joint_mm": 28.74560951675595,
+        "root_mm": 4.1905391543712325,
+        "end_root_mm": 0.8139619562595437,
+        "rotation_rmse": 0.0036690677516162395,
+        "flags_changed": 35,
+        "embedding_rmse": 0.0361388623714447
+      },
+      "int4": {
+        "joint_mm": 22.023807187617418,
+        "max_joint_mm": 149.21817114572175,
+        "root_mm": 13.577069342537452,
+        "end_root_mm": 4.626190177078452,
+        "rotation_rmse": 0.013782579451799393,
+        "flags_changed": 97,
+        "embedding_rmse": 0.3753935694694519
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 956,
+        "slide_cm_s": 1.3504751920700073,
+        "max_below_floor_mm": 6.519721984863281,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 946,
+        "slide_cm_s": 1.2859067916870117,
+        "max_below_floor_mm": 6.906986236572266,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 996,
+        "slide_cm_s": 1.148961067199707,
+        "max_below_floor_mm": 5.284611225128174,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 1055,
+        "slide_cm_s": 1.0548385381698608,
+        "max_below_floor_mm": 6.509568691253662,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 20,
+    "category": "balance",
+    "prompt": "A person balances on the left foot.",
+    "frames": 60,
+    "seed": 62,
+    "fp32_pilot": false,
+    "noise_sha256": "2acefc978f599a9152a0ec8901d1119da50862aba9fa7c7417a2a71d1c8c0701",
+    "motion_s": {
+      "mlx-shared": 0.44279308384284377,
+      "torch-bf16": 1.6774698330555111,
+      "mlx-bf16": 0.5120379589498043,
+      "mlx-fp32": 0.4222312499769032,
+      "torch-fp32": 1.6780195829924196,
+      "mlx-int8": 0.4505318331066519,
+      "mlx-int4": 0.5063022498507053
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7001238751690835,
+      "mlx-bf16": 0.06487179198302329,
+      "mlx-fp32": 0.21144691691733897,
+      "torch-fp32": 0.4429823749233037,
+      "mlx-int8": 0.03306787507608533,
+      "mlx-int4": 0.0308470840100199
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0031864468542767625,
+        "max_joint_mm": 0.00697167775582449,
+        "root_mm": 0.0027582628415327437,
+        "end_root_mm": 0.0045858611065105175,
+        "rotation_rmse": 2.0754634988406906e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.36186775415537287,
+        "max_joint_mm": 0.8623985098231175,
+        "root_mm": 0.230029586999539,
+        "end_root_mm": 0.5446596568851441,
+        "rotation_rmse": 0.00016138168575707823,
+        "flags_changed": 0,
+        "embedding_rmse": 0.018558571115136147
+      },
+      "fp32": {
+        "joint_mm": 0.003161558263843522,
+        "max_joint_mm": 0.006580462491075581,
+        "root_mm": 0.002755377663971679,
+        "end_root_mm": 0.0044597194209435725,
+        "rotation_rmse": 2.1239036414044676e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.803221145266434e-06
+      },
+      "int8": {
+        "joint_mm": 2.61477521987936,
+        "max_joint_mm": 4.770166672577335,
+        "root_mm": 2.0306863537693602,
+        "end_root_mm": 3.135444475266501,
+        "rotation_rmse": 0.0009298720397055149,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03757993131875992
+      },
+      "int4": {
+        "joint_mm": 20.67771091170823,
+        "max_joint_mm": 40.78688176235749,
+        "root_mm": 13.382968181149351,
+        "end_root_mm": 19.82220215952534,
+        "rotation_rmse": 0.012987983413040638,
+        "flags_changed": 0,
+        "embedding_rmse": 0.38393881916999817
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.8433046340942383,
+        "max_below_floor_mm": 4.58622932434082,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.8440576791763306,
+        "max_below_floor_mm": 4.572570323944092,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.8399984240531921,
+        "max_below_floor_mm": 4.527881622314453,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.7645607590675354,
+        "max_below_floor_mm": 2.8246138095855713,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 21,
+    "category": "balance",
+    "prompt": "A person raises the right knee to waist height.",
+    "frames": 90,
+    "seed": 63,
+    "fp32_pilot": false,
+    "noise_sha256": "32a2ce97b882fb9fb4a3d63af2aa2d7265121d0ca884b7d5c7a4e5692f0090ab",
+    "motion_s": {
+      "mlx-shared": 0.5180875828955323,
+      "torch-bf16": 2.055278541985899,
+      "mlx-bf16": 0.5987920840270817,
+      "mlx-fp32": 0.4984036670066416,
+      "torch-fp32": 2.1380175829399377,
+      "mlx-int8": 0.5641838749870658,
+      "mlx-int4": 0.6031048749573529
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7724557500332594,
+      "mlx-bf16": 0.09949095803312957,
+      "mlx-fp32": 0.21355795790441334,
+      "torch-fp32": 0.4323804168961942,
+      "mlx-int8": 0.03333279211074114,
+      "mlx-int4": 0.031394582940265536
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0035955481256617562,
+        "max_joint_mm": 0.012637577755554193,
+        "root_mm": 0.0020436368008237616,
+        "end_root_mm": 0.00461878649515215,
+        "rotation_rmse": 2.449122575853835e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.7810990213991887,
+        "max_joint_mm": 7.654035547498084,
+        "root_mm": 0.4963376854628134,
+        "end_root_mm": 1.5141960498690332,
+        "rotation_rmse": 0.0008722904603928328,
+        "flags_changed": 2,
+        "embedding_rmse": 0.017084144055843353
+      },
+      "fp32": {
+        "joint_mm": 0.003584772138038971,
+        "max_joint_mm": 0.013177185394368546,
+        "root_mm": 0.002180625875111335,
+        "end_root_mm": 0.004950816289476588,
+        "rotation_rmse": 2.4106061573547777e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.136092113389168e-06
+      },
+      "int8": {
+        "joint_mm": 2.159109740377489,
+        "max_joint_mm": 12.003785002135736,
+        "root_mm": 0.9703254561085496,
+        "end_root_mm": 0.7073047374853635,
+        "rotation_rmse": 0.0015830068150535226,
+        "flags_changed": 2,
+        "embedding_rmse": 0.038596730679273605
+      },
+      "int4": {
+        "joint_mm": 22.093250146102385,
+        "max_joint_mm": 96.17964312359815,
+        "root_mm": 12.489977722804515,
+        "end_root_mm": 6.342557090130856,
+        "rotation_rmse": 0.015076578594744205,
+        "flags_changed": 3,
+        "embedding_rmse": 0.40180113911628723
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 320,
+        "slide_cm_s": 2.149717092514038,
+        "max_below_floor_mm": 7.8088531494140625,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 318,
+        "slide_cm_s": 2.074415445327759,
+        "max_below_floor_mm": 7.89874792098999,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 318,
+        "slide_cm_s": 2.063507556915283,
+        "max_below_floor_mm": 7.97360372543335,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 317,
+        "slide_cm_s": 2.2331957817077637,
+        "max_below_floor_mm": 7.877856254577637,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 22,
+    "category": "balance",
+    "prompt": "A person stretches both arms out and leans to the side.",
+    "frames": 120,
+    "seed": 64,
+    "fp32_pilot": true,
+    "noise_sha256": "cf3659f527c280ab850ab40419f5a8dff615571c70039b0b046edecaaa94735e",
+    "motion_s": {
+      "mlx-shared": 0.6110977500211447,
+      "torch-bf16": 2.434257041895762,
+      "mlx-bf16": 0.7180934578645974,
+      "mlx-fp32": 0.6071065838914365,
+      "torch-fp32": 2.4526903750374913,
+      "mlx-int8": 0.6362384168896824,
+      "mlx-int4": 0.7674322498496622
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.857157250167802,
+      "mlx-bf16": 0.10972524993121624,
+      "mlx-fp32": 0.2150343330577016,
+      "torch-fp32": 0.43355070799589157,
+      "mlx-int8": 0.05561508401297033,
+      "mlx-int4": 0.055129915941506624
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.014727629929042042,
+        "max_joint_mm": 0.026759498467727565,
+        "root_mm": 0.01420848074303616,
+        "end_root_mm": 0.016681156517204945,
+        "rotation_rmse": 2.307337808815646e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 10.79798876812681,
+        "max_joint_mm": 112.34809633835575,
+        "root_mm": 1.1701516636386324,
+        "end_root_mm": 1.68081961858808,
+        "rotation_rmse": 0.007409167475998402,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017872467637062073
+      },
+      "fp32": {
+        "joint_mm": 0.015222671807898876,
+        "max_joint_mm": 0.03766978256639891,
+        "root_mm": 0.013835286308700874,
+        "end_root_mm": 0.015551490567303395,
+        "rotation_rmse": 3.0123208034638083e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.932432264264207e-06
+      },
+      "int8": {
+        "joint_mm": 16.01624180765809,
+        "max_joint_mm": 162.2534989397993,
+        "root_mm": 1.2860653560445205,
+        "end_root_mm": 2.037855614256972,
+        "rotation_rmse": 0.009650059975683689,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0382675863802433
+      },
+      "int4": {
+        "joint_mm": 209.108506184245,
+        "max_joint_mm": 876.4142222213952,
+        "root_mm": 131.2540962376688,
+        "end_root_mm": 160.30370273157234,
+        "rotation_rmse": 0.0698225349187851,
+        "flags_changed": 22,
+        "embedding_rmse": 0.3915160894393921
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 659,
+        "slide_cm_s": 1.6596931219100952,
+        "max_below_floor_mm": 2.37353515625,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 659,
+        "slide_cm_s": 1.6507154703140259,
+        "max_below_floor_mm": 2.394258975982666,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 659,
+        "slide_cm_s": 1.6511411666870117,
+        "max_below_floor_mm": 2.3918206691741943,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 681,
+        "slide_cm_s": 1.4113402366638184,
+        "max_below_floor_mm": 0.6172471046447754,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 23,
+    "category": "balance",
+    "prompt": "A person rises onto their toes and settles back onto both feet.",
+    "frames": 150,
+    "seed": 65,
+    "fp32_pilot": false,
+    "noise_sha256": "d68826c365bcae30c07639b6f3920af4634d5cda5bcdfde6bb58229dcef991c1",
+    "motion_s": {
+      "mlx-shared": 0.6535749591421336,
+      "torch-bf16": 2.8706607499625534,
+      "mlx-bf16": 0.7682208339683712,
+      "mlx-fp32": 0.6371351249981672,
+      "torch-fp32": 3.0648806251119822,
+      "mlx-int8": 0.6821164169814438,
+      "mlx-int4": 0.80258012493141
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.898777165915817,
+      "mlx-bf16": 0.1099819999653846,
+      "mlx-fp32": 0.2211595829576254,
+      "torch-fp32": 0.43559054215438664,
+      "mlx-int8": 0.05592312500812113,
+      "mlx-int4": 0.05475283297710121
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0032059755107937595,
+        "max_joint_mm": 0.008599326533769415,
+        "root_mm": 0.002046830664444671,
+        "end_root_mm": 0.0029065716642048037,
+        "rotation_rmse": 2.0392540136526804e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.34254132255262776,
+        "max_joint_mm": 0.9000367947395006,
+        "root_mm": 0.16356281421360758,
+        "end_root_mm": 0.11014075946516964,
+        "rotation_rmse": 0.0002104255836457014,
+        "flags_changed": 0,
+        "embedding_rmse": 0.018929505720734596
+      },
+      "fp32": {
+        "joint_mm": 0.0028908184704241444,
+        "max_joint_mm": 0.008311191951656466,
+        "root_mm": 0.0017275696166150522,
+        "end_root_mm": 0.0023960748937795653,
+        "rotation_rmse": 2.0292604858695995e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.103107469039969e-06
+      },
+      "int8": {
+        "joint_mm": 1.5017842168868376,
+        "max_joint_mm": 3.165453967312515,
+        "root_mm": 0.5127900458339311,
+        "end_root_mm": 0.19251256179725298,
+        "rotation_rmse": 0.0005357203772291541,
+        "flags_changed": 1,
+        "embedding_rmse": 0.03887262940406799
+      },
+      "int4": {
+        "joint_mm": 11.245724001321213,
+        "max_joint_mm": 40.36756009648615,
+        "root_mm": 8.278272951963784,
+        "end_root_mm": 8.233399608713528,
+        "rotation_rmse": 0.006457535084336996,
+        "flags_changed": 27,
+        "embedding_rmse": 0.40048831701278687
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 664,
+        "slide_cm_s": 1.5142427682876587,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 664,
+        "slide_cm_s": 1.5149956941604614,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 663,
+        "slide_cm_s": 1.5295941829681396,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 691,
+        "slide_cm_s": 1.480983018875122,
+        "max_below_floor_mm": 0.2542678117752075,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 24,
+    "category": "balance",
+    "prompt": "A person slowly shifts their weight from one foot to the other.",
+    "frames": 180,
+    "seed": 66,
+    "fp32_pilot": false,
+    "noise_sha256": "8e3bd2890f69ccf45bf12cfcf986ea7010ba332384f90590768ac9532fcfc591",
+    "motion_s": {
+      "mlx-shared": 0.7475657919421792,
+      "torch-bf16": 3.1836696250829846,
+      "mlx-bf16": 0.9195166248828173,
+      "mlx-fp32": 0.7292956658639014,
+      "torch-fp32": 3.4188800000119954,
+      "mlx-int8": 0.7969500839244574,
+      "mlx-int4": 0.8621489580255002
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.9062869590707123,
+      "mlx-bf16": 0.11064741597510874,
+      "mlx-fp32": 0.22194587509147823,
+      "torch-fp32": 0.42599149979650974,
+      "mlx-int8": 0.055481040850281715,
+      "mlx-int4": 0.05593120912089944
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.005467756430350708,
+        "max_joint_mm": 0.009016954162173343,
+        "root_mm": 0.0049568697594345274,
+        "end_root_mm": 0.0054715840895190986,
+        "rotation_rmse": 1.5729256119811907e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.7317759419354702,
+        "max_joint_mm": 1.2623523806509418,
+        "root_mm": 0.39381633719467984,
+        "end_root_mm": 0.3953330829258261,
+        "rotation_rmse": 0.0004736825649160892,
+        "flags_changed": 0,
+        "embedding_rmse": 0.014421691186726093
+      },
+      "fp32": {
+        "joint_mm": 0.00535449771197108,
+        "max_joint_mm": 0.008813655806541507,
+        "root_mm": 0.004850853663087138,
+        "end_root_mm": 0.0055166757297108685,
+        "rotation_rmse": 1.7425319356334512e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.068514044774929e-06
+      },
+      "int8": {
+        "joint_mm": 0.618261381796268,
+        "max_joint_mm": 1.1932306050897377,
+        "root_mm": 0.40537368790207434,
+        "end_root_mm": 0.3494896750685591,
+        "rotation_rmse": 0.00044321970199234784,
+        "flags_changed": 0,
+        "embedding_rmse": 0.037435054779052734
+      },
+      "int4": {
+        "joint_mm": 18.211131216559618,
+        "max_joint_mm": 76.24634505210092,
+        "root_mm": 14.658935877177063,
+        "end_root_mm": 11.296208637993477,
+        "rotation_rmse": 0.018616067245602608,
+        "flags_changed": 0,
+        "embedding_rmse": 0.36920779943466187
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.5620379447937012,
+        "max_below_floor_mm": 0.38425251841545105,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.5614361763000488,
+        "max_below_floor_mm": 0.29212236404418945,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.5612921118736267,
+        "max_below_floor_mm": 0.38698500394821167,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 0.6224527955055237,
+        "max_below_floor_mm": 1.4565401077270508,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 25,
+    "category": "balance",
+    "prompt": "A person takes a quick step to regain balance.",
+    "frames": 60,
+    "seed": 67,
+    "fp32_pilot": false,
+    "noise_sha256": "12aa9128f4b30234e2ebeb37876d58c871cca65f0d528a3c281812613ed64f75",
+    "motion_s": {
+      "mlx-shared": 0.43146104202605784,
+      "torch-bf16": 1.6307870831806213,
+      "mlx-bf16": 0.5338998748920858,
+      "mlx-fp32": 0.4212441660929471,
+      "torch-fp32": 1.6421425000298768,
+      "mlx-int8": 0.44546724995598197,
+      "mlx-int4": 0.48473645793274045
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7613874168600887,
+      "mlx-bf16": 0.10110741690732539,
+      "mlx-fp32": 0.21188566694036126,
+      "torch-fp32": 0.4396493339445442,
+      "mlx-int8": 0.03303437493741512,
+      "mlx-int4": 0.03245845902711153
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.00960157908921301,
+        "max_joint_mm": 0.021793716215393895,
+        "root_mm": 0.008881258250055708,
+        "end_root_mm": 0.010232431972582591,
+        "rotation_rmse": 2.1586893126368523e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 3.6832587773289167,
+        "max_joint_mm": 6.9504841885344995,
+        "root_mm": 2.932643317377924,
+        "end_root_mm": 4.819002461447414,
+        "rotation_rmse": 0.0008619289146736264,
+        "flags_changed": 1,
+        "embedding_rmse": 0.014090554788708687
+      },
+      "fp32": {
+        "joint_mm": 0.008982816811454013,
+        "max_joint_mm": 0.021350909785519047,
+        "root_mm": 0.008429700674574733,
+        "end_root_mm": 0.009675025728798779,
+        "rotation_rmse": 2.177242549805669e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.526202362991171e-06
+      },
+      "int8": {
+        "joint_mm": 4.770777712860265,
+        "max_joint_mm": 8.86773627262347,
+        "root_mm": 5.750896802151568,
+        "end_root_mm": 7.223543065090326,
+        "rotation_rmse": 0.0023789063561707735,
+        "flags_changed": 1,
+        "embedding_rmse": 0.0341322235763073
+      },
+      "int4": {
+        "joint_mm": 146.41943595368645,
+        "max_joint_mm": 334.060543050572,
+        "root_mm": 72.57501105772972,
+        "end_root_mm": 89.16905054013272,
+        "rotation_rmse": 0.06619000434875488,
+        "flags_changed": 42,
+        "embedding_rmse": 0.3647281527519226
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 239,
+        "slide_cm_s": 2.644962787628174,
+        "max_below_floor_mm": 4.877002716064453,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 238,
+        "slide_cm_s": 2.6164863109588623,
+        "max_below_floor_mm": 4.456162452697754,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 238,
+        "slide_cm_s": 2.5959055423736572,
+        "max_below_floor_mm": 4.431823253631592,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 283,
+        "slide_cm_s": 3.6677165031433105,
+        "max_below_floor_mm": 5.218427658081055,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 26,
+    "category": "balance",
+    "prompt": "A person stands still with feet shoulder width apart.",
+    "frames": 90,
+    "seed": 68,
+    "fp32_pilot": false,
+    "noise_sha256": "298840f0fc8e4242906b618e10ba5117ffd999fc92ab81470563942335345f52",
+    "motion_s": {
+      "mlx-shared": 0.5118505000136793,
+      "torch-bf16": 2.064361834200099,
+      "mlx-bf16": 0.6512157910037786,
+      "mlx-fp32": 0.49811074999161065,
+      "torch-fp32": 2.0521148750558496,
+      "mlx-int8": 0.5146167499478906,
+      "mlx-int4": 0.5669170420151204
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7618431248702109,
+      "mlx-bf16": 0.09887325018644333,
+      "mlx-fp32": 0.2134208339266479,
+      "torch-fp32": 0.4334439591038972,
+      "mlx-int8": 0.03352387505583465,
+      "mlx-int4": 0.03155162511393428
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.017006176187001492,
+        "max_joint_mm": 0.02325463585987658,
+        "root_mm": 0.017466490317078063,
+        "end_root_mm": 0.017773124644095962,
+        "rotation_rmse": 2.7895894163521007e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.14748606757393806,
+        "max_joint_mm": 0.7407452884414139,
+        "root_mm": 0.028254764641394838,
+        "end_root_mm": 0.017961754650821997,
+        "rotation_rmse": 0.00011756464664358646,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017119407653808594
+      },
+      "fp32": {
+        "joint_mm": 0.019452060668931615,
+        "max_joint_mm": 0.02662494452174765,
+        "root_mm": 0.019938478637500687,
+        "end_root_mm": 0.020443341744441353,
+        "rotation_rmse": 3.0448322831944097e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.090390120836673e-06
+      },
+      "int8": {
+        "joint_mm": 1.373944071256796,
+        "max_joint_mm": 4.4474337426512225,
+        "root_mm": 0.4358205498158128,
+        "end_root_mm": 0.5492433296164063,
+        "rotation_rmse": 0.0012149775866419077,
+        "flags_changed": 0,
+        "embedding_rmse": 0.038847122341394424
+      },
+      "int4": {
+        "joint_mm": 11.270748340578447,
+        "max_joint_mm": 27.671464477457395,
+        "root_mm": 2.0990905727223654,
+        "end_root_mm": 3.3799737098271225,
+        "rotation_rmse": 0.01058683730661869,
+        "flags_changed": 0,
+        "embedding_rmse": 0.37299054861068726
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.5070543885231018,
+        "max_below_floor_mm": 2.876415729522705,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.5079045295715332,
+        "max_below_floor_mm": 2.8766989707946777,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.5036075711250305,
+        "max_below_floor_mm": 2.7066543102264404,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 534,
+        "slide_cm_s": 0.5183736681938171,
+        "max_below_floor_mm": 3.9122328758239746,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 27,
+    "category": "balance",
+    "prompt": "A person leans forward with both arms extended behind them.",
+    "frames": 120,
+    "seed": 69,
+    "fp32_pilot": true,
+    "noise_sha256": "438de97b7f768379c6fc48874474d686761d3bc5a06bcfa1ef206b1fe250d707",
+    "motion_s": {
+      "mlx-shared": 0.6087777079083025,
+      "torch-bf16": 2.4635982080362737,
+      "mlx-bf16": 0.8069674170110375,
+      "mlx-fp32": 0.6303783340845257,
+      "torch-fp32": 2.481516666011885,
+      "mlx-int8": 0.6170695419423282,
+      "mlx-int4": 0.6844657079782337
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8121375830378383,
+      "mlx-bf16": 0.10498441685922444,
+      "mlx-fp32": 0.21922512515448034,
+      "torch-fp32": 0.44985924987122416,
+      "mlx-int8": 0.055987499887123704,
+      "mlx-int4": 0.05552962492220104
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0033767491250915453,
+        "max_joint_mm": 0.007531560459331665,
+        "root_mm": 0.001453822926210938,
+        "end_root_mm": 0.0012687252622796974,
+        "rotation_rmse": 2.1334769826353295e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 2.8840434154865964,
+        "max_joint_mm": 5.108921394736897,
+        "root_mm": 1.9439811378769951,
+        "end_root_mm": 1.8016462266671809,
+        "rotation_rmse": 0.0006033529643900692,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01764725148677826
+      },
+      "fp32": {
+        "joint_mm": 0.002900399084840763,
+        "max_joint_mm": 0.007607344767774743,
+        "root_mm": 0.0009654884072475155,
+        "end_root_mm": 0.0010236895917735138,
+        "rotation_rmse": 2.077515091514215e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.030008196627023e-06
+      },
+      "int8": {
+        "joint_mm": 3.350487771267709,
+        "max_joint_mm": 7.494244956957683,
+        "root_mm": 2.1191745508609854,
+        "end_root_mm": 2.028125769902913,
+        "rotation_rmse": 0.000780413334723562,
+        "flags_changed": 0,
+        "embedding_rmse": 0.04154663905501366
+      },
+      "int4": {
+        "joint_mm": 74.88227979790133,
+        "max_joint_mm": 571.5030072583331,
+        "root_mm": 24.93180592050353,
+        "end_root_mm": 21.0813011017961,
+        "rotation_rmse": 0.03010723926126957,
+        "flags_changed": 0,
+        "embedding_rmse": 0.40331676602363586
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 0.807330846786499,
+        "max_below_floor_mm": 2.898590564727783,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 0.8064939379692078,
+        "max_below_floor_mm": 2.8989315032958984,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 714,
+        "slide_cm_s": 0.8098602890968323,
+        "max_below_floor_mm": 2.9033384323120117,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 714,
+        "slide_cm_s": 0.7969779372215271,
+        "max_below_floor_mm": 2.689471483230591,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 28,
+    "category": "balance",
+    "prompt": "A person crouches down and stands upright again.",
+    "frames": 150,
+    "seed": 70,
+    "fp32_pilot": false,
+    "noise_sha256": "8cad8abb190654eb88f1bc940894655ecf60eedc12c2deccf3095470edffd5fc",
+    "motion_s": {
+      "mlx-shared": 0.6568512921221554,
+      "torch-bf16": 2.870036375010386,
+      "mlx-bf16": 0.8768864579033107,
+      "mlx-fp32": 0.6405860420782119,
+      "torch-fp32": 3.0043508750386536,
+      "mlx-int8": 0.6567515002097934,
+      "mlx-int4": 0.7378467919770628
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8219627500511706,
+      "mlx-bf16": 0.10402049985714257,
+      "mlx-fp32": 0.2175669160205871,
+      "torch-fp32": 0.4373733338434249,
+      "mlx-int8": 0.05601529101841152,
+      "mlx-int4": 0.0562557908706367
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0037759914772964097,
+        "max_joint_mm": 0.013562422653392046,
+        "root_mm": 0.0019853255117184706,
+        "end_root_mm": 0.0010679503202078462,
+        "rotation_rmse": 2.1900341380387545e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 4.424072730913823,
+        "max_joint_mm": 18.604183790252364,
+        "root_mm": 1.0134861374021131,
+        "end_root_mm": 0.4015878526135106,
+        "rotation_rmse": 0.0016243422869592905,
+        "flags_changed": 0,
+        "embedding_rmse": 0.016013864427804947
+      },
+      "fp32": {
+        "joint_mm": 0.004926144626632268,
+        "max_joint_mm": 0.019298775694657874,
+        "root_mm": 0.0028153009638348385,
+        "end_root_mm": 0.0013208591451595055,
+        "rotation_rmse": 3.0512774173985235e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.6854315769451205e-06
+      },
+      "int8": {
+        "joint_mm": 2.459797424591384,
+        "max_joint_mm": 10.208388860762769,
+        "root_mm": 1.4225423712954268,
+        "end_root_mm": 0.530906584902143,
+        "rotation_rmse": 0.0010870542610064149,
+        "flags_changed": 2,
+        "embedding_rmse": 0.03716800734400749
+      },
+      "int4": {
+        "joint_mm": 48.728927131637256,
+        "max_joint_mm": 203.5435975154619,
+        "root_mm": 13.786557063851996,
+        "end_root_mm": 3.870458975029487,
+        "rotation_rmse": 0.018930068239569664,
+        "flags_changed": 0,
+        "embedding_rmse": 0.38511693477630615
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 890,
+        "slide_cm_s": 0.8546373248100281,
+        "max_below_floor_mm": 7.2598466873168945,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 890,
+        "slide_cm_s": 0.857176661491394,
+        "max_below_floor_mm": 7.234096527099609,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 894,
+        "slide_cm_s": 0.8369890451431274,
+        "max_below_floor_mm": 7.194620609283447,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 890,
+        "slide_cm_s": 0.8823953866958618,
+        "max_below_floor_mm": 7.012191295623779,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 29,
+    "category": "balance",
+    "prompt": "A person stretches their back and rolls their shoulders.",
+    "frames": 180,
+    "seed": 71,
+    "fp32_pilot": false,
+    "noise_sha256": "228a5d8a4f0ab00a78d2fde12228e2d609f808b3cc6ce053c8022610262517a1",
+    "motion_s": {
+      "mlx-shared": 0.7490710830315948,
+      "torch-bf16": 3.2017721249721944,
+      "mlx-bf16": 1.0172904580831528,
+      "mlx-fp32": 0.7267600418999791,
+      "torch-fp32": 3.3443561668973416,
+      "mlx-int8": 0.758822999894619,
+      "mlx-int4": 0.8490369999781251
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7831467911601067,
+      "mlx-bf16": 0.09711187495850027,
+      "mlx-fp32": 0.20969037502072752,
+      "torch-fp32": 0.4324169170577079,
+      "mlx-int8": 0.033510582987219095,
+      "mlx-int4": 0.031600499991327524
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0040128954547170295,
+        "max_joint_mm": 0.014748657179226113,
+        "root_mm": 0.0008905112744455977,
+        "end_root_mm": 0.0016539491828085173,
+        "rotation_rmse": 2.8128904432378476e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 5.279609455849584,
+        "max_joint_mm": 16.398089928860415,
+        "root_mm": 0.20719908446346497,
+        "end_root_mm": 0.2354167806131657,
+        "rotation_rmse": 0.001682910486124456,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017092207446694374
+      },
+      "fp32": {
+        "joint_mm": 0.003963824962785105,
+        "max_joint_mm": 0.014080485610371599,
+        "root_mm": 0.0007934854432736581,
+        "end_root_mm": 0.0016939001551467244,
+        "rotation_rmse": 2.662984115886502e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.610655196302105e-06
+      },
+      "int8": {
+        "joint_mm": 8.015359269520157,
+        "max_joint_mm": 26.045712016216548,
+        "root_mm": 0.2862038647661357,
+        "end_root_mm": 0.301948452995871,
+        "rotation_rmse": 0.002602779772132635,
+        "flags_changed": 0,
+        "embedding_rmse": 0.037955790758132935
+      },
+      "int4": {
+        "joint_mm": 104.94400259881098,
+        "max_joint_mm": 413.7811794598575,
+        "root_mm": 1.7728141474567776,
+        "end_root_mm": 1.7279692061219256,
+        "rotation_rmse": 0.032444678246974945,
+        "flags_changed": 0,
+        "embedding_rmse": 0.37214258313179016
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 1.1731330156326294,
+        "max_below_floor_mm": 2.7583818435668945,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 1.1767232418060303,
+        "max_below_floor_mm": 2.6374459266662598,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 1.178215503692627,
+        "max_below_floor_mm": 2.60164213180542,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 1074,
+        "slide_cm_s": 1.0853476524353027,
+        "max_below_floor_mm": 4.16308069229126,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 30,
+    "category": "turns",
+    "prompt": "A person turns left in place.",
+    "frames": 60,
+    "seed": 72,
+    "fp32_pilot": false,
+    "noise_sha256": "7aadcaa76121029e645750ed57754b6719f2577e88053a42dbc2148ba7c6a59b",
+    "motion_s": {
+      "mlx-shared": 0.43179445900022984,
+      "torch-bf16": 1.664983500028029,
+      "mlx-bf16": 0.5150318329688162,
+      "mlx-fp32": 0.4204923748038709,
+      "torch-fp32": 1.6939563751220703,
+      "mlx-int8": 0.44103041710332036,
+      "mlx-int4": 0.4826142911333591
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6667282909620553,
+      "mlx-bf16": 0.06170116597786546,
+      "mlx-fp32": 0.21192279201932251,
+      "torch-fp32": 0.43439549999311566,
+      "mlx-int8": 0.03367441613227129,
+      "mlx-int4": 0.03120033396407962
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.003415404367396176,
+        "max_joint_mm": 0.00953281060765535,
+        "root_mm": 0.003256529825780344,
+        "end_root_mm": 0.005339530202510822,
+        "rotation_rmse": 1.6692782764948788e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.7753907083470833,
+        "max_joint_mm": 1.8546258599166023,
+        "root_mm": 0.705350442303994,
+        "end_root_mm": 0.8973875067979019,
+        "rotation_rmse": 0.0002087706670863554,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01951049268245697
+      },
+      "fp32": {
+        "joint_mm": 0.0036187856567487684,
+        "max_joint_mm": 0.01011921488112139,
+        "root_mm": 0.0034781154581026816,
+        "end_root_mm": 0.005484564888679231,
+        "rotation_rmse": 1.6507044620084343e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.786571364296833e-06
+      },
+      "int8": {
+        "joint_mm": 1.271412197203087,
+        "max_joint_mm": 3.3634800396779827,
+        "root_mm": 0.5908964752778564,
+        "end_root_mm": 0.8868942505259105,
+        "rotation_rmse": 0.00048329372657462955,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03912478685379028
+      },
+      "int4": {
+        "joint_mm": 28.997180092887305,
+        "max_joint_mm": 51.97821864095853,
+        "root_mm": 24.6294643714601,
+        "end_root_mm": 32.34725772281492,
+        "rotation_rmse": 0.006150233559310436,
+        "flags_changed": 6,
+        "embedding_rmse": 0.4024224877357483
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 284,
+        "slide_cm_s": 2.4063589572906494,
+        "max_below_floor_mm": 6.903756618499756,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 284,
+        "slide_cm_s": 2.4065775871276855,
+        "max_below_floor_mm": 6.887614727020264,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 284,
+        "slide_cm_s": 2.4132964611053467,
+        "max_below_floor_mm": 6.898216724395752,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 278,
+        "slide_cm_s": 2.5061910152435303,
+        "max_below_floor_mm": 7.8610405921936035,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 31,
+    "category": "turns",
+    "prompt": "A person pivots to the right and stops.",
+    "frames": 90,
+    "seed": 73,
+    "fp32_pilot": false,
+    "noise_sha256": "f44febfd951d1d91e57d048ef38667dae94cc3e3cc49c880dac00d383fbaca04",
+    "motion_s": {
+      "mlx-shared": 0.5084469160065055,
+      "torch-bf16": 2.0038241671863943,
+      "mlx-bf16": 0.5835953750647604,
+      "mlx-fp32": 0.4996522502042353,
+      "torch-fp32": 2.0529010000173002,
+      "mlx-int8": 0.515836208127439,
+      "mlx-int4": 0.5606385418213904
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8002266250550747,
+      "mlx-bf16": 0.09605724993161857,
+      "mlx-fp32": 0.2095797499641776,
+      "torch-fp32": 0.43458825000561774,
+      "mlx-int8": 0.03395704203285277,
+      "mlx-int4": 0.031768708024173975
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.006962001333061882,
+        "max_joint_mm": 0.018482427791444694,
+        "root_mm": 0.007011250874634123,
+        "end_root_mm": 0.014372346192645817,
+        "rotation_rmse": 2.203349595220061e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 5.119330081294792,
+        "max_joint_mm": 44.4578998746162,
+        "root_mm": 4.955565768718461,
+        "end_root_mm": 5.9277875574711425,
+        "rotation_rmse": 0.0020347756799310446,
+        "flags_changed": 10,
+        "embedding_rmse": 0.015728652477264404
+      },
+      "fp32": {
+        "joint_mm": 0.006965552402055838,
+        "max_joint_mm": 0.01920097305902881,
+        "root_mm": 0.00690272592390853,
+        "end_root_mm": 0.014424692038062563,
+        "rotation_rmse": 2.1663258849002887e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.1291450543212704e-06
+      },
+      "int8": {
+        "joint_mm": 6.06672969571824,
+        "max_joint_mm": 31.204228782655935,
+        "root_mm": 4.5697167184102065,
+        "end_root_mm": 5.943993685709925,
+        "rotation_rmse": 0.0023632696829736233,
+        "flags_changed": 1,
+        "embedding_rmse": 0.03542543947696686
+      },
+      "int4": {
+        "joint_mm": 46.46456582492422,
+        "max_joint_mm": 225.32466877147672,
+        "root_mm": 36.14957717383781,
+        "end_root_mm": 43.66302226804789,
+        "rotation_rmse": 0.016146617010235786,
+        "flags_changed": 53,
+        "embedding_rmse": 0.36637434363365173
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 451,
+        "slide_cm_s": 1.4176818132400513,
+        "max_below_floor_mm": 3.06738543510437,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 457,
+        "slide_cm_s": 1.482625126838684,
+        "max_below_floor_mm": 3.0861496925354004,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 452,
+        "slide_cm_s": 1.4218913316726685,
+        "max_below_floor_mm": 3.0884406566619873,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 435,
+        "slide_cm_s": 1.4687925577163696,
+        "max_below_floor_mm": 3.0778050422668457,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 32,
+    "category": "turns",
+    "prompt": "A person walks forward and turns to the left.",
+    "frames": 120,
+    "seed": 74,
+    "fp32_pilot": false,
+    "noise_sha256": "8ae6989adca9514b80d96b4e795f3a9ddf3cd01bb305de3bf293dce9945abf7a",
+    "motion_s": {
+      "mlx-shared": 0.6096290000714362,
+      "torch-bf16": 2.375388375017792,
+      "mlx-bf16": 0.6791344999801368,
+      "mlx-fp32": 0.5926497501786798,
+      "torch-fp32": 2.5199670831207186,
+      "mlx-int8": 0.6205848751123995,
+      "mlx-int4": 0.6610664168838412
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8493843751493841,
+      "mlx-bf16": 0.09470979194156826,
+      "mlx-fp32": 0.21577479201368988,
+      "torch-fp32": 0.43455462506972253,
+      "mlx-int8": 0.03436974994838238,
+      "mlx-int4": 0.03150708391331136
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.03929740839693608,
+        "max_joint_mm": 0.1090137608827503,
+        "root_mm": 0.03923516171018174,
+        "end_root_mm": 0.08421123852790205,
+        "rotation_rmse": 2.6625584723660722e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 2.688911684956802,
+        "max_joint_mm": 7.731791272250413,
+        "root_mm": 2.6622918458733853,
+        "end_root_mm": 6.665311893162517,
+        "rotation_rmse": 0.0004357608559075743,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017172055318951607
+      },
+      "fp32": {
+        "joint_mm": 0.04259130784584597,
+        "max_joint_mm": 0.10540113777611695,
+        "root_mm": 0.042513835975344645,
+        "end_root_mm": 0.0847951229113183,
+        "rotation_rmse": 2.745768370004953e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.949943104293197e-06
+      },
+      "int8": {
+        "joint_mm": 2.4376053677078446,
+        "max_joint_mm": 5.572613706630378,
+        "root_mm": 1.9245003930328128,
+        "end_root_mm": 2.5581936193806905,
+        "rotation_rmse": 0.0006892677047289908,
+        "flags_changed": 2,
+        "embedding_rmse": 0.03567442670464516
+      },
+      "int4": {
+        "joint_mm": 26.98151637853202,
+        "max_joint_mm": 52.38266975414999,
+        "root_mm": 25.24178135320513,
+        "end_root_mm": 41.07637290934749,
+        "rotation_rmse": 0.007690746337175369,
+        "flags_changed": 6,
+        "embedding_rmse": 0.3774634003639221
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 235,
+        "slide_cm_s": 4.843122482299805,
+        "max_below_floor_mm": 11.9212646484375,
+        "frames_below_1cm": 8
+      },
+      "torch-bf16": {
+        "contact_pairs": 235,
+        "slide_cm_s": 4.842146873474121,
+        "max_below_floor_mm": 12.062252044677734,
+        "frames_below_1cm": 8
+      },
+      "mlx-int8": {
+        "contact_pairs": 237,
+        "slide_cm_s": 4.815621376037598,
+        "max_below_floor_mm": 12.120891571044922,
+        "frames_below_1cm": 8
+      },
+      "mlx-int4": {
+        "contact_pairs": 239,
+        "slide_cm_s": 4.7856950759887695,
+        "max_below_floor_mm": 11.65050983428955,
+        "frames_below_1cm": 4
+      }
+    }
+  },
+  {
+    "id": 33,
+    "category": "turns",
+    "prompt": "A person turns around and takes two steps away.",
+    "frames": 150,
+    "seed": 75,
+    "fp32_pilot": true,
+    "noise_sha256": "16a1e4cf278531cadf5a7f0a8c60b7c62c7b5209d47533c9c46ae7d017b2b9ca",
+    "motion_s": {
+      "mlx-shared": 0.6531899999827147,
+      "torch-bf16": 2.829067374812439,
+      "mlx-bf16": 0.7365241248626262,
+      "mlx-fp32": 0.6837852499447763,
+      "torch-fp32": 2.9351992500014603,
+      "mlx-int8": 0.7017135419882834,
+      "mlx-int4": 0.7004389169160277
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8315115000586957,
+      "mlx-bf16": 0.09310341696254909,
+      "mlx-fp32": 0.29963229200802743,
+      "torch-fp32": 0.45198625000193715,
+      "mlx-int8": 0.034512917045503855,
+      "mlx-int4": 0.03163108299486339
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.02626261686196813,
+        "max_joint_mm": 0.040152660215527346,
+        "root_mm": 0.025459713546975456,
+        "end_root_mm": 0.0345308254814815,
+        "rotation_rmse": 2.425784259685315e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.1457196989522593,
+        "max_joint_mm": 3.306631418744888,
+        "root_mm": 0.8991492034834636,
+        "end_root_mm": 1.3968529415226079,
+        "rotation_rmse": 0.00027972579118795693,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0176071897149086
+      },
+      "fp32": {
+        "joint_mm": 0.030214161576284673,
+        "max_joint_mm": 0.04646824562681298,
+        "root_mm": 0.02938864127195794,
+        "end_root_mm": 0.03991682717636425,
+        "rotation_rmse": 2.520797579563805e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.177877144684317e-06
+      },
+      "int8": {
+        "joint_mm": 1.3186065252692858,
+        "max_joint_mm": 3.2791488836933103,
+        "root_mm": 1.3487567998567662,
+        "end_root_mm": 1.8451453769745119,
+        "rotation_rmse": 0.0006998141179792583,
+        "flags_changed": 0,
+        "embedding_rmse": 0.035219207406044006
+      },
+      "int4": {
+        "joint_mm": 28.175160885982717,
+        "max_joint_mm": 151.88472934439744,
+        "root_mm": 25.173040302749705,
+        "end_root_mm": 25.685879070624917,
+        "rotation_rmse": 0.018587883561849594,
+        "flags_changed": 24,
+        "embedding_rmse": 0.38279303908348083
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 772,
+        "slide_cm_s": 1.7652442455291748,
+        "max_below_floor_mm": 2.610119104385376,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 772,
+        "slide_cm_s": 1.7645351886749268,
+        "max_below_floor_mm": 2.6001334190368652,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 772,
+        "slide_cm_s": 1.7692008018493652,
+        "max_below_floor_mm": 2.618180513381958,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 772,
+        "slide_cm_s": 1.6532387733459473,
+        "max_below_floor_mm": 3.5355892181396484,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 34,
+    "category": "turns",
+    "prompt": "A person walks in a small circle clockwise.",
+    "frames": 180,
+    "seed": 76,
+    "fp32_pilot": false,
+    "noise_sha256": "cadd332df89b5556c76acf148aae59537d8b677947f010e084bbdb51b927aa3b",
+    "motion_s": {
+      "mlx-shared": 0.7459807500708848,
+      "torch-bf16": 3.17387408320792,
+      "mlx-bf16": 0.8546009999699891,
+      "mlx-fp32": 0.729087125044316,
+      "torch-fp32": 3.362401500111446,
+      "mlx-int8": 0.7971931658685207,
+      "mlx-int4": 0.8114895829930902
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8373512080870569,
+      "mlx-bf16": 0.06089262501336634,
+      "mlx-fp32": 0.20351970801129937,
+      "torch-fp32": 0.43528016586788,
+      "mlx-int8": 0.0338097910862416,
+      "mlx-int4": 0.031736791832372546
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.15775685655647845,
+        "max_joint_mm": 0.24459614247476882,
+        "root_mm": 0.15746021342806232,
+        "end_root_mm": 0.1292791631062592,
+        "rotation_rmse": 2.0365966975077754e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 12.926822045597387,
+        "max_joint_mm": 26.655936808340606,
+        "root_mm": 13.023829605101643,
+        "end_root_mm": 25.273938986106906,
+        "rotation_rmse": 0.0002288910181960091,
+        "flags_changed": 0,
+        "embedding_rmse": 0.018987394869327545
+      },
+      "fp32": {
+        "joint_mm": 0.15920447877066576,
+        "max_joint_mm": 0.24988571162749282,
+        "root_mm": 0.158882492857837,
+        "end_root_mm": 0.13006558422706352,
+        "rotation_rmse": 2.0000727545266273e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.06974311065278e-06
+      },
+      "int8": {
+        "joint_mm": 4.0184354749572035,
+        "max_joint_mm": 12.642863507170665,
+        "root_mm": 3.7502038269162603,
+        "end_root_mm": 11.3572001738999,
+        "rotation_rmse": 0.00021690686116926372,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03775468096137047
+      },
+      "int4": {
+        "joint_mm": 201.31548431925052,
+        "max_joint_mm": 335.57801179298644,
+        "root_mm": 199.05417416583077,
+        "end_root_mm": 311.99188508004596,
+        "rotation_rmse": 0.00470337737351656,
+        "flags_changed": 0,
+        "embedding_rmse": 0.383739709854126
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 35,
+    "category": "turns",
+    "prompt": "A person looks back over their left shoulder.",
+    "frames": 60,
+    "seed": 77,
+    "fp32_pilot": false,
+    "noise_sha256": "a9f75bdc75ce1984d19ae6ae13b515bb9c90f151034df74f28aa0512e528b6fd",
+    "motion_s": {
+      "mlx-shared": 0.43057029182091355,
+      "torch-bf16": 1.6197708749677986,
+      "mlx-bf16": 0.5247267081867903,
+      "mlx-fp32": 0.42425654199905694,
+      "torch-fp32": 1.7468427089042962,
+      "mlx-int8": 0.4385959580540657,
+      "mlx-int4": 0.4727932079695165
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7608572919853032,
+      "mlx-bf16": 0.062168041011318564,
+      "mlx-fp32": 0.20360158290714025,
+      "torch-fp32": 0.434741125209257,
+      "mlx-int8": 0.03400908294133842,
+      "mlx-int4": 0.03174337511882186
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.008416819644778433,
+        "max_joint_mm": 0.018336452543842974,
+        "root_mm": 0.00831476192507951,
+        "end_root_mm": 0.015455128163350016,
+        "rotation_rmse": 2.2005540358804865e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.6908897414901524,
+        "max_joint_mm": 2.4702012093644496,
+        "root_mm": 0.3922505112853208,
+        "end_root_mm": 0.8688096183583424,
+        "rotation_rmse": 0.000384996848879382,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017949149012565613
+      },
+      "fp32": {
+        "joint_mm": 0.008798072781578452,
+        "max_joint_mm": 0.018869371662405484,
+        "root_mm": 0.008700444508542439,
+        "end_root_mm": 0.015744344371531226,
+        "rotation_rmse": 2.185707899116096e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.591609013004927e-06
+      },
+      "int8": {
+        "joint_mm": 1.5298242987344928,
+        "max_joint_mm": 6.723684461266212,
+        "root_mm": 1.0824526955548737,
+        "end_root_mm": 2.8006367979716225,
+        "rotation_rmse": 0.0005676618893630803,
+        "flags_changed": 0,
+        "embedding_rmse": 0.037016116082668304
+      },
+      "int4": {
+        "joint_mm": 22.756807394327442,
+        "max_joint_mm": 119.45087644963834,
+        "root_mm": 12.846775993021282,
+        "end_root_mm": 38.230411529823286,
+        "rotation_rmse": 0.011330625973641872,
+        "flags_changed": 21,
+        "embedding_rmse": 0.3867412805557251
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 233,
+        "slide_cm_s": 2.9728071689605713,
+        "max_below_floor_mm": 4.339048862457275,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 233,
+        "slide_cm_s": 2.9698543548583984,
+        "max_below_floor_mm": 4.332840442657471,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 233,
+        "slide_cm_s": 2.9725441932678223,
+        "max_below_floor_mm": 4.351737022399902,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 226,
+        "slide_cm_s": 3.019850730895996,
+        "max_below_floor_mm": 4.588693618774414,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 36,
+    "category": "turns",
+    "prompt": "A person turns their upper body to the right while keeping both feet planted.",
+    "frames": 90,
+    "seed": 78,
+    "fp32_pilot": false,
+    "noise_sha256": "001642ef6f4af09c91f02b1f50bbff83393b6165968ede864094dec37c854084",
+    "motion_s": {
+      "mlx-shared": 0.5091344579122961,
+      "torch-bf16": 1.9871898330748081,
+      "mlx-bf16": 0.6009043748490512,
+      "mlx-fp32": 0.5114713748916984,
+      "torch-fp32": 2.0698774170596153,
+      "mlx-int8": 0.5124115841463208,
+      "mlx-int4": 0.5587387911509722
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 1.01817470905371,
+      "mlx-bf16": 0.10193387512117624,
+      "mlx-fp32": 0.22043554089032114,
+      "torch-fp32": 0.4224066250026226,
+      "mlx-int8": 0.057337458012625575,
+      "mlx-int4": 0.05628208280541003
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.00277425146011281,
+        "max_joint_mm": 0.008552631287763204,
+        "root_mm": 0.0026742186553579423,
+        "end_root_mm": 0.0046953379218478844,
+        "rotation_rmse": 1.3923450978836627e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.356238216633071,
+        "max_joint_mm": 3.7135592240006483,
+        "root_mm": 1.1686424462519502,
+        "end_root_mm": 1.362956199520287,
+        "rotation_rmse": 0.00034598770434968174,
+        "flags_changed": 0,
+        "embedding_rmse": 0.015660952776670456
+      },
+      "fp32": {
+        "joint_mm": 0.0028164514861735677,
+        "max_joint_mm": 0.008314968115953407,
+        "root_mm": 0.002831220055909671,
+        "end_root_mm": 0.005108034596156391,
+        "rotation_rmse": 1.3612076372737647e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.26093720307108e-06
+      },
+      "int8": {
+        "joint_mm": 1.9204239106527934,
+        "max_joint_mm": 6.91514908294151,
+        "root_mm": 1.827909159986996,
+        "end_root_mm": 2.099691274206433,
+        "rotation_rmse": 0.00044833493302576244,
+        "flags_changed": 0,
+        "embedding_rmse": 0.037408195436000824
+      },
+      "int4": {
+        "joint_mm": 11.939486498171513,
+        "max_joint_mm": 44.13676576196047,
+        "root_mm": 10.762698437072533,
+        "end_root_mm": 10.74103292050042,
+        "rotation_rmse": 0.0038377640303224325,
+        "flags_changed": 8,
+        "embedding_rmse": 0.38250577449798584
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 439,
+        "slide_cm_s": 1.6674916744232178,
+        "max_below_floor_mm": 4.34293794631958,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 439,
+        "slide_cm_s": 1.6581958532333374,
+        "max_below_floor_mm": 4.356563091278076,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 439,
+        "slide_cm_s": 1.6538870334625244,
+        "max_below_floor_mm": 4.367796897888184,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 443,
+        "slide_cm_s": 1.8142558336257935,
+        "max_below_floor_mm": 4.202481269836426,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 37,
+    "category": "turns",
+    "prompt": "A person spins once with arms extended.",
+    "frames": 120,
+    "seed": 79,
+    "fp32_pilot": false,
+    "noise_sha256": "bfd3d10744b76af721d859b87237a3347136afdcf5f13cd8a306b5553d242cf2",
+    "motion_s": {
+      "mlx-shared": 0.6064297917764634,
+      "torch-bf16": 2.4721554168500006,
+      "mlx-bf16": 0.7805390418507159,
+      "mlx-fp32": 0.6224342919886112,
+      "torch-fp32": 2.5621727500110865,
+      "mlx-int8": 0.6250477079302073,
+      "mlx-int4": 0.6738260830752552
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7006095410324633,
+      "mlx-bf16": 0.061605375027284026,
+      "mlx-fp32": 0.2048751669935882,
+      "torch-fp32": 0.4380635831039399,
+      "mlx-int8": 0.03385408385656774,
+      "mlx-int4": 0.031368167139589787
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.004368756286262535,
+        "max_joint_mm": 0.013735851192664477,
+        "root_mm": 0.002591741206836124,
+        "end_root_mm": 0.0030653774812196793,
+        "rotation_rmse": 2.1613611806969857e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 3.1699026571316304,
+        "max_joint_mm": 11.762688346685431,
+        "root_mm": 0.3198558075731206,
+        "end_root_mm": 0.28434129773714073,
+        "rotation_rmse": 0.0020241879392415285,
+        "flags_changed": 0,
+        "embedding_rmse": 0.015577908605337143
+      },
+      "fp32": {
+        "joint_mm": 0.004752445749091662,
+        "max_joint_mm": 0.013453118320281548,
+        "root_mm": 0.0022748927560072942,
+        "end_root_mm": 0.002744504601651118,
+        "rotation_rmse": 2.450231704642647e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.033687218907289e-06
+      },
+      "int8": {
+        "joint_mm": 6.378052302058326,
+        "max_joint_mm": 40.10854352631295,
+        "root_mm": 0.4867708734210274,
+        "end_root_mm": 0.4091738862685524,
+        "rotation_rmse": 0.0053320941515266895,
+        "flags_changed": 0,
+        "embedding_rmse": 0.034132570028305054
+      },
+      "int4": {
+        "joint_mm": 120.21683943720141,
+        "max_joint_mm": 721.4243065361723,
+        "root_mm": 8.161055669097166,
+        "end_root_mm": 6.592568052559505,
+        "rotation_rmse": 0.08945748209953308,
+        "flags_changed": 2,
+        "embedding_rmse": 0.35355016589164734
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.3594751358032227,
+        "max_below_floor_mm": 4.262858867645264,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.3639739751815796,
+        "max_below_floor_mm": 4.2380690574646,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 714,
+        "slide_cm_s": 1.3369559049606323,
+        "max_below_floor_mm": 4.240695476531982,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 710,
+        "slide_cm_s": 1.470911979675293,
+        "max_below_floor_mm": 4.6572794914245605,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 38,
+    "category": "turns",
+    "prompt": "A person steps backwards and turns to face the other way.",
+    "frames": 150,
+    "seed": 80,
+    "fp32_pilot": true,
+    "noise_sha256": "f74a0942849f43b23b0a9f9945bce257afdba64a8ae672916c398f8bae3e69bb",
+    "motion_s": {
+      "mlx-shared": 0.652213292196393,
+      "torch-bf16": 2.9018030839506537,
+      "mlx-bf16": 0.7744325420353562,
+      "mlx-fp32": 0.6822749588172883,
+      "torch-fp32": 2.9320471670944244,
+      "mlx-int8": 0.6799754158128053,
+      "mlx-int4": 0.7191893749404699
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8922005409840494,
+      "mlx-bf16": 0.10248079197481275,
+      "mlx-fp32": 0.22033454105257988,
+      "torch-fp32": 0.43873162497766316,
+      "mlx-int8": 0.05696283420547843,
+      "mlx-int4": 0.05648608296178281
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.011619195457064612,
+        "max_joint_mm": 0.01872242995172558,
+        "root_mm": 0.010941725889353156,
+        "end_root_mm": 0.013148364480137096,
+        "rotation_rmse": 1.960910367415636e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 3.288236482477138,
+        "max_joint_mm": 18.86600933993852,
+        "root_mm": 2.266569835601752,
+        "end_root_mm": 1.7512883911981219,
+        "rotation_rmse": 0.0009805341251194477,
+        "flags_changed": 3,
+        "embedding_rmse": 0.016421187669038773
+      },
+      "fp32": {
+        "joint_mm": 0.009090603738023369,
+        "max_joint_mm": 0.014744832651849123,
+        "root_mm": 0.008354537784705442,
+        "end_root_mm": 0.009362163713197489,
+        "rotation_rmse": 1.9491601506160805e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.84745942230802e-06
+      },
+      "int8": {
+        "joint_mm": 8.411407887846465,
+        "max_joint_mm": 25.422912014102895,
+        "root_mm": 5.976512867840557,
+        "end_root_mm": 7.68759596482677,
+        "rotation_rmse": 0.002368389395996928,
+        "flags_changed": 7,
+        "embedding_rmse": 0.03690219670534134
+      },
+      "int4": {
+        "joint_mm": 148.44595094537468,
+        "max_joint_mm": 215.51827709126135,
+        "root_mm": 162.02585481522533,
+        "end_root_mm": 205.7861903336074,
+        "rotation_rmse": 0.01864575408399105,
+        "flags_changed": 52,
+        "embedding_rmse": 0.38472142815589905
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 734,
+        "slide_cm_s": 1.9490035772323608,
+        "max_below_floor_mm": 7.5987091064453125,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 730,
+        "slide_cm_s": 1.92488431930542,
+        "max_below_floor_mm": 7.984042167663574,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 734,
+        "slide_cm_s": 1.9361605644226074,
+        "max_below_floor_mm": 7.943812847137451,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 703,
+        "slide_cm_s": 1.9864120483398438,
+        "max_below_floor_mm": 10.1096830368042,
+        "frames_below_1cm": 2
+      }
+    }
+  },
+  {
+    "id": 39,
+    "category": "turns",
+    "prompt": "A person changes direction twice while walking.",
+    "frames": 180,
+    "seed": 81,
+    "fp32_pilot": false,
+    "noise_sha256": "a1ef52a5f07a97e4ebe89869db4f8ddd1d483c9c0b14d38ab7b7b390641c8500",
+    "motion_s": {
+      "mlx-shared": 0.7448737500235438,
+      "torch-bf16": 3.1749511249363422,
+      "mlx-bf16": 0.8864055830053985,
+      "mlx-fp32": 0.7222832918632776,
+      "torch-fp32": 3.426821250002831,
+      "mlx-int8": 0.761359125142917,
+      "mlx-int4": 0.8402820830233395
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6982665839605033,
+      "mlx-bf16": 0.06245779199525714,
+      "mlx-fp32": 0.21423599985428154,
+      "torch-fp32": 0.4462649589404464,
+      "mlx-int8": 0.033995416946709156,
+      "mlx-int4": 0.03144241706468165
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.01776834860761632,
+        "max_joint_mm": 0.07058600244872773,
+        "root_mm": 0.017298203710059606,
+        "end_root_mm": 0.060642973610536825,
+        "rotation_rmse": 2.661412736415514e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 22.93314066179896,
+        "max_joint_mm": 88.24768505628742,
+        "root_mm": 20.180072709765227,
+        "end_root_mm": 63.014966938486694,
+        "rotation_rmse": 0.004205896053463221,
+        "flags_changed": 24,
+        "embedding_rmse": 0.015437809750437737
+      },
+      "fp32": {
+        "joint_mm": 0.017744362468454143,
+        "max_joint_mm": 0.05266764358414469,
+        "root_mm": 0.017199153076232186,
+        "end_root_mm": 0.04053133375466525,
+        "rotation_rmse": 1.5513340940742637e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.8122809655760648e-06
+      },
+      "int8": {
+        "joint_mm": 11.354177042036874,
+        "max_joint_mm": 111.92421315369738,
+        "root_mm": 9.044608070817016,
+        "end_root_mm": 68.53708791106877,
+        "rotation_rmse": 0.003139304229989648,
+        "flags_changed": 10,
+        "embedding_rmse": 0.03547336533665657
+      },
+      "int4": {
+        "joint_mm": 80.11578085718499,
+        "max_joint_mm": 441.7240687710881,
+        "root_mm": 76.44389265169345,
+        "end_root_mm": 320.76553349871256,
+        "rotation_rmse": 0.011838524602353573,
+        "flags_changed": 52,
+        "embedding_rmse": 0.3921552002429962
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 535,
+        "slide_cm_s": 4.366054058074951,
+        "max_below_floor_mm": 5.745042324066162,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 540,
+        "slide_cm_s": 4.521940231323242,
+        "max_below_floor_mm": 5.831003189086914,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 537,
+        "slide_cm_s": 4.322832107543945,
+        "max_below_floor_mm": 5.8267059326171875,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 536,
+        "slide_cm_s": 4.424030780792236,
+        "max_below_floor_mm": 6.4321699142456055,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 40,
+    "category": "dynamics",
+    "prompt": "A person jumps straight up and lands on both feet.",
+    "frames": 60,
+    "seed": 82,
+    "fp32_pilot": false,
+    "noise_sha256": "fc5ca32f744940fea1bd0c644a38e8cf9ccbdaa08d714097caf6d4911719c333",
+    "motion_s": {
+      "mlx-shared": 0.42781616700813174,
+      "torch-bf16": 1.6204875831026584,
+      "mlx-bf16": 0.4824665829073638,
+      "mlx-fp32": 0.41879508388228714,
+      "torch-fp32": 1.7128403747919947,
+      "mlx-int8": 0.4494549159426242,
+      "mlx-int4": 0.4733390409965068
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8466000840999186,
+      "mlx-bf16": 0.1034829169511795,
+      "mlx-fp32": 0.21832812507636845,
+      "torch-fp32": 0.4402085419278592,
+      "mlx-int8": 0.05855904216878116,
+      "mlx-int4": 0.05580449989065528
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.006748357487079421,
+        "max_joint_mm": 0.015722230221013638,
+        "root_mm": 0.006653928656060879,
+        "end_root_mm": 0.01082353269764971,
+        "rotation_rmse": 2.2294852897175588e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.5883317440572249,
+        "max_joint_mm": 5.974551725279204,
+        "root_mm": 0.9148855608011156,
+        "end_root_mm": 0.45191533315472593,
+        "rotation_rmse": 0.0006464853649958968,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01852719485759735
+      },
+      "fp32": {
+        "joint_mm": 0.006543031876449293,
+        "max_joint_mm": 0.014766105293553556,
+        "root_mm": 0.0065477605635830246,
+        "end_root_mm": 0.01141281674845386,
+        "rotation_rmse": 2.1269590888550738e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.683928065991495e-06
+      },
+      "int8": {
+        "joint_mm": 2.19854806288626,
+        "max_joint_mm": 7.0481816602753335,
+        "root_mm": 1.189269330428315,
+        "end_root_mm": 0.9909543230297475,
+        "rotation_rmse": 0.0010760704753920436,
+        "flags_changed": 2,
+        "embedding_rmse": 0.03970124199986458
+      },
+      "int4": {
+        "joint_mm": 14.390522342791293,
+        "max_joint_mm": 60.80336641738086,
+        "root_mm": 7.135138253748779,
+        "end_root_mm": 6.9181682955107116,
+        "rotation_rmse": 0.0054891593754291534,
+        "flags_changed": 4,
+        "embedding_rmse": 0.4298549294471741
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 235,
+        "slide_cm_s": 3.4685873985290527,
+        "max_below_floor_mm": 3.903221368789673,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 235,
+        "slide_cm_s": 3.462385654449463,
+        "max_below_floor_mm": 3.8083791732788086,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 233,
+        "slide_cm_s": 3.479207992553711,
+        "max_below_floor_mm": 3.849362850189209,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 235,
+        "slide_cm_s": 3.593857526779175,
+        "max_below_floor_mm": 4.7361555099487305,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 41,
+    "category": "dynamics",
+    "prompt": "A person hops forward on one foot.",
+    "frames": 90,
+    "seed": 83,
+    "fp32_pilot": false,
+    "noise_sha256": "f305a89fd05ce7b878eb6ea680fd3580e59bb1ae0705f2b347eeb4f963caba69",
+    "motion_s": {
+      "mlx-shared": 0.5051830001175404,
+      "torch-bf16": 1.9867693749256432,
+      "mlx-bf16": 0.5756301661022007,
+      "mlx-fp32": 0.4956619997974485,
+      "torch-fp32": 2.048377624945715,
+      "mlx-int8": 0.5188737499993294,
+      "mlx-int4": 0.5532424170523882
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7145873329136521,
+      "mlx-bf16": 0.06213774997740984,
+      "mlx-fp32": 0.2027075421065092,
+      "torch-fp32": 0.4372990420088172,
+      "mlx-int8": 0.03440308291465044,
+      "mlx-int4": 0.03163666697219014
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.015564016826659925,
+        "max_joint_mm": 0.029459908474827896,
+        "root_mm": 0.014578568714027452,
+        "end_root_mm": 0.023271706910479827,
+        "rotation_rmse": 1.5295952380256495e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.6964050367210017,
+        "max_joint_mm": 2.983002532013268,
+        "root_mm": 0.37803017870249556,
+        "end_root_mm": 0.6387628473731028,
+        "rotation_rmse": 0.0003351160266902298,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01795203424990177
+      },
+      "fp32": {
+        "joint_mm": 0.015197087567023985,
+        "max_joint_mm": 0.0287700482060604,
+        "root_mm": 0.014321587221196853,
+        "end_root_mm": 0.022613507546238632,
+        "rotation_rmse": 1.496302161285712e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.71093699161429e-06
+      },
+      "int8": {
+        "joint_mm": 2.534305692915135,
+        "max_joint_mm": 6.026044898342075,
+        "root_mm": 2.614363411298037,
+        "end_root_mm": 3.5773909096254064,
+        "rotation_rmse": 0.0005607862258329988,
+        "flags_changed": 0,
+        "embedding_rmse": 0.034987255930900574
+      },
+      "int4": {
+        "joint_mm": 9.025468435595487,
+        "max_joint_mm": 28.305407861641292,
+        "root_mm": 6.981614807370264,
+        "end_root_mm": 7.979806497205678,
+        "rotation_rmse": 0.0038317327853292227,
+        "flags_changed": 7,
+        "embedding_rmse": 0.3596591055393219
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 417,
+        "slide_cm_s": 2.0511958599090576,
+        "max_below_floor_mm": 3.9953720569610596,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 417,
+        "slide_cm_s": 2.0542385578155518,
+        "max_below_floor_mm": 4.001975059509277,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 417,
+        "slide_cm_s": 2.047971248626709,
+        "max_below_floor_mm": 3.985222339630127,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 411,
+        "slide_cm_s": 2.041440725326538,
+        "max_below_floor_mm": 3.7224907875061035,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 42,
+    "category": "dynamics",
+    "prompt": "A person jumps over a small obstacle.",
+    "frames": 120,
+    "seed": 84,
+    "fp32_pilot": false,
+    "noise_sha256": "0fd3358453e899ce73426e3695202839118fe951cf80944a7ed407d1cc3f1e57",
+    "motion_s": {
+      "mlx-shared": 0.6062476669903845,
+      "torch-bf16": 2.3814258750062436,
+      "mlx-bf16": 0.7019500839523971,
+      "mlx-fp32": 0.593014334095642,
+      "torch-fp32": 2.4866061250213534,
+      "mlx-int8": 0.6230866671539843,
+      "mlx-int4": 0.6431662919931114
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6953856670297682,
+      "mlx-bf16": 0.06282887514680624,
+      "mlx-fp32": 0.20187704102136195,
+      "torch-fp32": 0.4370476249605417,
+      "mlx-int8": 0.03410708298906684,
+      "mlx-int4": 0.03176675015129149
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.019615657403399107,
+        "max_joint_mm": 0.04115312258945387,
+        "root_mm": 0.018550529499897887,
+        "end_root_mm": 0.02343978262582658,
+        "rotation_rmse": 2.0893669443466933e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 16.700089729219936,
+        "max_joint_mm": 29.305752006014185,
+        "root_mm": 16.113053840994098,
+        "end_root_mm": 28.913619278081896,
+        "rotation_rmse": 0.0004954444011673331,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01539941132068634
+      },
+      "fp32": {
+        "joint_mm": 0.017976066955001934,
+        "max_joint_mm": 0.049378131437203786,
+        "root_mm": 0.017089766381031605,
+        "end_root_mm": 0.02666187768159868,
+        "rotation_rmse": 2.0809297893720213e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.7691822853958e-06
+      },
+      "int8": {
+        "joint_mm": 86.25171611605238,
+        "max_joint_mm": 146.095471524168,
+        "root_mm": 83.02112249351727,
+        "end_root_mm": 144.1492776312391,
+        "rotation_rmse": 0.002251208759844303,
+        "flags_changed": 1,
+        "embedding_rmse": 0.033986616879701614
+      },
+      "int4": {
+        "joint_mm": 1292.148517127239,
+        "max_joint_mm": 2258.132691708228,
+        "root_mm": 1266.2902313284828,
+        "end_root_mm": 2231.4604430471322,
+        "rotation_rmse": 0.026787370443344116,
+        "flags_changed": 60,
+        "embedding_rmse": 0.3746890127658844
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 162,
+        "slide_cm_s": 4.118865013122559,
+        "max_below_floor_mm": 6.5663604736328125,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 162,
+        "slide_cm_s": 4.134486675262451,
+        "max_below_floor_mm": 6.5757036209106445,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 163,
+        "slide_cm_s": 4.183177947998047,
+        "max_below_floor_mm": 6.573051452636719,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 216,
+        "slide_cm_s": 3.2392098903656006,
+        "max_below_floor_mm": 4.92173433303833,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 43,
+    "category": "dynamics",
+    "prompt": "A person does two jumping jacks.",
+    "frames": 150,
+    "seed": 85,
+    "fp32_pilot": false,
+    "noise_sha256": "a97adc2eb44975b11db497f2d18ebf27e41221233096d17a19b2abd7624b12ee",
+    "motion_s": {
+      "mlx-shared": 0.6515290408860892,
+      "torch-bf16": 2.830425249878317,
+      "mlx-bf16": 0.7708445831667632,
+      "mlx-fp32": 0.6360727499704808,
+      "torch-fp32": 2.864067208021879,
+      "mlx-int8": 0.6734376249369234,
+      "mlx-int4": 0.7029149169102311
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6935445421840996,
+      "mlx-bf16": 0.06250941590406,
+      "mlx-fp32": 0.20464108302257955,
+      "torch-fp32": 0.440356541890651,
+      "mlx-int8": 0.03411141596734524,
+      "mlx-int4": 0.031778124859556556
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.010385943873528355,
+        "max_joint_mm": 0.02239680218554972,
+        "root_mm": 0.009328282734728143,
+        "end_root_mm": 0.01892696696286989,
+        "rotation_rmse": 2.9676527901756344e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 3.394557323794579,
+        "max_joint_mm": 11.126323934069067,
+        "root_mm": 1.944482779803102,
+        "end_root_mm": 3.101355430078147,
+        "rotation_rmse": 0.000650484231300652,
+        "flags_changed": 2,
+        "embedding_rmse": 0.02074420265853405
+      },
+      "fp32": {
+        "joint_mm": 0.009490559519530343,
+        "max_joint_mm": 0.020683952709939748,
+        "root_mm": 0.008716782590774947,
+        "end_root_mm": 0.0175582306000222,
+        "rotation_rmse": 2.7799296731245704e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.269392659101868e-06
+      },
+      "int8": {
+        "joint_mm": 5.041613315032018,
+        "max_joint_mm": 11.700372618746892,
+        "root_mm": 4.229630907341563,
+        "end_root_mm": 6.694427652756073,
+        "rotation_rmse": 0.0009285826236009598,
+        "flags_changed": 2,
+        "embedding_rmse": 0.04015093669295311
+      },
+      "int4": {
+        "joint_mm": 22.16445913393608,
+        "max_joint_mm": 115.24594189649532,
+        "root_mm": 11.3764814029235,
+        "end_root_mm": 7.460881029239261,
+        "rotation_rmse": 0.006598749663680792,
+        "flags_changed": 17,
+        "embedding_rmse": 0.3888583779335022
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 577,
+        "slide_cm_s": 2.4875504970550537,
+        "max_below_floor_mm": 5.072619915008545,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 575,
+        "slide_cm_s": 2.443181037902832,
+        "max_below_floor_mm": 5.139470100402832,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 575,
+        "slide_cm_s": 2.449511766433716,
+        "max_below_floor_mm": 5.154058456420898,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 578,
+        "slide_cm_s": 2.4054322242736816,
+        "max_below_floor_mm": 5.7446770668029785,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 44,
+    "category": "dynamics",
+    "prompt": "A person takes a running start and leaps forward.",
+    "frames": 180,
+    "seed": 86,
+    "fp32_pilot": true,
+    "noise_sha256": "7c0506c5056c3ba513ba8faf3df56d37486e8ef31a9df95f578f7fb8386f7eb6",
+    "motion_s": {
+      "mlx-shared": 0.7452145840507001,
+      "torch-bf16": 3.1646697919350117,
+      "mlx-bf16": 0.9144285831134766,
+      "mlx-fp32": 0.7746029170230031,
+      "torch-fp32": 3.2606279170140624,
+      "mlx-int8": 0.7935211658477783,
+      "mlx-int4": 0.8113173751626164
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7926002501044422,
+      "mlx-bf16": 0.09638304216787219,
+      "mlx-fp32": 0.2130392079707235,
+      "torch-fp32": 0.4528468328062445,
+      "mlx-int8": 0.03465462499298155,
+      "mlx-int4": 0.03212004201486707
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.02290914069129819,
+        "max_joint_mm": 0.07923795833516449,
+        "root_mm": 0.021934319792489835,
+        "end_root_mm": 0.06221133300173147,
+        "rotation_rmse": 2.672251866897568e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 9.237292280284468,
+        "max_joint_mm": 19.191822746818872,
+        "root_mm": 8.863470193312164,
+        "end_root_mm": 11.65273147675816,
+        "rotation_rmse": 0.000695082126185298,
+        "flags_changed": 8,
+        "embedding_rmse": 0.014671559445559978
+      },
+      "fp32": {
+        "joint_mm": 0.025435205892641175,
+        "max_joint_mm": 0.1368479286254284,
+        "root_mm": 0.023421693486154894,
+        "end_root_mm": 0.0718623241466032,
+        "rotation_rmse": 1.4399867723113857e-05,
+        "flags_changed": 0,
+        "embedding_rmse": 3.921014922525501e-06
+      },
+      "int8": {
+        "joint_mm": 15.363680717737703,
+        "max_joint_mm": 27.303559992970737,
+        "root_mm": 14.9945189428613,
+        "end_root_mm": 19.83772476415071,
+        "rotation_rmse": 0.0010515659814700484,
+        "flags_changed": 8,
+        "embedding_rmse": 0.03490552306175232
+      },
+      "int4": {
+        "joint_mm": 1413.513583642318,
+        "max_joint_mm": 3079.3225011863287,
+        "root_mm": 1386.3625857242516,
+        "end_root_mm": 3025.342245868014,
+        "rotation_rmse": 0.04179878905415535,
+        "flags_changed": 208,
+        "embedding_rmse": 0.36866459250450134
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 280,
+        "slide_cm_s": 5.211047172546387,
+        "max_below_floor_mm": 32.26535415649414,
+        "frames_below_1cm": 32
+      },
+      "torch-bf16": {
+        "contact_pairs": 288,
+        "slide_cm_s": 5.326332092285156,
+        "max_below_floor_mm": 32.69404220581055,
+        "frames_below_1cm": 33
+      },
+      "mlx-int8": {
+        "contact_pairs": 288,
+        "slide_cm_s": 5.2866315841674805,
+        "max_below_floor_mm": 32.32929229736328,
+        "frames_below_1cm": 32
+      },
+      "mlx-int4": {
+        "contact_pairs": 481,
+        "slide_cm_s": 3.4984171390533447,
+        "max_below_floor_mm": 42.436187744140625,
+        "frames_below_1cm": 40
+      }
+    }
+  },
+  {
+    "id": 45,
+    "category": "dynamics",
+    "prompt": "A person bounces lightly on the balls of their feet.",
+    "frames": 60,
+    "seed": 87,
+    "fp32_pilot": false,
+    "noise_sha256": "84ec635e77ce03d691bf9ca2b39065e452b804709017c926ca222f81c3509818",
+    "motion_s": {
+      "mlx-shared": 0.42800970817916095,
+      "torch-bf16": 1.654103625100106,
+      "mlx-bf16": 0.5144010831136256,
+      "mlx-fp32": 0.41885441704653203,
+      "torch-fp32": 1.6125989169813693,
+      "mlx-int8": 0.4461016249842942,
+      "mlx-int4": 0.4706429161597043
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.8896805830299854,
+      "mlx-bf16": 0.10492733307182789,
+      "mlx-fp32": 0.21264687506482005,
+      "torch-fp32": 0.4226637501269579,
+      "mlx-int8": 0.059217083966359496,
+      "mlx-int4": 0.05567254195921123
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.024608012744736462,
+        "max_joint_mm": 0.032716764329459164,
+        "root_mm": 0.024357096536047017,
+        "end_root_mm": 0.025056166850369706,
+        "rotation_rmse": 2.479848717484856e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 0.2518489617923112,
+        "max_joint_mm": 0.38671704139515206,
+        "root_mm": 0.05439242346306868,
+        "end_root_mm": 0.07352606191107723,
+        "rotation_rmse": 0.00012695313489530236,
+        "flags_changed": 0,
+        "embedding_rmse": 0.016159377992153168
+      },
+      "fp32": {
+        "joint_mm": 0.025219918352487825,
+        "max_joint_mm": 0.03336704922013666,
+        "root_mm": 0.024992371436445678,
+        "end_root_mm": 0.025309986164406564,
+        "rotation_rmse": 2.5250838007195853e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.314557372708805e-06
+      },
+      "int8": {
+        "joint_mm": 0.9803398568823934,
+        "max_joint_mm": 1.7378635592973675,
+        "root_mm": 0.4338975299410909,
+        "end_root_mm": 0.48866133641071063,
+        "rotation_rmse": 0.00042900824337266386,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03917132318019867
+      },
+      "int4": {
+        "joint_mm": 13.65929788269428,
+        "max_joint_mm": 23.013599442497306,
+        "root_mm": 0.8557760988637829,
+        "end_root_mm": 1.4023917310457499,
+        "rotation_rmse": 0.00819714367389679,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3687906861305237
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.6803686022758484,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.6810471415519714,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.6818925738334656,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 354,
+        "slide_cm_s": 0.6683534979820251,
+        "max_below_floor_mm": 0.6482824683189392,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 46,
+    "category": "dynamics",
+    "prompt": "A person quickly steps over a low barrier.",
+    "frames": 90,
+    "seed": 88,
+    "fp32_pilot": false,
+    "noise_sha256": "7972a4e1729bc89c5cd250ca40c3504fad177e68e6ced9f32c785c54a5f15d37",
+    "motion_s": {
+      "mlx-shared": 0.5079089170321822,
+      "torch-bf16": 2.038291416829452,
+      "mlx-bf16": 0.5953972500283271,
+      "mlx-fp32": 0.4926558749284595,
+      "torch-fp32": 2.037631541956216,
+      "mlx-int8": 0.5262682919856161,
+      "mlx-int4": 0.5506891249679029
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.7533288339618593,
+      "mlx-bf16": 0.06472374987788498,
+      "mlx-fp32": 0.20900045800954103,
+      "torch-fp32": 0.4460272921714932,
+      "mlx-int8": 0.03458679188042879,
+      "mlx-int4": 0.0321557498537004
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.009959828711516627,
+        "max_joint_mm": 0.023175291733549902,
+        "root_mm": 0.009091718407270924,
+        "end_root_mm": 0.01557735205276407,
+        "rotation_rmse": 2.219602720288094e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 2.3086333467112357,
+        "max_joint_mm": 4.397748333346235,
+        "root_mm": 2.1599400169105594,
+        "end_root_mm": 4.0087433939995805,
+        "rotation_rmse": 0.0003528841771185398,
+        "flags_changed": 0,
+        "embedding_rmse": 0.016304852440953255
+      },
+      "fp32": {
+        "joint_mm": 0.012111347444793806,
+        "max_joint_mm": 0.026238503530740396,
+        "root_mm": 0.01071268179458836,
+        "end_root_mm": 0.022455866991056152,
+        "rotation_rmse": 2.213638708781218e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.231614184391219e-06
+      },
+      "int8": {
+        "joint_mm": 38.95807194829731,
+        "max_joint_mm": 88.25817679233107,
+        "root_mm": 39.32558340381997,
+        "end_root_mm": 84.99227299586748,
+        "rotation_rmse": 0.0016861832700669765,
+        "flags_changed": 1,
+        "embedding_rmse": 0.03597185015678406
+      },
+      "int4": {
+        "joint_mm": 340.2762029329504,
+        "max_joint_mm": 846.9825802719823,
+        "root_mm": 345.1487317858859,
+        "end_root_mm": 761.6065193233777,
+        "rotation_rmse": 0.019684353843331337,
+        "flags_changed": 75,
+        "embedding_rmse": 0.3858931362628937
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 147,
+        "slide_cm_s": 4.428330421447754,
+        "max_below_floor_mm": 2.6153995990753174,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 147,
+        "slide_cm_s": 4.428198337554932,
+        "max_below_floor_mm": 2.631247043609619,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 146,
+        "slide_cm_s": 4.494719505310059,
+        "max_below_floor_mm": 2.5365893840789795,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 203,
+        "slide_cm_s": 3.671736717224121,
+        "max_below_floor_mm": 3.366067886352539,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 47,
+    "category": "dynamics",
+    "prompt": "A person performs a short dance with rhythmic arm movements.",
+    "frames": 120,
+    "seed": 89,
+    "fp32_pilot": false,
+    "noise_sha256": "32035e6ba595fc00b7a04ac7cf776704755af6297748412bcf094b1c49edb188",
+    "motion_s": {
+      "mlx-shared": 0.6029859171248972,
+      "torch-bf16": 2.4560550411697477,
+      "mlx-bf16": 0.7250056250486523,
+      "mlx-fp32": 0.5888758329674602,
+      "torch-fp32": 2.4861026669386774,
+      "mlx-int8": 0.643622542032972,
+      "mlx-int4": 0.6572318749967963
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.9122069170698524,
+      "mlx-bf16": 0.1056211672257632,
+      "mlx-fp32": 0.21890516695566475,
+      "torch-fp32": 0.4386982920113951,
+      "mlx-int8": 0.05847975006327033,
+      "mlx-int4": 0.055731458123773336
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.004029524618445905,
+        "max_joint_mm": 0.03220737080404382,
+        "root_mm": 0.0014091973482888774,
+        "end_root_mm": 0.0007760459109946358,
+        "rotation_rmse": 4.8744382183940616e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.379847748232068,
+        "max_joint_mm": 9.338211339823195,
+        "root_mm": 0.20117191371114954,
+        "end_root_mm": 0.10626721649091771,
+        "rotation_rmse": 0.0010832234984263778,
+        "flags_changed": 0,
+        "embedding_rmse": 0.014588287100195885
+      },
+      "fp32": {
+        "joint_mm": 0.004223186868083142,
+        "max_joint_mm": 0.02780622259877636,
+        "root_mm": 0.0014687202029088997,
+        "end_root_mm": 0.0008492759677656879,
+        "rotation_rmse": 4.2341762309661135e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 3.479388851701515e-06
+      },
+      "int8": {
+        "joint_mm": 2.305171320382051,
+        "max_joint_mm": 25.764558770950526,
+        "root_mm": 0.8205850473307538,
+        "end_root_mm": 0.2681659785791317,
+        "rotation_rmse": 0.003236498450860381,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03284712880849838
+      },
+      "int4": {
+        "joint_mm": 26.02795642354327,
+        "max_joint_mm": 269.61387524316024,
+        "root_mm": 7.195348652438517,
+        "end_root_mm": 2.645551886982953,
+        "rotation_rmse": 0.03567861020565033,
+        "flags_changed": 0,
+        "embedding_rmse": 0.34075409173965454
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 2.27463960647583,
+        "max_below_floor_mm": 7.277045249938965,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 714,
+        "slide_cm_s": 2.277501106262207,
+        "max_below_floor_mm": 7.2762370109558105,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 714,
+        "slide_cm_s": 2.2704789638519287,
+        "max_below_floor_mm": 7.344730377197266,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 714,
+        "slide_cm_s": 2.2905349731445312,
+        "max_below_floor_mm": 7.590366363525391,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 48,
+    "category": "dynamics",
+    "prompt": "A person skips forward with relaxed arms.",
+    "frames": 150,
+    "seed": 90,
+    "fp32_pilot": false,
+    "noise_sha256": "533f4b8f96f4366e24339cd2c19c0062329b7397f5224b40062e37f61b6cb388",
+    "motion_s": {
+      "mlx-shared": 0.6462595409248024,
+      "torch-bf16": 2.9005316661205143,
+      "mlx-bf16": 0.7758157919161022,
+      "mlx-fp32": 0.6314875001553446,
+      "torch-fp32": 2.9486190418247133,
+      "mlx-int8": 0.6783374999649823,
+      "mlx-int4": 0.7059464170597494
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.6981584578752518,
+      "mlx-bf16": 0.0637856659013778,
+      "mlx-fp32": 0.20297725009731948,
+      "torch-fp32": 0.45875845896080136,
+      "mlx-int8": 0.03464270802214742,
+      "mlx-int4": 0.03217941615730524
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.04469384934808657,
+        "max_joint_mm": 0.11067685379517914,
+        "root_mm": 0.04473466534638824,
+        "end_root_mm": 0.09500361500785676,
+        "rotation_rmse": 1.995101683860412e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 4.333032095112948,
+        "max_joint_mm": 10.775145570764344,
+        "root_mm": 4.513409988799788,
+        "end_root_mm": 9.967217500431804,
+        "rotation_rmse": 0.0005065301083959639,
+        "flags_changed": 0,
+        "embedding_rmse": 0.01736392453312874
+      },
+      "fp32": {
+        "joint_mm": 0.04230043115659047,
+        "max_joint_mm": 0.10576592815666386,
+        "root_mm": 0.04225991640897471,
+        "end_root_mm": 0.08721501855927613,
+        "rotation_rmse": 2.0549618966470007e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 5.053238965047058e-06
+      },
+      "int8": {
+        "joint_mm": 12.108959564199385,
+        "max_joint_mm": 42.436276995855806,
+        "root_mm": 12.062716791105414,
+        "end_root_mm": 39.95395999630279,
+        "rotation_rmse": 0.0009101370815187693,
+        "flags_changed": 0,
+        "embedding_rmse": 0.03646523877978325
+      },
+      "int4": {
+        "joint_mm": 279.85532514973943,
+        "max_joint_mm": 531.9730623030879,
+        "root_mm": 233.07188125178848,
+        "end_root_mm": 409.4625686460099,
+        "rotation_rmse": 0.03447622060775757,
+        "flags_changed": 0,
+        "embedding_rmse": 0.3829283118247986
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 0,
+        "slide_cm_s": null,
+        "max_below_floor_mm": 0.0,
+        "frames_below_1cm": 0
+      }
+    }
+  },
+  {
+    "id": 49,
+    "category": "dynamics",
+    "prompt": "A person dances from side to side and finishes with a bow.",
+    "frames": 180,
+    "seed": 91,
+    "fp32_pilot": true,
+    "noise_sha256": "81d1ba6aa1c3ba2e254cde20d1c1f0ac692ed12adf587d02f19bce86c1748922",
+    "motion_s": {
+      "mlx-shared": 0.7414112910628319,
+      "torch-bf16": 3.2183465829584748,
+      "mlx-bf16": 0.8661382908467203,
+      "mlx-fp32": 0.7968495411332697,
+      "torch-fp32": 3.271075916942209,
+      "mlx-int8": 0.7771594577934593,
+      "mlx-int4": 0.807753749890253
+    },
+    "text_s": {
+      "mlx-shared": 0.0,
+      "torch-bf16": 0.9452832909300923,
+      "mlx-bf16": 0.10693408292718232,
+      "mlx-fp32": 0.2303888329770416,
+      "torch-fp32": 0.4440613752231002,
+      "mlx-int8": 0.059234458953142166,
+      "mlx-int4": 0.0565093751065433
+    },
+    "comparisons": {
+      "shared": {
+        "joint_mm": 0.0030271137468361664,
+        "max_joint_mm": 0.007841129920902516,
+        "root_mm": 0.0018439342490577193,
+        "end_root_mm": 0.003008090604393257,
+        "rotation_rmse": 2.1805926735396497e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 0.0
+      },
+      "bf16": {
+        "joint_mm": 1.0047346692840293,
+        "max_joint_mm": 7.597161179154996,
+        "root_mm": 0.745729847249739,
+        "end_root_mm": 0.4515128402449177,
+        "rotation_rmse": 0.0004988859291188419,
+        "flags_changed": 0,
+        "embedding_rmse": 0.017560673877596855
+      },
+      "fp32": {
+        "joint_mm": 0.003363897078705243,
+        "max_joint_mm": 0.00805264389843719,
+        "root_mm": 0.0022042063127484988,
+        "end_root_mm": 0.003858625767864883,
+        "rotation_rmse": 2.0917204892612062e-06,
+        "flags_changed": 0,
+        "embedding_rmse": 4.585873284668196e-06
+      },
+      "int8": {
+        "joint_mm": 30.571125876642053,
+        "max_joint_mm": 109.6425347468623,
+        "root_mm": 29.95354876263424,
+        "end_root_mm": 54.756269176105576,
+        "rotation_rmse": 0.007548526395112276,
+        "flags_changed": 24,
+        "embedding_rmse": 0.03815823420882225
+      },
+      "int4": {
+        "joint_mm": 17.902091515551007,
+        "max_joint_mm": 130.976206228816,
+        "root_mm": 11.1169906828305,
+        "end_root_mm": 8.87900112564695,
+        "rotation_rmse": 0.009774856269359589,
+        "flags_changed": 8,
+        "embedding_rmse": 0.38608264923095703
+      }
+    },
+    "quality": {
+      "mlx-bf16": {
+        "contact_pairs": 1015,
+        "slide_cm_s": 1.3179562091827393,
+        "max_below_floor_mm": 7.4444169998168945,
+        "frames_below_1cm": 0
+      },
+      "torch-bf16": {
+        "contact_pairs": 1015,
+        "slide_cm_s": 1.322786808013916,
+        "max_below_floor_mm": 7.430315017700195,
+        "frames_below_1cm": 0
+      },
+      "mlx-int8": {
+        "contact_pairs": 988,
+        "slide_cm_s": 1.4584873914718628,
+        "max_below_floor_mm": 8.169652938842773,
+        "frames_below_1cm": 0
+      },
+      "mlx-int4": {
+        "contact_pairs": 1014,
+        "slide_cm_s": 1.4786466360092163,
+        "max_below_floor_mm": 7.94227409362793,
+        "frames_below_1cm": 0
+      }
+    }
+  }
+]

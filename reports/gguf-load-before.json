@@ -1,0 +1,212 @@
+{
+  "frames": 90,
+  "steps": 30,
+  "seed": 42,
+  "precision": "fp32",
+  "correct": false,
+  "modes": {
+    "bf16": {
+      "resident": {
+        "mode": "bf16",
+        "machine": "Apple M4 Max",
+        "memory_bytes": 51539607552,
+        "streamed": false,
+        "encoder_load_s": 16.27035816689022,
+        "loaded": {
+          "peak_rss_bytes": 30535237632,
+          "peak_active_bytes": 15177621504,
+          "active_bytes": 15177621504,
+          "cache_bytes": 0
+        },
+        "calls": [
+          {
+            "model": "soma-rp-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": false,
+            "clip_sha256": "cf479fb324ab850e95fec10fc2abb389577c72d63e17fc659a1c57df5897b3d7",
+            "vector_sha256": "880acdaae702d8f2c2ead329cb091a22f906d2e04ead4499b690940fb94c161b",
+            "text_s": 0.13694820809178054,
+            "total_s": 1.1345031252130866,
+            "peak_rss_bytes": 30535237632,
+            "peak_active_bytes": 16812588112,
+            "active_bytes": 16314893836,
+            "cache_bytes": 545903264
+          },
+          {
+            "model": "soma-rp-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": true,
+            "clip_sha256": "cf479fb324ab850e95fec10fc2abb389577c72d63e17fc659a1c57df5897b3d7",
+            "vector_sha256": "880acdaae702d8f2c2ead329cb091a22f906d2e04ead4499b690940fb94c161b",
+            "text_s": 3.083283081650734e-05,
+            "total_s": 1.093103792052716,
+            "peak_rss_bytes": 30535237632,
+            "peak_active_bytes": 16812588112,
+            "active_bytes": 16314893836,
+            "cache_bytes": 545903264
+          },
+          {
+            "model": "soma-rp-v1.2",
+            "prompt": "A person waves their right hand.",
+            "cached": false,
+            "clip_sha256": "c6416222722736e4ecc6f01736c74b43b7f3f860af409bbee061f79ef81dce54",
+            "vector_sha256": "1b2efe1c0021bddd74787fb15e1b614448255d55a1e139de8d45333163c3ddee",
+            "text_s": 0.20856358320452273,
+            "total_s": 1.291056500049308,
+            "peak_rss_bytes": 30535237632,
+            "peak_active_bytes": 16812601704,
+            "active_bytes": 16314910220,
+            "cache_bytes": 579427200
+          },
+          {
+            "model": "soma-rp-ardyrep-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": false,
+            "clip_sha256": "ee705198054cee9ce7731e89dc926852e122e487d98355d72b70baecf96ecc7e",
+            "vector_sha256": "880acdaae702d8f2c2ead329cb091a22f906d2e04ead4499b690940fb94c161b",
+            "text_s": 0.3202008749358356,
+            "total_s": 1.3169971250463277,
+            "peak_rss_bytes": 30535237632,
+            "peak_active_bytes": 16812601704,
+            "active_bytes": 16314828300,
+            "cache_bytes": 585505664
+          },
+          {
+            "model": "soma-rp-ardyrep-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": true,
+            "clip_sha256": "ee705198054cee9ce7731e89dc926852e122e487d98355d72b70baecf96ecc7e",
+            "vector_sha256": "880acdaae702d8f2c2ead329cb091a22f906d2e04ead4499b690940fb94c161b",
+            "text_s": 4.154210910201073e-05,
+            "total_s": 0.97672920813784,
+            "peak_rss_bytes": 30535237632,
+            "peak_active_bytes": 16812601704,
+            "active_bytes": 16314828300,
+            "cache_bytes": 585505664
+          },
+          {
+            "model": "soma-rp-ardyrep-v1.2",
+            "prompt": "A person waves their right hand.",
+            "cached": false,
+            "clip_sha256": "3df4fcd47255ab5774e7d2e5ffd069204e6fbcd3f695ff895c849d758cf7fe0e",
+            "vector_sha256": "1b2efe1c0021bddd74787fb15e1b614448255d55a1e139de8d45333163c3ddee",
+            "text_s": 0.12960924999788404,
+            "total_s": 1.131188000086695,
+            "peak_rss_bytes": 30535237632,
+            "peak_active_bytes": 16812601704,
+            "active_bytes": 16314844684,
+            "cache_bytes": 585489280
+          }
+        ],
+        "peak": {
+          "peak_rss_bytes": 30535237632,
+          "peak_active_bytes": 16812601704,
+          "active_bytes": 15177654272,
+          "cache_bytes": 1722679692
+        }
+      }
+    },
+    "fp32": {
+      "resident": {
+        "mode": "fp32",
+        "machine": "Apple M4 Max",
+        "memory_bytes": 51539607552,
+        "streamed": false,
+        "encoder_load_s": 13.636436874978244,
+        "loaded": {
+          "peak_rss_bytes": 30533582848,
+          "peak_active_bytes": 15177621504,
+          "active_bytes": 15177621504,
+          "cache_bytes": 0
+        },
+        "calls": [
+          {
+            "model": "soma-rp-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": false,
+            "clip_sha256": "53bd95ee54b887fb209c57521387610290ada30c2a7c4328c0cdad971ac12472",
+            "vector_sha256": "5418a88e58f1a9be460878ffc6b999fc4ab695283c7c2a6c41c43af445b56970",
+            "text_s": 0.37341191712766886,
+            "total_s": 1.3623014581389725,
+            "peak_rss_bytes": 30533582848,
+            "peak_active_bytes": 17197590020,
+            "active_bytes": 16314893836,
+            "cache_bytes": 1396236008
+          },
+          {
+            "model": "soma-rp-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": true,
+            "clip_sha256": "53bd95ee54b887fb209c57521387610290ada30c2a7c4328c0cdad971ac12472",
+            "vector_sha256": "5418a88e58f1a9be460878ffc6b999fc4ab695283c7c2a6c41c43af445b56970",
+            "text_s": 4.175002686679363e-05,
+            "total_s": 0.9741626670584083,
+            "peak_rss_bytes": 30533582848,
+            "peak_active_bytes": 17197590020,
+            "active_bytes": 16314893836,
+            "cache_bytes": 1396236008
+          },
+          {
+            "model": "soma-rp-v1.2",
+            "prompt": "A person waves their right hand.",
+            "cached": false,
+            "clip_sha256": "d0f68b9c9130f9efbe3bd1fba5bc4d416033e939f53f9853f3b6a9bb91404352",
+            "vector_sha256": "a23e6221011684fa81ed006eed48c05d6dfe7464922654893a121238b983bf98",
+            "text_s": 0.28517266688868403,
+            "total_s": 1.294175541959703,
+            "peak_rss_bytes": 30533582848,
+            "peak_active_bytes": 17198580444,
+            "active_bytes": 16314910220,
+            "cache_bytes": 1407097400
+          },
+          {
+            "model": "soma-rp-ardyrep-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": false,
+            "clip_sha256": "dfa78d62150be24f98557aaa1ec382e8ae4af4e541d16efdc05e20a3e12204fe",
+            "vector_sha256": "5418a88e58f1a9be460878ffc6b999fc4ab695283c7c2a6c41c43af445b56970",
+            "text_s": 0.3802962079644203,
+            "total_s": 1.3550680000334978,
+            "peak_rss_bytes": 30533582848,
+            "peak_active_bytes": 17198580444,
+            "active_bytes": 16314828300,
+            "cache_bytes": 1413175864
+          },
+          {
+            "model": "soma-rp-ardyrep-v1.2",
+            "prompt": "A person walks forward naturally.",
+            "cached": true,
+            "clip_sha256": "dfa78d62150be24f98557aaa1ec382e8ae4af4e541d16efdc05e20a3e12204fe",
+            "vector_sha256": "5418a88e58f1a9be460878ffc6b999fc4ab695283c7c2a6c41c43af445b56970",
+            "text_s": 4.3082982301712036e-05,
+            "total_s": 0.9750025828834623,
+            "peak_rss_bytes": 30533582848,
+            "peak_active_bytes": 17198580444,
+            "active_bytes": 16314828300,
+            "cache_bytes": 1413175864
+          },
+          {
+            "model": "soma-rp-ardyrep-v1.2",
+            "prompt": "A person waves their right hand.",
+            "cached": false,
+            "clip_sha256": "4cba7d6cca72d9d35beec94d1ac52fcfb6ba7290b1238e8d69e6c6406e07aba9",
+            "vector_sha256": "a23e6221011684fa81ed006eed48c05d6dfe7464922654893a121238b983bf98",
+            "text_s": 0.2630958748050034,
+            "total_s": 1.2375999160576612,
+            "peak_rss_bytes": 30533582848,
+            "peak_active_bytes": 17198580444,
+            "active_bytes": 16314844684,
+            "cache_bytes": 1413159480
+          }
+        ],
+        "peak": {
+          "peak_rss_bytes": 30533582848,
+          "peak_active_bytes": 17198580444,
+          "active_bytes": 15177654272,
+          "cache_bytes": 2550349892
+        }
+      }
+    }
+  },
+  "note": "Initial resident loader. GGUF tensor pages remained mapped during MLX array creation. See stream-memory.json for the revised loader."
+}

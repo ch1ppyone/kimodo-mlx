@@ -1,0 +1,110 @@
+<p align="center">
+  <img src="../media/headers/soma-rp-v1.2.png" width="100%" alt="Kimodo MLX · SOMA RP">
+</p>
+
+<p align="center">
+  <strong>SOMA RP 1.2 for Apple Silicon</strong><br>
+  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.1.1">MLX port v0.1.1</a> · 77 joints at 30 Hz
+</p>
+
+<p align="center">
+  <a href="https://github.com/ch1ppyone/kimodo-mlx">Source</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#blender">Blender</a> ·
+  <a href="#numerical-agreement">Results</a> ·
+  <a href="https://huggingface.co/Ch1ppyone/Kimodo-SOMA-RP-ArdyRep-v1.2-MLX">ArdyRep</a>
+</p>
+
+This independent MLX port generates human motion from English prompts using [NVIDIA’s original checkpoint](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/tree/0e3c89024d896064b6851201373f7834784a386b). SOMA RP represents motion with a smoothed root path and a separate hip offset, using **369 features per frame**. It is the default checkpoint in the Python API.
+
+**[Reference check](#numerical-agreement)** · 13/50 clips met the 1 mm target with default BF16 text and 50/50 with FP32 text in both runtimes.
+
+![SOMA RP jump shown on the SOMA skeleton from the front and side](../media/soma-rp-v1.2/jump.gif)
+
+**“A person jumps over a small obstacle.”** · 3 seconds · 50 steps · seed 87
+
+Both views show the same generated motion. The renderer draws 30 joints from the 77-joint SOMA output. All five examples use BF16 text, FP32 motion and no pose edits, keyframes or contact correction. The obstacle exists only in the prompt.
+
+| Prompt and GIF | Duration | Steps | Seed |
+|:--|--:|--:|--:|
+| [A person waves their right hand.](../media/soma-rp-v1.2/wave.gif) | 3 s | 50 | 21 |
+| [A person walks forward naturally.](../media/soma-rp-v1.2/walk.gif) | 5 s | 50 | 42 |
+| [A person runs and gradually stops.](../media/soma-rp-v1.2/run.gif) | 4 s | 40 | 13 |
+| [A person jumps over a small obstacle.](../media/soma-rp-v1.2/jump.gif) | 3 s | 50 | 87 |
+| [A person dances energetically.](../media/soma-rp-v1.2/dance.gif) | 4 s | 45 | 95 |
+
+[Motion hashes](../reports/pure_demo.json) · [Rendering and reproduction](../docs/PURE_DEMO.md)
+
+## Quick start
+
+This card provides examples and measurements. The weights download separately from the original sources. Review the [component terms](../ATTRIBUTION.md) before setup.
+
+Use an Apple Silicon Mac with Metal, [uv](https://docs.astral.sh/uv/) and access to the source repository. Allow about 17 GB for this checkpoint and the text encoder.
+
+```sh
+git clone --branch v0.1.1 https://github.com/ch1ppyone/kimodo-mlx.git
+cd kimodo-mlx
+uv sync --locked --python 3.12
+source .venv/bin/activate
+kimodo-mlx demo --model soma-rp-v1.2 --download
+```
+
+The offline viewer opens the jump and lets you export all 77 joints as BVH, NPZ or JSON. Omit `--download` on subsequent runs. To check the five examples against the recorded motion hashes, run the following command from the same checkout.
+
+```sh
+python scripts/pure_demo.py --model soma-rp-v1.2 --out outputs/replay --check
+```
+
+## Blender
+
+[Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/kimodo_bvh-0.1.1.zip) · [Watch SOMA RP before and after](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.1/Kimodo-MLX-0.1.1-SOMA-RP-Foot-Lock.mp4) · [Import guide](../docs/BLENDER.md)
+
+Import at scale 0.01 and match 30 fps or keep the current scene rate. To inspect the contact predictions, prepare the NPZ exported by the viewer and keep each BVH next to its JSON report.
+
+```sh
+kimodo-mlx blender outputs/walk.npz --output outputs/walk.bvh --foot-lock
+```
+
+The optional Foot Lock pass writes a separate BVH. The table shows mean horizontal speed in cm/s during predicted contact for five SOMA RP clips. Each correction starts from the same original take. The gallery and numerical comparisons use uncorrected outputs.
+
+| Motion | Original | Native correction | Foot Lock |
+|:--|--:|--:|--:|
+| Walk | 4.30 | 3.15 | 2.41 |
+| Run | 5.38 | 3.14 | 2.67 |
+| Stop | 4.09 | 2.56 | 1.25 |
+| Jump | 5.78 | 3.19 | 2.80 |
+| Dance | 4.60 | 4.77 | 2.75 |
+
+The steady run is an extra prompt. Stop uses the gallery run-to-stop clip. A lower mean can still hide short slips. [Protocol, P95 and limitations](../reports/blender/README.md) · [Per-foot measurements](../reports/blender/sliding.json)
+
+## Numerical agreement
+
+We compared MLX on Metal with NVIDIA Kimodo on PyTorch CPU on one **Apple M4 Max with 48 GiB**. Each pair used the same initial noise, 15 diffusion steps and 2–6 seconds of motion at 30 Hz, with correction disabled.
+
+| Text input | Median (mm) | P95 (mm) | Max (mm) | Below 1 mm |
+|:--|--:|--:|--:|--:|
+| BF16 · default | 2.2529 | 14.7172 | 71.6069 | 13/50 |
+| FP32 | 0.0055 | 0.0488 | 0.0564 | 50/50 |
+| Shared vector | 0.0051 | 0.0465 | 0.0627 | 50/50 |
+
+Each value summarizes the distribution of mean joint distances over 50 clips. The last column counts pairs where both the mean joint distance and mean pelvis distance were below 1 mm.
+
+In the first two rows, each runtime encodes the prompt independently using the same premerged BF16 weights. Use `--encoder fp32` on MLX and FP32 encoding in PyTorch to reproduce the second row. The shared vector test passes a single PyTorch embedding to both generators to isolate motion sampling and decoding.
+
+[All 50 cases](../reports/study-soma-rp-v1.2.json) · [Summary](../reports/study.json) · [Memory](../reports/stream-memory.json) · [Study design](../reports/STUDY.md) · [Reproduction guide](../docs/REPRODUCE.md#fifty-prompt-comparison)
+
+## Memory and precision
+
+With `--stream-encoder` the BF16 encoder reads one block at a time. Peak process memory fell from 16.50 to 2.21 GiB in a separate three-second test across both checkpoints. The paired outputs matched byte for byte. New prompts take longer to encode. Smaller Macs remain untested.
+
+Quantizing the encoder can change the motion. Relative to MLX BF16, median joint distance was 4.90 mm for INT8 and 44.35 mm for INT4. The largest INT4 clip mean was 719.0 mm.
+
+## Limitations
+
+The model predicts 30 joints and reconstructs the full SOMA skeleton in metres with Y up. Fingers follow the rest pose. The model has no scene geometry. Inspect foot contact, floor clearance and self-intersections before retargeting.
+
+The comparison uses one Mac and one seed per prompt. It measures numerical agreement with the reference implementation. It does not assess whether a movement looks natural or matches the prompt.
+
+## Credits
+
+[NVIDIA](https://github.com/nv-tlabs/kimodo) trained Kimodo. This adaptation extends [NomaDamas/kimodo-mlx](https://github.com/NomaDamas/kimodo-mlx). The text encoder uses [LocalAI’s BF16 conversion](https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML) and McGill LLM2Vec adapters. Built with Meta Llama 3. [Licenses and media credits](../ATTRIBUTION.md)

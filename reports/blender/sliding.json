@@ -1,0 +1,806 @@
+{
+  "soma-rp-v1.2": {
+    "walk": {
+      "prompt": "A person walks forward naturally.",
+      "duration": 5,
+      "steps": 50,
+      "seed": 42,
+      "source_sha256": "487fbe5c1aa7c03801b34941b991fc1d6536f2cdf8a5a2998f4f63a510721179",
+      "locked_sha256": "615bcf6a5a8a550503944f73a8dc7e3f553a0452af08637096039897108f0f1b",
+      "frames": 150,
+      "max_ankle_move_mm": 10.487747192382812,
+      "max_ankle_vertical_mm": 1.3161897659301758,
+      "source": {
+        "all": {
+          "pairs": 349,
+          "mean_cm_s": 4.304110128142038,
+          "p95_cm_s": 11.290123632449943,
+          "peak_cm_s": 20.55104613704895,
+          "peak_frame": 93
+        },
+        "left": {
+          "pairs": 189,
+          "mean_cm_s": 3.9713947134945204,
+          "p95_cm_s": 10.909836458966922,
+          "peak_cm_s": 13.534139966034953,
+          "peak_frame": 136
+        },
+        "right": {
+          "pairs": 160,
+          "mean_cm_s": 4.697130211694417,
+          "p95_cm_s": 12.20259279718227,
+          "peak_cm_s": 20.55104613704895,
+          "peak_frame": 93
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 349,
+          "mean_cm_s": 2.406866952673539,
+          "p95_cm_s": 9.640400124922586,
+          "peak_cm_s": 21.419303070345645,
+          "peak_frame": 92
+        },
+        "left": {
+          "pairs": 189,
+          "mean_cm_s": 2.270854937784161,
+          "p95_cm_s": 9.694646952041035,
+          "peak_cm_s": 19.82489386251125,
+          "peak_frame": 133
+        },
+        "right": {
+          "pairs": 160,
+          "mean_cm_s": 2.5675311452616163,
+          "p95_cm_s": 8.955081593693189,
+          "peak_cm_s": 21.419303070345645,
+          "peak_frame": 92
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 349,
+          "mean_cm_s": 3.1543214931877124,
+          "p95_cm_s": 9.718848254244442,
+          "peak_cm_s": 31.892654577334678,
+          "peak_frame": 72
+        },
+        "left": {
+          "pairs": 189,
+          "mean_cm_s": 2.489100992145069,
+          "p95_cm_s": 8.617911571422475,
+          "peak_cm_s": 14.84285527602239,
+          "peak_frame": 141
+        },
+        "right": {
+          "pairs": 160,
+          "mean_cm_s": 3.940113210044335,
+          "p95_cm_s": 10.792670797565126,
+          "peak_cm_s": 31.892654577334678,
+          "peak_frame": 72
+        }
+      }
+    },
+    "run": {
+      "prompt": "A person runs forward at a steady pace.",
+      "duration": 4,
+      "steps": 40,
+      "seed": 42,
+      "source_sha256": "761db61656e731942f899bb5060f88995d38129ced2cb98f801fa07bfc756660",
+      "locked_sha256": "8dfef6c1015a33c8306768a0525fa6a8d361fe2bba78fec52b15e225f9723af4",
+      "frames": 120,
+      "max_ankle_move_mm": 5.582437992095947,
+      "max_ankle_vertical_mm": 0.000476837158203125,
+      "source": {
+        "all": {
+          "pairs": 157,
+          "mean_cm_s": 5.381534792765037,
+          "p95_cm_s": 23.39634407583771,
+          "peak_cm_s": 38.0594402076003,
+          "peak_frame": 108
+        },
+        "left": {
+          "pairs": 86,
+          "mean_cm_s": 4.853944184330355,
+          "p95_cm_s": 12.245891846443929,
+          "peak_cm_s": 38.0594402076003,
+          "peak_frame": 108
+        },
+        "right": {
+          "pairs": 71,
+          "mean_cm_s": 6.020588205798593,
+          "p95_cm_s": 24.213627198429865,
+          "peak_cm_s": 36.48969884949824,
+          "peak_frame": 119
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 157,
+          "mean_cm_s": 2.669610776286603,
+          "p95_cm_s": 14.195192490175476,
+          "peak_cm_s": 20.0179383925537,
+          "peak_frame": 108
+        },
+        "left": {
+          "pairs": 86,
+          "mean_cm_s": 2.2276032455112023,
+          "p95_cm_s": 8.747998703501771,
+          "peak_cm_s": 20.0179383925537,
+          "peak_frame": 108
+        },
+        "right": {
+          "pairs": 71,
+          "mean_cm_s": 3.2050001797610306,
+          "p95_cm_s": 14.343606770452823,
+          "peak_cm_s": 19.436392215023872,
+          "peak_frame": 119
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 157,
+          "mean_cm_s": 3.1410299850920644,
+          "p95_cm_s": 9.976639078281085,
+          "peak_cm_s": 19.82078978057308,
+          "peak_frame": 36
+        },
+        "left": {
+          "pairs": 86,
+          "mean_cm_s": 2.7523888778750485,
+          "p95_cm_s": 8.717512958835565,
+          "peak_cm_s": 12.534768637942861,
+          "peak_frame": 21
+        },
+        "right": {
+          "pairs": 71,
+          "mean_cm_s": 3.611778368481689,
+          "p95_cm_s": 11.413495324668382,
+          "peak_cm_s": 19.82078978057308,
+          "peak_frame": 36
+        }
+      }
+    },
+    "stop": {
+      "prompt": "A person runs and gradually stops.",
+      "duration": 4,
+      "steps": 40,
+      "seed": 13,
+      "source_sha256": "53f8f1f65208218d5e82b7daef3ef583be4809573f932fd4d346a40a62085857",
+      "locked_sha256": "ebf6669e4051d7aab54f6f6309ed41adaaa64a0b0ce7640f5182b190096d5686",
+      "frames": 120,
+      "max_ankle_move_mm": 15.753472328186035,
+      "max_ankle_vertical_mm": 0.1036524772644043,
+      "source": {
+        "all": {
+          "pairs": 360,
+          "mean_cm_s": 4.08648937526253,
+          "p95_cm_s": 8.711840590137106,
+          "peak_cm_s": 15.239966676912953,
+          "peak_frame": 3
+        },
+        "left": {
+          "pairs": 165,
+          "mean_cm_s": 3.701920149585818,
+          "p95_cm_s": 7.6044602166486435,
+          "peak_cm_s": 14.748496049965201,
+          "peak_frame": 34
+        },
+        "right": {
+          "pairs": 195,
+          "mean_cm_s": 4.411894104681286,
+          "p95_cm_s": 10.531918971698124,
+          "peak_cm_s": 15.239966676912953,
+          "peak_frame": 3
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 360,
+          "mean_cm_s": 1.2526415124322787,
+          "p95_cm_s": 7.338799260388983,
+          "peak_cm_s": 24.911075877077142,
+          "peak_frame": 63
+        },
+        "left": {
+          "pairs": 165,
+          "mean_cm_s": 1.049939759465547,
+          "p95_cm_s": 4.296733625817042,
+          "peak_cm_s": 21.74456964581854,
+          "peak_frame": 72
+        },
+        "right": {
+          "pairs": 195,
+          "mean_cm_s": 1.4241583803272055,
+          "p95_cm_s": 8.618028472710062,
+          "peak_cm_s": 24.911075877077142,
+          "peak_frame": 63
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 360,
+          "mean_cm_s": 2.5604514330861847,
+          "p95_cm_s": 7.1423864323937485,
+          "peak_cm_s": 17.252315841698497,
+          "peak_frame": 34
+        },
+        "left": {
+          "pairs": 165,
+          "mean_cm_s": 2.7883412384455073,
+          "p95_cm_s": 9.340457849031674,
+          "peak_cm_s": 17.252315841698497,
+          "peak_frame": 34
+        },
+        "right": {
+          "pairs": 195,
+          "mean_cm_s": 2.367621597782142,
+          "p95_cm_s": 6.384139941390264,
+          "peak_cm_s": 16.049847170422357,
+          "peak_frame": 3
+        }
+      }
+    },
+    "jump": {
+      "prompt": "A person jumps over a small obstacle.",
+      "duration": 3,
+      "steps": 50,
+      "seed": 87,
+      "source_sha256": "695dbb65b28b6f67b1b1df79f0b180ebeabb5c8547797db59de534236492c618",
+      "locked_sha256": "9f873ddb5492600e11e15271c588251700de576926f6cdc0ca8c75f5d2891890",
+      "frames": 90,
+      "max_ankle_move_mm": 8.273677825927734,
+      "max_ankle_vertical_mm": 0.06243586540222168,
+      "source": {
+        "all": {
+          "pairs": 159,
+          "mean_cm_s": 5.784051362509774,
+          "p95_cm_s": 18.797168758177,
+          "peak_cm_s": 27.308205085880168,
+          "peak_frame": 53
+        },
+        "left": {
+          "pairs": 95,
+          "mean_cm_s": 5.869855063515394,
+          "p95_cm_s": 18.294156721905264,
+          "peak_cm_s": 22.631294238826648,
+          "peak_frame": 3
+        },
+        "right": {
+          "pairs": 64,
+          "mean_cm_s": 5.656686493829559,
+          "p95_cm_s": 20.758704932066646,
+          "peak_cm_s": 27.308205085880168,
+          "peak_frame": 53
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 159,
+          "mean_cm_s": 2.7955600990632687,
+          "p95_cm_s": 15.26730430070935,
+          "peak_cm_s": 20.922751680914356,
+          "peak_frame": 55
+        },
+        "left": {
+          "pairs": 95,
+          "mean_cm_s": 2.678004736706228,
+          "p95_cm_s": 15.0675814770165,
+          "peak_cm_s": 18.63319547525887,
+          "peak_frame": 3
+        },
+        "right": {
+          "pairs": 64,
+          "mean_cm_s": 2.9700563400619995,
+          "p95_cm_s": 15.111796686131395,
+          "peak_cm_s": 20.922751680914356,
+          "peak_frame": 55
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 159,
+          "mean_cm_s": 3.1896288561129604,
+          "p95_cm_s": 8.792329567602389,
+          "peak_cm_s": 15.277933818792283,
+          "peak_frame": 55
+        },
+        "left": {
+          "pairs": 95,
+          "mean_cm_s": 3.2360546963786754,
+          "p95_cm_s": 8.27700848050074,
+          "peak_cm_s": 12.728801606131412,
+          "peak_frame": 17
+        },
+        "right": {
+          "pairs": 64,
+          "mean_cm_s": 3.120715499468538,
+          "p95_cm_s": 10.211747264444384,
+          "peak_cm_s": 15.277933818792283,
+          "peak_frame": 55
+        }
+      }
+    },
+    "dance": {
+      "prompt": "A person dances energetically.",
+      "duration": 4,
+      "steps": 45,
+      "seed": 95,
+      "source_sha256": "97d6371aaf9d7f978f36a2b22dfbbbf29100a892122d7acbae91269b23b3df46",
+      "locked_sha256": "1544774d65cd90aae7f251a7ed34a85665f4d6119e8850caa952f748a2989518",
+      "frames": 120,
+      "max_ankle_move_mm": 18.90757179260254,
+      "max_ankle_vertical_mm": 0.0006258487701416016,
+      "source": {
+        "all": {
+          "pairs": 402,
+          "mean_cm_s": 4.603278235046912,
+          "p95_cm_s": 11.583408526128558,
+          "peak_cm_s": 42.496112267449845,
+          "peak_frame": 54
+        },
+        "left": {
+          "pairs": 200,
+          "mean_cm_s": 5.391917967398552,
+          "p95_cm_s": 15.03994579038244,
+          "peak_cm_s": 42.496112267449845,
+          "peak_frame": 54
+        },
+        "right": {
+          "pairs": 202,
+          "mean_cm_s": 3.822446816876973,
+          "p95_cm_s": 9.192532247792023,
+          "peak_cm_s": 13.22036679265241,
+          "peak_frame": 38
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 402,
+          "mean_cm_s": 2.7525260829011353,
+          "p95_cm_s": 9.379885212166164,
+          "peak_cm_s": 39.36323929348533,
+          "peak_frame": 54
+        },
+        "left": {
+          "pairs": 200,
+          "mean_cm_s": 3.159928237791491,
+          "p95_cm_s": 11.812238129786737,
+          "peak_cm_s": 39.36323929348533,
+          "peak_frame": 54
+        },
+        "right": {
+          "pairs": 202,
+          "mean_cm_s": 2.349157612712664,
+          "p95_cm_s": 7.679403788016231,
+          "peak_cm_s": 12.33439378226521,
+          "peak_frame": 84
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 402,
+          "mean_cm_s": 4.773546451291002,
+          "p95_cm_s": 18.63948286252322,
+          "peak_cm_s": 57.702099418978825,
+          "peak_frame": 54
+        },
+        "left": {
+          "pairs": 200,
+          "mean_cm_s": 6.068997212562404,
+          "p95_cm_s": 30.90511726150062,
+          "peak_cm_s": 57.702099418978825,
+          "peak_frame": 54
+        },
+        "right": {
+          "pairs": 202,
+          "mean_cm_s": 3.4909219351807037,
+          "p95_cm_s": 11.078116968702247,
+          "peak_cm_s": 50.38047816643629,
+          "peak_frame": 76
+        }
+      }
+    }
+  },
+  "soma-rp-ardyrep-v1.2": {
+    "walk": {
+      "prompt": "A person walks forward naturally.",
+      "duration": 5,
+      "steps": 50,
+      "seed": 42,
+      "source_sha256": "a81ad96a2ac34779621d88f1e93886486fd688bc8b2c4c03761aee172461fe61",
+      "locked_sha256": "29f3a3f0d132d9f7eefb9b611b4073e295acf0cee558599dab02ec0b034c072e",
+      "frames": 150,
+      "max_ankle_move_mm": 10.700660705566406,
+      "max_ankle_vertical_mm": 0.0008344650268554688,
+      "source": {
+        "all": {
+          "pairs": 342,
+          "mean_cm_s": 4.351835066809762,
+          "p95_cm_s": 9.41967113559456,
+          "peak_cm_s": 23.745636935153975,
+          "peak_frame": 149
+        },
+        "left": {
+          "pairs": 171,
+          "mean_cm_s": 4.195217296568631,
+          "p95_cm_s": 8.622893430462305,
+          "peak_cm_s": 11.08443677167089,
+          "peak_frame": 19
+        },
+        "right": {
+          "pairs": 171,
+          "mean_cm_s": 4.508452837050891,
+          "p95_cm_s": 13.473035272492359,
+          "peak_cm_s": 23.745636935153975,
+          "peak_frame": 149
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 342,
+          "mean_cm_s": 2.117926565331273,
+          "p95_cm_s": 8.661398664975534,
+          "peak_cm_s": 22.238843581776845,
+          "peak_frame": 147
+        },
+        "left": {
+          "pairs": 171,
+          "mean_cm_s": 2.252292657060231,
+          "p95_cm_s": 9.195999085274618,
+          "peak_cm_s": 14.115125269688786,
+          "peak_frame": 109
+        },
+        "right": {
+          "pairs": 171,
+          "mean_cm_s": 1.983560473602315,
+          "p95_cm_s": 8.165528672717008,
+          "peak_cm_s": 22.238843581776845,
+          "peak_frame": 147
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 342,
+          "mean_cm_s": 3.0461156826049347,
+          "p95_cm_s": 10.498296487430599,
+          "peak_cm_s": 19.123798764644924,
+          "peak_frame": 1
+        },
+        "left": {
+          "pairs": 171,
+          "mean_cm_s": 3.729247394556425,
+          "p95_cm_s": 12.628761882411737,
+          "peak_cm_s": 19.123798764644924,
+          "peak_frame": 1
+        },
+        "right": {
+          "pairs": 171,
+          "mean_cm_s": 2.3629839706534437,
+          "p95_cm_s": 7.583536560142065,
+          "peak_cm_s": 15.021930269801201,
+          "peak_frame": 57
+        }
+      }
+    },
+    "run": {
+      "prompt": "A person runs forward at a steady pace.",
+      "duration": 4,
+      "steps": 40,
+      "seed": 42,
+      "source_sha256": "c89c5d60ea31d0e2cc0c7b69f6d3a4515f3d126cb613f118888b6722ec2996fb",
+      "locked_sha256": "d70ca4e1a8304ccc3774d10ab33b295df2972ae060a702ba241b55d62797d068",
+      "frames": 120,
+      "max_ankle_move_mm": 27.428075790405273,
+      "max_ankle_vertical_mm": 0.0005066394805908203,
+      "source": {
+        "all": {
+          "pairs": 165,
+          "mean_cm_s": 8.2131778580636,
+          "p95_cm_s": 23.627575200236585,
+          "peak_cm_s": 103.42811170170847,
+          "peak_frame": 119
+        },
+        "left": {
+          "pairs": 91,
+          "mean_cm_s": 7.059372007107265,
+          "p95_cm_s": 21.228128615559395,
+          "peak_cm_s": 48.241054619615376,
+          "peak_frame": 92
+        },
+        "right": {
+          "pairs": 74,
+          "mean_cm_s": 9.632047215320718,
+          "p95_cm_s": 32.42959199880518,
+          "peak_cm_s": 103.42811170170847,
+          "peak_frame": 119
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 165,
+          "mean_cm_s": 4.016368377529995,
+          "p95_cm_s": 16.163242619131456,
+          "peak_cm_s": 42.07828827476849,
+          "peak_frame": 118
+        },
+        "left": {
+          "pairs": 91,
+          "mean_cm_s": 3.4381772404006434,
+          "p95_cm_s": 13.679327533098526,
+          "peak_cm_s": 39.238635324143615,
+          "peak_frame": 92
+        },
+        "right": {
+          "pairs": 74,
+          "mean_cm_s": 4.727387208324198,
+          "p95_cm_s": 17.83627960169879,
+          "peak_cm_s": 42.07828827476849,
+          "peak_frame": 118
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 165,
+          "mean_cm_s": 4.1236907556889335,
+          "p95_cm_s": 15.583720005215744,
+          "peak_cm_s": 20.657697414207192,
+          "peak_frame": 51
+        },
+        "left": {
+          "pairs": 91,
+          "mean_cm_s": 4.328191235204689,
+          "p95_cm_s": 17.44655954018217,
+          "peak_cm_s": 19.855565945717256,
+          "peak_frame": 22
+        },
+        "right": {
+          "pairs": 74,
+          "mean_cm_s": 3.8722104362844227,
+          "p95_cm_s": 12.985449748926841,
+          "peak_cm_s": 20.657697414207192,
+          "peak_frame": 51
+        }
+      }
+    },
+    "stop": {
+      "prompt": "A person runs and gradually stops.",
+      "duration": 4,
+      "steps": 40,
+      "seed": 13,
+      "source_sha256": "d949ea0efc7a1484758c67d80f0ff2d44a4e73a1285624ce7e6d14f3256e7aa3",
+      "locked_sha256": "033dff47815d1ce9ceb048e5d22fca2a034e04c1c192c886104b82cc34ffccf7",
+      "frames": 120,
+      "max_ankle_move_mm": 12.421765327453613,
+      "max_ankle_vertical_mm": 0.0005960464477539062,
+      "source": {
+        "all": {
+          "pairs": 304,
+          "mean_cm_s": 4.429526515131655,
+          "p95_cm_s": 12.722761822004802,
+          "peak_cm_s": 20.188969110989376,
+          "peak_frame": 29
+        },
+        "left": {
+          "pairs": 166,
+          "mean_cm_s": 4.880389262616322,
+          "p95_cm_s": 13.562877224669448,
+          "peak_cm_s": 20.188969110989376,
+          "peak_frame": 29
+        },
+        "right": {
+          "pairs": 138,
+          "mean_cm_s": 3.8871843696066204,
+          "p95_cm_s": 10.28044265388207,
+          "peak_cm_s": 14.47894231327477,
+          "peak_frame": 41
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 304,
+          "mean_cm_s": 1.26996201044343,
+          "p95_cm_s": 6.692009372407405,
+          "peak_cm_s": 15.289702626048317,
+          "peak_frame": 29
+        },
+        "left": {
+          "pairs": 166,
+          "mean_cm_s": 1.2177547241036253,
+          "p95_cm_s": 5.376033770750246,
+          "peak_cm_s": 15.289702626048317,
+          "peak_frame": 29
+        },
+        "right": {
+          "pairs": 138,
+          "mean_cm_s": 1.332762079518847,
+          "p95_cm_s": 7.624723955264829,
+          "peak_cm_s": 11.485006917869393,
+          "peak_frame": 85
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 304,
+          "mean_cm_s": 3.124639554045554,
+          "p95_cm_s": 10.848236046067042,
+          "peak_cm_s": 31.424077732467214,
+          "peak_frame": 69
+        },
+        "left": {
+          "pairs": 166,
+          "mean_cm_s": 2.3009850133282015,
+          "p95_cm_s": 8.310068626090251,
+          "peak_cm_s": 16.33368875903814,
+          "peak_frame": 29
+        },
+        "right": {
+          "pairs": 138,
+          "mean_cm_s": 4.115412407372224,
+          "p95_cm_s": 17.772801089951443,
+          "peak_cm_s": 31.424077732467214,
+          "peak_frame": 69
+        }
+      }
+    },
+    "jump": {
+      "prompt": "A person jumps over a small obstacle.",
+      "duration": 3,
+      "steps": 50,
+      "seed": 87,
+      "source_sha256": "1c71f85d57c2a3b7a06e96fa10d2cc2ee40a3cb5292bb699764844b2b1620473",
+      "locked_sha256": "af11ab462c6ea3e80f43aa72468658839fb618327822e0fb872eac1bce3e15ea",
+      "frames": 90,
+      "max_ankle_move_mm": 13.653152465820312,
+      "max_ankle_vertical_mm": 0.0004470348358154297,
+      "source": {
+        "all": {
+          "pairs": 206,
+          "mean_cm_s": 4.388400949089308,
+          "p95_cm_s": 10.828015897159723,
+          "peak_cm_s": 25.054036786018123,
+          "peak_frame": 17
+        },
+        "left": {
+          "pairs": 81,
+          "mean_cm_s": 3.8389076238270636,
+          "p95_cm_s": 10.691410648202094,
+          "peak_cm_s": 25.054036786018123,
+          "peak_frame": 17
+        },
+        "right": {
+          "pairs": 125,
+          "mean_cm_s": 4.744472623859241,
+          "p95_cm_s": 13.035482394839809,
+          "peak_cm_s": 16.394135362909893,
+          "peak_frame": 53
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 206,
+          "mean_cm_s": 1.8016411089983047,
+          "p95_cm_s": 10.092781278056545,
+          "peak_cm_s": 28.831568104516176,
+          "peak_frame": 51
+        },
+        "left": {
+          "pairs": 81,
+          "mean_cm_s": 1.4230890080245435,
+          "p95_cm_s": 9.749267941891535,
+          "peak_cm_s": 17.32113781134801,
+          "peak_frame": 17
+        },
+        "right": {
+          "pairs": 125,
+          "mean_cm_s": 2.0469428704293025,
+          "p95_cm_s": 9.642466250764851,
+          "peak_cm_s": 28.831568104516176,
+          "peak_frame": 51
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 206,
+          "mean_cm_s": 2.2069075525569586,
+          "p95_cm_s": 6.630853921346629,
+          "peak_cm_s": 46.33309893640417,
+          "peak_frame": 5
+        },
+        "left": {
+          "pairs": 81,
+          "mean_cm_s": 1.1579467417426967,
+          "p95_cm_s": 3.405647329574747,
+          "peak_cm_s": 8.496047917063814,
+          "peak_frame": 64
+        },
+        "right": {
+          "pairs": 125,
+          "mean_cm_s": 2.8866341579646013,
+          "p95_cm_s": 12.705364247345287,
+          "peak_cm_s": 46.33309893640417,
+          "peak_frame": 5
+        }
+      }
+    },
+    "dance": {
+      "prompt": "A person dances energetically.",
+      "duration": 4,
+      "steps": 45,
+      "seed": 95,
+      "source_sha256": "8d25b925a627edc074087141b37734e66375339fc65b01268ed1da60eb016ee2",
+      "locked_sha256": "268964b6d048e0ce5bbe395bcf089059a0d34376225368e7e97dfdd96cd183db",
+      "frames": 120,
+      "max_ankle_move_mm": 15.706181526184082,
+      "max_ankle_vertical_mm": 0.0006258487701416016,
+      "source": {
+        "all": {
+          "pairs": 457,
+          "mean_cm_s": 3.7684141354708856,
+          "p95_cm_s": 10.354889004173007,
+          "peak_cm_s": 21.267366568122252,
+          "peak_frame": 86
+        },
+        "left": {
+          "pairs": 260,
+          "mean_cm_s": 3.5023603618781762,
+          "p95_cm_s": 8.542704383180045,
+          "peak_cm_s": 11.897279738777677,
+          "peak_frame": 79
+        },
+        "right": {
+          "pairs": 197,
+          "mean_cm_s": 4.11955109554248,
+          "p95_cm_s": 12.482426530082178,
+          "peak_cm_s": 21.267366568122252,
+          "peak_frame": 86
+        }
+      },
+      "locked": {
+        "all": {
+          "pairs": 457,
+          "mean_cm_s": 1.6430765819483772,
+          "p95_cm_s": 5.158189015808654,
+          "peak_cm_s": 19.867690802608816,
+          "peak_frame": 50
+        },
+        "left": {
+          "pairs": 260,
+          "mean_cm_s": 1.4788443533322817,
+          "p95_cm_s": 5.123009749211581,
+          "peak_cm_s": 18.264337670476245,
+          "peak_frame": 63
+        },
+        "right": {
+          "pairs": 197,
+          "mean_cm_s": 1.8598297770762198,
+          "p95_cm_s": 5.15830511066332,
+          "peak_cm_s": 19.867690802608816,
+          "peak_frame": 50
+        }
+      },
+      "native": {
+        "all": {
+          "pairs": 457,
+          "mean_cm_s": 4.508986890977986,
+          "p95_cm_s": 18.232666371957947,
+          "peak_cm_s": 80.96531773506736,
+          "peak_frame": 86
+        },
+        "left": {
+          "pairs": 260,
+          "mean_cm_s": 2.882606681827086,
+          "p95_cm_s": 10.681675752764196,
+          "peak_cm_s": 37.20243893314143,
+          "peak_frame": 63
+        },
+        "right": {
+          "pairs": 197,
+          "mean_cm_s": 6.6554785375730825,
+          "p95_cm_s": 21.65503677266107,
+          "peak_cm_s": 80.96531773506736,
+          "peak_frame": 86
+        }
+      }
+    }
+  }
+}

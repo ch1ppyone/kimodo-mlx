@@ -1,0 +1,30 @@
+{
+  "variant": "int4",
+  "file_bytes": 5144979038,
+  "load_s": 5.624485957901925,
+  "active_bytes": 5144846336,
+  "peak_load_bytes": 5144846336,
+  "samples": [
+    {
+      "prompt": "A person walks forward naturally.",
+      "embedding_s": 0.11118187522515655,
+      "cosine": 0.9849693704283333,
+      "rmse": 0.35990790392102184,
+      "mean_joint_mm": 76.57721710205078,
+      "max_joint_mm": 302.4463806152344,
+      "diffusion_s": 1.0049873751122504
+    },
+    {
+      "prompt": "A person waves their right hand.",
+      "embedding_s": 0.030925458064302802,
+      "cosine": 0.9854867670110592,
+      "rmse": 0.35121506510637013,
+      "mean_joint_mm": 7.4969482421875,
+      "max_joint_mm": 40.043277740478516,
+      "diffusion_s": 1.1561224579345435
+    }
+  ],
+  "peak_encode_bytes": 5208207140,
+  "peak_including_motion_bytes": 6779874488,
+  "rss_high_water_bytes": 6481887232
+}

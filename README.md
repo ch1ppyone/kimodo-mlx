@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/kimodo-mlx/"><img src="https://img.shields.io/pypi/v/kimodo-mlx.svg?label=PyPI&amp;logo=pypi&amp;logoColor=white&amp;color=3775A9" alt="Kimodo MLX on PyPI"></a>
+  <a href="https://pypi.org/project/kimodo-mlx/"><img src="https://img.shields.io/pypi/v/kimodo-mlx.svg?label=PyPI&amp;logo=pypi&amp;logoColor=white&amp;color=3775A9&amp;style=flat" alt="Kimodo MLX on PyPI"></a>
 </p>
 
 <p align="center">
@@ -39,6 +39,8 @@ Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. In a virtua
 ```sh
 python -m pip install kimodo-mlx
 ```
+
+Already installed? Run `python -m pip install --upgrade kimodo-mlx`. Update the [Blender extension](#blender) separately.
 
 Review the [NVIDIA and Meta terms](ATTRIBUTION.md) before downloading the weights. The first run downloads and verifies both checkpoints and the text encoder (about **17.5 GB**).
 

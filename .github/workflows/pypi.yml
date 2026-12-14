@@ -1,0 +1,50 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified release to PyPI
+        required: true
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: pypi
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'ch1ppyone/kimodo-mlx' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Fetch and verify the two published GitHub release files
+        env:
+          VERSION: "0.1.1"
+          WHEEL_SHA256: 9a4d9f7aa00f1dc9fd117bd790c5537466e3e64ef5d21c893ebc74e2454876ad
+          SDIST_SHA256: 0d043cada945985512385f7e9817c83ced03016e28b6a9b83fe5b1e400b723ae
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          cd dist
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION"
+          wheel="kimodo_mlx-$VERSION-py3-none-any.whl"
+          sdist="kimodo_mlx-$VERSION.tar.gz"
+          for name in "$wheel" "$sdist"; do
+            curl --fail --silent --show-error --location --retry 3 --proto '=https' "$base/$name" --output "$name"
+          done
+          printf '%s  %s\n' "$WHEEL_SHA256" "$wheel" "$SDIST_SHA256" "$sdist" | sha256sum --check
+      - name: Publish using PyPI Trusted Publishing
+        if: inputs.publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
+          verify-metadata: true
+          attestations: true

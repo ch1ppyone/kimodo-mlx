@@ -4,7 +4,7 @@
 
 [Kimodo MLX](https://github.com/ch1ppyone/kimodo-mlx) now runs Qwen3-Embedding-0.6B directly on Metal with both SOMA RP 1.2 checkpoints. Generate a motion from the CLI, Python or Blender. Llama BF16 remains the default. Qwen uses its own files and never requests Llama weights.
 
-[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
+[Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
 
 ## Install the wheel
 
@@ -37,4 +37,4 @@ Both SOMA RP 1.2 models export 77 joints at 30 Hz to BVH, NPZ and JSON. Root pat
 
 Kimodo MLX provides the native port, integration, optimization and Apple Silicon tests. **[Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [adapter](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter).** NVIDIA created [Kimodo](https://github.com/nv-tlabs/kimodo) and the Qwen team created [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B). Development was AI-assisted. All weights remain with their original publishers.
 
-The release includes a wheel, source distribution, Blender extension, two videos and a synchronized offline viewer. Extract the viewer ZIP and open Compare.html locally. To verify all six downloaded files, run `shasum -a 256 -c SHA256SUMS` in the same folder.
+The release includes a wheel, source distribution, Blender extension and a synchronized offline viewer. Extract the viewer ZIP and open Compare.html locally. To verify all four downloaded files, run `shasum -a 256 -c SHA256SUMS` in the same folder.

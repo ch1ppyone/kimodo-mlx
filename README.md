@@ -37,7 +37,7 @@ Both views show the same Kimodo generation. The GIF plots 30 joints from the 77-
 
 [Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [LoRA and projector](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). This project implements the encoder and adapter on MLX, integrates them with Kimodo and Blender, and measures their performance on Apple Silicon. Llama BF16 remains the default.
 
-[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
+[Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
 
 Install from PyPI or use the [GitHub wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_mlx-0.2.1-py3-none-any.whl) for 0.2.1. The earlier 0.1.2 package does not include Qwen. Review the [terms](ATTRIBUTION.md) before downloading.
 

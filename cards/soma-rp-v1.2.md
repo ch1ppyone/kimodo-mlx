@@ -26,7 +26,7 @@ This independent MLX port generates human motion from English prompts using [NVI
 
 [Kimodo MLX](https://github.com/ch1ppyone/kimodo-mlx) adds native Qwen3 inference, streaming, quantization and [Blender generation](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/docs/BLENDER.md) for this checkpoint. Llama BF16 remains the default. **[Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [LoRA and projector](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)** for [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B). Our work covers the MLX implementation, integration and Apple Silicon testing.
 
-[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
+[Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
 
 On an Apple Silicon Mac with Metal and Python 3.12 or 3.13, activate a virtual environment. Review the [component terms](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/ATTRIBUTION.md). Install version 0.2.1 from PyPI or the [GitHub wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_mlx-0.2.1-py3-none-any.whl).
 

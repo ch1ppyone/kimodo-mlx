@@ -1,6 +1,6 @@
 # Changes
 
-## 0.2.0 · Unreleased · Qwen text encoding
+## 0.2.0 · 20 December 2026 · Qwen text encoding
 
 - Add native MLX inference for Qwen3-Embedding-0.6B and [Ubaada's trained adapter](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). Verify pinned original files and defer loading until needed.
 - Select the text encoder through the CLI, Python API and Blender. Retain Llama BF16 defaults and streaming. Add BVH contact export to generation.

@@ -4,10 +4,11 @@
 
 <p align="center">
   <strong>SOMA RP 1.2 for Apple Silicon</strong><br>
-  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.1.2">Release notes</a> · 77 joints at 30 Hz
+  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.2.0">Release notes</a> · 77 joints at 30 Hz
 </p>
 
 <p align="center">
+  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/Kimodo_MLX-0.2.0-5449c8?logo=github&amp;logoColor=white" alt="Kimodo MLX 0.2.0 on GitHub"></a>
   <a href="https://pypi.org/project/kimodo-mlx/"><img src="https://img.shields.io/pypi/v/kimodo-mlx.svg?label=PyPI&amp;logo=pypi&amp;logoColor=white&amp;color=3775A9&amp;style=flat" alt="Kimodo MLX on PyPI"></a>
 </p>
 
@@ -20,6 +21,22 @@
 </p>
 
 This independent MLX port generates human motion from English prompts using [NVIDIA’s original checkpoint](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/tree/0e3c89024d896064b6851201373f7834784a386b). SOMA RP represents motion with a smoothed root path and a separate hip offset, using **369 features per frame**. It is the default checkpoint in the Python API.
+
+## Kimodo MLX 0.2.0 · Qwen on Metal
+
+[Kimodo MLX](https://github.com/ch1ppyone/kimodo-mlx) adds native Qwen3 inference, streaming, quantization and [Blender generation](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/docs/BLENDER.md) for this checkpoint. Llama BF16 remains the default. **[Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [LoRA and projector](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter)** for [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B). Our work covers the MLX implementation, integration and Apple Silicon testing.
+
+[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-Compare.zip)
+
+On an Apple Silicon Mac with Metal and Python 3.12 or 3.13, activate a virtual environment. Review the [component terms](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/ATTRIBUTION.md). Install version 0.2.0 from PyPI or the [GitHub wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/kimodo_mlx-0.2.0-py3-none-any.whl).
+
+```sh
+python -m pip install --upgrade kimodo-mlx==0.2.0
+kimodo-mlx demo --model soma-rp-v1.2 --text-encoder qwen --download
+kimodo-mlx demo --model soma-rp-v1.2 --text-encoder qwen --stream-encoder --adapter-bits 8 --motion-bits 8
+```
+
+The first demo fetches Qwen, the adapter and the selected motion assets from their original publishers. The second runs offline. No Llama download is needed. The low-memory setting reached 0.950–0.957 GB peak macOS footprint in three fresh processes on one M4 Max, 90 frames and 30 steps across both checkpoints. Motion quantization remains experimental. [Measurements and limitations](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/reports/QWEN.md) separate both checkpoint tests from the 64-caption SOMA RP evaluation. The original Llama gallery and tests follow.
 
 **[Reference check](#numerical-agreement)** · 13/50 clips met the 1 mm target with default BF16 text and 50/50 with FP32 text in both runtimes.
 
@@ -41,13 +58,13 @@ Both views show the same generated motion. The renderer draws 30 joints from the
 
 ## Quick start
 
-Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. In a virtual environment, install [Kimodo MLX from PyPI](https://pypi.org/project/kimodo-mlx/).
+Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. For the original Llama path, install the same 0.2.0 package in a virtual environment.
 
 ```sh
-python -m pip install kimodo-mlx
+python -m pip install --upgrade kimodo-mlx==0.2.0
 ```
 
-Already installed? Run `python -m pip install --upgrade kimodo-mlx`. Update the [Blender extension](#blender) separately.
+See [PyPI](https://pypi.org/project/kimodo-mlx/) for older versions. Update the [Blender extension](#blender) separately.
 
 Review the [NVIDIA and Meta terms](../ATTRIBUTION.md) before the first run. The demo downloads this checkpoint and the text encoder from their original sources (about **17 GB**).
 
@@ -67,7 +84,7 @@ python scripts/pure_demo.py --model soma-rp-v1.2 --out outputs/replay --check
 
 ## Blender
 
-[Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/kimodo_bvh-0.1.2.zip) · [Watch SOMA RP before and after](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-SOMA-RP-Foot-Lock.mp4) · [Import guide](../docs/BLENDER.md)
+[Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/kimodo_bvh-0.2.0.zip) · [Watch SOMA RP before and after](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-SOMA-RP-Foot-Lock.mp4) · [Import guide](../docs/BLENDER.md)
 
 Install the Blender ZIP separately from pip. In 0.1.2, **Contact overlay** shows the active foot markers on the selected rig. Teal marks the left foot and amber marks the right. The sidebar shows the source sample and the peak sliding speed with its scene frame. The overlay displays predictions without changing the motion.
 
@@ -125,4 +142,6 @@ The comparison uses one Mac and one seed per prompt. It measures numerical agree
 
 ## Credits
 
-[NVIDIA](https://github.com/nv-tlabs/kimodo) trained Kimodo. This adaptation extends [NomaDamas/kimodo-mlx](https://github.com/NomaDamas/kimodo-mlx). The text encoder uses [LocalAI’s BF16 conversion](https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML) and McGill LLM2Vec adapters. Built with Meta Llama 3. [Licenses and media credits](../ATTRIBUTION.md)
+Kimodo MLX 0.2.0 was developed with AI assistance. [Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the optional [Qwen adapter](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter).
+
+[NVIDIA](https://github.com/nv-tlabs/kimodo) trained Kimodo. This adaptation extends [NomaDamas/kimodo-mlx](https://github.com/NomaDamas/kimodo-mlx). The default text encoder uses [LocalAI’s BF16 conversion](https://huggingface.co/LocalAI-io/Llama-3-Kimodo-GGML) and McGill LLM2Vec adapters. Built with Meta Llama 3. [Licenses and media credits](../ATTRIBUTION.md)

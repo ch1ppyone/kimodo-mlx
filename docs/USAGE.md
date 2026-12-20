@@ -6,7 +6,7 @@ Run these examples from an activated source checkout on an Apple Silicon Mac. `k
 
 ## Qwen and Ubaada
 
-Use version 0.2.0 from this checkout. `download` and `demo --download` are the explicit network entry points. Both fetch missing files automatically and check the pinned revision, length and digest. A missing or corrupt asset in offline mode is an error. Re-run the same download command to repair it.
+Use the [0.2.0 wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/kimodo_mlx-0.2.0-py3-none-any.whl) or this checkout. `download` and `demo --download` are the explicit network entry points. Both fetch missing files automatically and check the pinned revision, length and digest. A missing or corrupt asset in offline mode is an error. Re-run the same download command to repair it.
 
 ```sh
 kimodo-mlx download --all --text-encoder qwen

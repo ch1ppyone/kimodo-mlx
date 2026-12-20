@@ -3,6 +3,7 @@ message: "Cite this software for the MLX implementation and the original NVIDIA 
 type: software
 title: "Kimodo MLX"
 version: 0.2.0
+date-released: 2026-12-20
 authors:
   - name: ch1ppyone
 repository-code: "https://github.com/ch1ppyone/kimodo-mlx"

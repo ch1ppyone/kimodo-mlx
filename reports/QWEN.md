@@ -1,6 +1,6 @@
 # Kimodo MLX with Qwen3 on Apple Silicon
 
-20 December 2026 · Kimodo MLX 0.2.0 preview · Apple M4 Max · 48 GiB · macOS 27.3 · Python 3.12.11 · MLX 0.32.5
+20 December 2026 · Kimodo MLX 0.2.0 · Apple M4 Max · 48 GiB · macOS 27.3 · Python 3.12.11 · MLX 0.32.5
 
 [Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [LoRA and projector](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). Kimodo MLX provides native inference, integration, optimization and measurements. See [terms](../ATTRIBUTION.md), [usage](../docs/USAGE.md) and [reproduction](../docs/REPRODUCE.md#native-qwen-validation).
 

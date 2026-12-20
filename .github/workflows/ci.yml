@@ -34,10 +34,17 @@ jobs:
           ruff check .
           ruff format --check kimodo_mlx scripts tests benchmarks examples blender
           python -m pytest -q -m 'not weights'
+      - name: Verify offline Qwen routing in the installed CLI
+        run: |
+          .venv/bin/kimodo-mlx demo --help | grep -q -- '--text-encoder'
+          .venv/bin/kimodo-mlx generate --help | grep -q -- '--motion-bits'
+          .venv/bin/kimodo-mlx benchmark --help | grep -q -- '--encoder-bits'
       - name: Check media and sampling settings
         run: .venv/bin/python scripts/check_media.py
       - name: Recompute study summaries and check motion fingerprints
-        run: .venv/bin/python benchmarks/check_study.py
+        run: |
+          .venv/bin/python benchmarks/check_study.py
+          .venv/bin/python benchmarks/check_qwen.py
       - name: Build and verify distributions
         run: |
           .venv/bin/python -m build --no-isolation

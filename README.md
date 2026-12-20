@@ -46,6 +46,8 @@ kimodo-mlx demo --text-encoder qwen --encoder-bits 4 --motion-bits 4
 
 The first command verifies both original NVIDIA checkpoints, Qwen and the adapter, about 3.54 GB in total. Qwen never requests Llama weights. All subsequent examples work offline from the same directory. Motion quantization is experimental. [CLI and Python options](docs/USAGE.md#qwen-and-ubaada) · [Measured trade-offs](reports/QWEN.md) · [Generate from Blender](docs/BLENDER.md#generate-local-motion)
 
+**Low-memory test on M4 Max.** With `--text-encoder qwen --stream-encoder --adapter-bits 8 --motion-bits 8`, peak macOS footprint was 0.950–0.957 GB in three fresh processes (90 frames, 30 steps). Mean contact slip over 64 descriptions was 2.73 cm/s, compared with 2.74 for Qwen BF16 and 9.49 for Q4 text with Q4 motion. [See the protocol and limitations](reports/QWEN.md).
+
 ## Quick start
 
 Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. In a virtual environment, install [Kimodo MLX from PyPI](https://pypi.org/project/kimodo-mlx/).

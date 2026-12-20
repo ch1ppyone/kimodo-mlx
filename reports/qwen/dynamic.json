@@ -1,0 +1,362 @@
+{
+  "bf16": {
+    "soma-rp-v1.2": {
+      "run": {
+        "prompt": "A person runs and gradually stops.",
+        "seed": 13,
+        "steps": 40,
+        "frames": 120,
+        "llama_mm": 212.09571838378906,
+        "llama_slip": 4.08648937526253,
+        "sha256": "aef5a77a6a8c927ff3b3f1ecac80886fde0ce02dfd8b3a3f68d5dc30af31c29f",
+        "slide": {
+          "pairs": 319,
+          "mean_cm_s": 4.64511254678595,
+          "p95_cm_s": 12.047190746160375,
+          "peak_cm_s": 19.492722723169432,
+          "peak_frame": 90
+        },
+        "contact_fraction": 0.48194444444444445,
+        "switches": 47,
+        "flicker": 3
+      },
+      "jump": {
+        "prompt": "A person jumps over a small obstacle.",
+        "seed": 87,
+        "steps": 50,
+        "frames": 90,
+        "llama_mm": 92.0514907836914,
+        "llama_slip": 5.784051362509774,
+        "sha256": "e34586c135bf82231c9f7afcc37807207df0d3499cea6b139ccc1fd7d1d0e76a",
+        "slide": {
+          "pairs": 158,
+          "mean_cm_s": 5.39926392388802,
+          "p95_cm_s": 18.11190453095461,
+          "peak_cm_s": 24.892320674585104,
+          "peak_frame": 53
+        },
+        "contact_fraction": 0.32037037037037036,
+        "switches": 24,
+        "flicker": 0
+      },
+      "dance": {
+        "prompt": "A person dances energetically.",
+        "seed": 95,
+        "steps": 45,
+        "frames": 120,
+        "llama_mm": 98.89634704589844,
+        "llama_slip": 4.603278235046912,
+        "sha256": "38a9a76407941576dac518d8854dfd8485c6e46fdb3a807cdf69fc9bcd4a4b9a",
+        "slide": {
+          "pairs": 401,
+          "mean_cm_s": 5.048529137169943,
+          "p95_cm_s": 12.450515483370351,
+          "peak_cm_s": 39.427252992329564,
+          "peak_frame": 54
+        },
+        "contact_fraction": 0.6111111111111112,
+        "switches": 66,
+        "flicker": 5
+      }
+    },
+    "soma-rp-ardyrep-v1.2": {
+      "run": {
+        "prompt": "A person runs and gradually stops.",
+        "seed": 13,
+        "steps": 40,
+        "frames": 120,
+        "llama_mm": 72.8067398071289,
+        "llama_slip": 4.429526515131655,
+        "sha256": "3e4c3624caa79a2b182733d42ef54f977001898a8430a3e292f6c10c51cc433b",
+        "slide": {
+          "pairs": 297,
+          "mean_cm_s": 4.786242780087819,
+          "p95_cm_s": 12.627392932659237,
+          "peak_cm_s": 25.224819308209195,
+          "peak_frame": 29
+        },
+        "contact_fraction": 0.4486111111111111,
+        "switches": 44,
+        "flicker": 1
+      },
+      "jump": {
+        "prompt": "A person jumps over a small obstacle.",
+        "seed": 87,
+        "steps": 50,
+        "frames": 90,
+        "llama_mm": 213.51695251464844,
+        "llama_slip": 4.388400949089308,
+        "sha256": "3e14913a0f844b87ae0be792ee119c64a50046b705a57db11638c562de71be79",
+        "slide": {
+          "pairs": 214,
+          "mean_cm_s": 4.148690295350846,
+          "p95_cm_s": 9.82204935644144,
+          "peak_cm_s": 26.265652230199738,
+          "peak_frame": 17
+        },
+        "contact_fraction": 0.4185185185185185,
+        "switches": 18,
+        "flicker": 2
+      },
+      "dance": {
+        "prompt": "A person dances energetically.",
+        "seed": 95,
+        "steps": 45,
+        "frames": 120,
+        "llama_mm": 45.70184326171875,
+        "llama_slip": 3.7684141354708856,
+        "sha256": "7b9f8e276b8c9f7b51f5dc46f5cca1c9330b6f7c051aa4106943616e5916d440",
+        "slide": {
+          "pairs": 421,
+          "mean_cm_s": 4.139682218552987,
+          "p95_cm_s": 10.651057993217993,
+          "peak_cm_s": 18.456578877694795,
+          "peak_frame": 86
+        },
+        "contact_fraction": 0.6305555555555555,
+        "switches": 54,
+        "flicker": 7
+      }
+    }
+  },
+  "q8m8": {
+    "soma-rp-v1.2": {
+      "run": {
+        "prompt": "A person runs and gradually stops.",
+        "seed": 13,
+        "steps": 40,
+        "frames": 120,
+        "llama_mm": 192.3615264892578,
+        "llama_slip": 4.08648937526253,
+        "sha256": "14e2aa4862e0ff5e3ce4ed2ea08bf53a0710460567890f3f3954badb0e55e5f6",
+        "slide": {
+          "pairs": 319,
+          "mean_cm_s": 4.446449220809172,
+          "p95_cm_s": 12.057025950232658,
+          "peak_cm_s": 18.57711362152083,
+          "peak_frame": 22
+        },
+        "contact_fraction": 0.48194444444444445,
+        "switches": 47,
+        "flicker": 3
+      },
+      "jump": {
+        "prompt": "A person jumps over a small obstacle.",
+        "seed": 87,
+        "steps": 50,
+        "frames": 90,
+        "llama_mm": 107.15442657470703,
+        "llama_slip": 5.784051362509774,
+        "sha256": "77ae41b967e1ee89f26788244e2ce5d313521fff9576dd2f213f08c73f5d19de",
+        "slide": {
+          "pairs": 158,
+          "mean_cm_s": 5.353897681932103,
+          "p95_cm_s": 17.809330637054316,
+          "peak_cm_s": 26.046289575152993,
+          "peak_frame": 53
+        },
+        "contact_fraction": 0.32037037037037036,
+        "switches": 24,
+        "flicker": 0
+      },
+      "dance": {
+        "prompt": "A person dances energetically.",
+        "seed": 95,
+        "steps": 45,
+        "frames": 120,
+        "llama_mm": 103.33137512207031,
+        "llama_slip": 4.603278235046912,
+        "sha256": "b79acdf8e66812111a0681de9d6c03f6b92c8745a9037a9ce971711e9dfbab8e",
+        "slide": {
+          "pairs": 399,
+          "mean_cm_s": 5.11840741084434,
+          "p95_cm_s": 12.824250500399897,
+          "peak_cm_s": 36.33338133137992,
+          "peak_frame": 54
+        },
+        "contact_fraction": 0.6083333333333333,
+        "switches": 66,
+        "flicker": 5
+      }
+    },
+    "soma-rp-ardyrep-v1.2": {
+      "run": {
+        "prompt": "A person runs and gradually stops.",
+        "seed": 13,
+        "steps": 40,
+        "frames": 120,
+        "llama_mm": 66.38162231445312,
+        "llama_slip": 4.429526515131655,
+        "sha256": "2ec80cd0b18245790512fa04b54b74b8ca5f73d686d83d0326c53955989a50a6",
+        "slide": {
+          "pairs": 298,
+          "mean_cm_s": 4.772719017591153,
+          "p95_cm_s": 13.095945280202653,
+          "peak_cm_s": 23.122879395109123,
+          "peak_frame": 29
+        },
+        "contact_fraction": 0.45,
+        "switches": 44,
+        "flicker": 0
+      },
+      "jump": {
+        "prompt": "A person jumps over a small obstacle.",
+        "seed": 87,
+        "steps": 50,
+        "frames": 90,
+        "llama_mm": 124.6855239868164,
+        "llama_slip": 4.388400949089308,
+        "sha256": "45c1438d7f5b29a4dc211fef6ffc0ad82c726874a20b4ac12d6e1696fddec13b",
+        "slide": {
+          "pairs": 211,
+          "mean_cm_s": 4.519449025782704,
+          "p95_cm_s": 11.63745305644116,
+          "peak_cm_s": 26.447845597379814,
+          "peak_frame": 17
+        },
+        "contact_fraction": 0.412962962962963,
+        "switches": 18,
+        "flicker": 2
+      },
+      "dance": {
+        "prompt": "A person dances energetically.",
+        "seed": 95,
+        "steps": 45,
+        "frames": 120,
+        "llama_mm": 53.3998908996582,
+        "llama_slip": 3.7684141354708856,
+        "sha256": "7562a10955d2cbb62e222b7dfabbe21ab81cfaa0a1f09ec2f0e9794e22703644",
+        "slide": {
+          "pairs": 422,
+          "mean_cm_s": 4.16508834205178,
+          "p95_cm_s": 10.302842056320218,
+          "peak_cm_s": 19.13156522191317,
+          "peak_frame": 86
+        },
+        "contact_fraction": 0.6319444444444444,
+        "switches": 54,
+        "flicker": 8
+      }
+    }
+  },
+  "q4m4": {
+    "soma-rp-v1.2": {
+      "run": {
+        "prompt": "A person runs and gradually stops.",
+        "seed": 13,
+        "steps": 40,
+        "frames": 120,
+        "llama_mm": 924.5001220703125,
+        "llama_slip": 4.08648937526253,
+        "sha256": "ad8c2d835c0b0a4d6854570cfe2adf9d680cbb45f66d33b0852c762e782f8e91",
+        "slide": {
+          "pairs": 313,
+          "mean_cm_s": 8.750000771651665,
+          "p95_cm_s": 24.595400971646274,
+          "peak_cm_s": 37.72644938378568,
+          "peak_frame": 1
+        },
+        "contact_fraction": 0.4777777777777778,
+        "switches": 53,
+        "flicker": 6
+      },
+      "jump": {
+        "prompt": "A person jumps over a small obstacle.",
+        "seed": 87,
+        "steps": 50,
+        "frames": 90,
+        "llama_mm": 901.3143310546875,
+        "llama_slip": 5.784051362509774,
+        "sha256": "67a3e3f594804451abd3226a81ed750c4991f6925c67fb0a391763ca146b2466",
+        "slide": {
+          "pairs": 163,
+          "mean_cm_s": 12.382089853393628,
+          "p95_cm_s": 36.01894920907218,
+          "peak_cm_s": 63.24172392324778,
+          "peak_frame": 17
+        },
+        "contact_fraction": 0.3277777777777778,
+        "switches": 20,
+        "flicker": 0
+      },
+      "dance": {
+        "prompt": "A person dances energetically.",
+        "seed": 95,
+        "steps": 45,
+        "frames": 120,
+        "llama_mm": 262.4657287597656,
+        "llama_slip": 4.603278235046912,
+        "sha256": "6bcdadc28ae3fecf8c9c3c7e3ae2b8aa220525644813d7922dbad52a65594b01",
+        "slide": {
+          "pairs": 346,
+          "mean_cm_s": 10.597616002357444,
+          "p95_cm_s": 23.93831007762878,
+          "peak_cm_s": 36.374477197026266,
+          "peak_frame": 72
+        },
+        "contact_fraction": 0.5208333333333334,
+        "switches": 46,
+        "flicker": 13
+      }
+    },
+    "soma-rp-ardyrep-v1.2": {
+      "run": {
+        "prompt": "A person runs and gradually stops.",
+        "seed": 13,
+        "steps": 40,
+        "frames": 120,
+        "llama_mm": 1434.921142578125,
+        "llama_slip": 4.429526515131655,
+        "sha256": "102982f82170bcf47b5d8877b1baeb89de052cb3f03a7e4c191fe392b997c2df",
+        "slide": {
+          "pairs": 301,
+          "mean_cm_s": 5.1743004583068855,
+          "p95_cm_s": 16.091058927321466,
+          "peak_cm_s": 27.626257703479173,
+          "peak_frame": 31
+        },
+        "contact_fraction": 0.45555555555555555,
+        "switches": 45,
+        "flicker": 1
+      },
+      "jump": {
+        "prompt": "A person jumps over a small obstacle.",
+        "seed": 87,
+        "steps": 50,
+        "frames": 90,
+        "llama_mm": 1858.2391357421875,
+        "llama_slip": 4.388400949089308,
+        "sha256": "25cd9d08556dc66f589e8ccff3a684ac4f8d99f07182c693957edb931c26fed1",
+        "slide": {
+          "pairs": 288,
+          "mean_cm_s": 6.417580623363915,
+          "p95_cm_s": 19.06534502097651,
+          "peak_cm_s": 33.49058902658924,
+          "peak_frame": 19
+        },
+        "contact_fraction": 0.5592592592592592,
+        "switches": 19,
+        "flicker": 2
+      },
+      "dance": {
+        "prompt": "A person dances energetically.",
+        "seed": 95,
+        "steps": 45,
+        "frames": 120,
+        "llama_mm": 196.81646728515625,
+        "llama_slip": 3.7684141354708856,
+        "sha256": "edfb300af33365ea23b4255d1949c82e20da7f339d7f284cdc422ba9a7b3e46b",
+        "slide": {
+          "pairs": 475,
+          "mean_cm_s": 7.740888537813001,
+          "p95_cm_s": 18.948710648963075,
+          "peak_cm_s": 28.269174739708564,
+          "peak_frame": 55
+        },
+        "contact_fraction": 0.6930555555555555,
+        "switches": 36,
+        "flicker": 1
+      }
+    }
+  }
+}

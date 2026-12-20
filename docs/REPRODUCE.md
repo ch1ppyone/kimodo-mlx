@@ -144,10 +144,12 @@ Run the short study before the extended cases and viewer. Use a fresh output dir
 python benchmarks/qwen_study.py short
 python benchmarks/qwen_study.py long llama stream bf16 fp16 q8 q4 q8m8 q4m4 q4a8 q4a4 q4m8 streamm8 streamm8a8
 python benchmarks/qwen_viewer.py
+python scripts/pure_demo.py --out outputs/qwen/gallery --check
+python benchmarks/qwen_dynamic.py
 python benchmarks/check_qwen.py
 ```
 
-The first three scripts write to `outputs/qwen`. The last checks the [committed records](../reports/QWEN.md) on any CPU. It does not run inference.
+The generation scripts write to `outputs/qwen`. The last checks the [committed records](../reports/QWEN.md) on any CPU. It does not run inference.
 
 ### Reconstruct the 64-caption evaluation
 
@@ -164,6 +166,6 @@ PYTHONPATH="$upstream" "$ref" benchmarks/qwen64.py evaluate ../.research/tmr
 python benchmarks/qwen_summary.py
 ```
 
-The last command collects metrics from the short, extended, parity and retrieval runs in `outputs/qwen/records/`.
+The last command collects metrics from the short, extended, dynamic, parity and retrieval runs in `outputs/qwen/records/`.
 
 The `reference` stage uses the upstream `train/evaluate.py` and redirects its model lookup to local files. It saves the generated joint arrays. The `evaluate` stage scores native results with the same TMR model and local teacher. Results depend on this teacher, the caption order and the device random generator. The README's mixed caption list and original teacher cache were unavailable. See the [limitations](../reports/QWEN.md) before comparing scores.

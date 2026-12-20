@@ -45,7 +45,21 @@ def collect():
             extended[mode] = read(f"{mode}/long.json")
     write("short", short)
     write("long", extended)
-    write("retrieval", read("retrieval.json"))
+    scores = read("retrieval.json")
+    with np.load(OUT / "bf16-64.npz") as ref:
+        for mode, score in scores.items():
+            with np.load(OUT / f"{mode}-64.npz") as clips:
+                delta = clips["joints"] - ref["joints"]
+                error = np.linalg.norm(delta, axis=-1).mean((1, 2)) * 1000
+                assert len(error) == 64 and np.isclose(error.mean(), score["bf16_mpjpe_m"] * 1000)
+                score["bf16_clip_mm"] = np.percentile(error, [50, 95, 100]).tolist()
+                score["bf16_contact_agreement"] = float((clips["contacts"] == ref["contacts"]).mean())
+    write("retrieval", scores)
+    dynamic = {
+        mode: {model: read(f"{mode}/{model}/dynamic.json") for model in MODELS}
+        for mode in ("bf16", "q8m8", "q4m4")
+    }
+    write("dynamic", dynamic)
     print(Path(DEST).resolve())
 
 

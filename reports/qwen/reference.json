@@ -1,0 +1,28 @@
+{
+  "llama_tmr_t2m_sim": 0.7998,
+  "qwen_tmr_t2m_sim": 0.7896,
+  "motion_to_motion_sim": 0.8884,
+  "same_seed_mpjpe_m": 0.2469,
+  "llama_retrieval": {
+    "R01": 67.19,
+    "R02": 78.12,
+    "R03": 85.94,
+    "R05": 89.06,
+    "R10": 96.88,
+    "MedR": 1.0,
+    "len": 64.0
+  },
+  "qwen_retrieval": {
+    "R01": 57.81,
+    "R02": 78.12,
+    "R03": 87.5,
+    "R05": 89.06,
+    "R10": 96.88,
+    "MedR": 1.0,
+    "len": 64.0
+  },
+  "device": "cpu",
+  "split_sha256": "b38008c23620e749add6250bb84fce67deb2490508b69fbec3818ac08881db9c",
+  "source": "9d78389a1478e1e622adf80adf9448e449cb5973",
+  "teacher": "LocalAI MNTP BF16 and McGill supervised, raw prompt vectors saved in FP16"
+}

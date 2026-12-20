@@ -16,6 +16,7 @@ kimodo-mlx demo --text-encoder qwen --encoder fp16
 kimodo-mlx demo --text-encoder qwen --encoder-bits 8
 kimodo-mlx demo --text-encoder qwen --encoder-bits 4
 kimodo-mlx demo --text-encoder qwen --encoder-bits 4 --motion-bits 4
+kimodo-mlx demo --text-encoder qwen --stream-encoder --adapter-bits 8 --motion-bits 8
 kimodo-mlx generate --text-encoder qwen --encoder-bits 8 --prompt "Walk forward." --duration 3 --steps 30 --contacts --output outputs/walk.bvh
 kimodo-mlx benchmark --text-encoder qwen --encoder-bits 4 --durations 3 --steps 30 --batch-sizes 1 --output outputs/qwen-run.json
 ```

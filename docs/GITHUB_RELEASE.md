@@ -1,23 +1,25 @@
-# Kimodo MLX 0.2.0 · Qwen on Apple Silicon
+# Kimodo MLX 0.2.1 · Qwen on Apple Silicon
+
+**Installation fix.** This patch keeps both encoders on the Tokenizers 0.x API after version 1.0 removed required methods. Upgrade the Python package. The Blender 0.2.0 extension and inference results are unchanged.
 
 [Kimodo MLX](https://github.com/ch1ppyone/kimodo-mlx) now runs Qwen3-Embedding-0.6B directly on Metal with both SOMA RP 1.2 checkpoints. Generate a motion from the CLI, Python or Blender. Llama BF16 remains the default. Qwen uses its own files and never requests Llama weights.
 
-[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-Compare.zip)
+[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
 
 ## Install the wheel
 
-Use [PyPI](https://pypi.org/project/kimodo-mlx/) or [download the same wheel from GitHub](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/kimodo_mlx-0.2.0-py3-none-any.whl).
+Use [PyPI](https://pypi.org/project/kimodo-mlx/) or [download the same wheel from GitHub](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_mlx-0.2.1-py3-none-any.whl).
 
-On Apple Silicon with Metal, use Python 3.12 or 3.13. Review the [upstream terms](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/ATTRIBUTION.md) before downloading model files. The first Qwen demo fetches and verifies about 3.54 GB for both checkpoints, the encoder and the adapter.
+On Apple Silicon with Metal, use Python 3.12 or 3.13. Review the [upstream terms](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/ATTRIBUTION.md) before downloading model files. The first Qwen demo fetches and verifies about 3.54 GB for both checkpoints, the encoder and the adapter.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade kimodo-mlx==0.2.0
+python -m pip install --upgrade kimodo-mlx==0.2.1
 kimodo-mlx demo --text-encoder qwen --download
 ```
 
-Omit `--download` for offline use. For Blender install [Kimodo BVH 0.2.0](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/kimodo_bvh-0.2.0.zip) separately. Open **N → Kimodo → Generate local motion** and select the installed CLI and models folder. See [Blender setup](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/docs/BLENDER.md) and [CLI and Python examples](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/docs/USAGE.md).
+Omit `--download` for offline use. For Blender install [Kimodo BVH 0.2.0](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_bvh-0.2.0.zip) separately. Open **N → Kimodo → Generate local motion** and select the installed CLI and models folder. See [Blender setup](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/docs/BLENDER.md) and [CLI and Python examples](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/docs/USAGE.md).
 
 ## Low-memory option
 
@@ -25,11 +27,11 @@ Omit `--download` for offline use. For Blender install [Kimodo BVH 0.2.0](https:
 kimodo-mlx demo --text-encoder qwen --stream-encoder --adapter-bits 8 --motion-bits 8
 ```
 
-On an M4 Max with 48 GiB, three fresh processes reached 0.950–0.957 GB peak macOS footprint in a 90-frame, 30-step test. The result is specific to this workload. At 64 descriptions on SOMA RP, mean foot slip was 2.73 cm/s here, 2.74 with Qwen BF16 and 9.49 with Q4 text and Q4 motion. Use FP32 motion arithmetic and inspect quantized results. [Full results for 24 configurations](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/reports/QWEN.md) include the reconstructed caption sample, matched-noise tests and limitations.
+On an M4 Max with 48 GiB, three fresh processes reached 0.950–0.957 GB peak macOS footprint in a 90-frame, 30-step test. The result is specific to this workload. At 64 descriptions on SOMA RP, mean foot slip was 2.73 cm/s here, 2.74 with Qwen BF16 and 9.49 with Q4 text and Q4 motion. Use FP32 motion arithmetic and inspect quantized results. [Full results for 24 configurations](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/reports/QWEN.md) include the reconstructed caption sample, matched-noise tests and limitations.
 
 ## Support scope
 
-Both SOMA RP 1.2 models export 77 joints at 30 Hz to BVH, NPZ and JSON. Root paths, full-body and end-effector controls are supported. The optional ARM correction extension requires a separate source build. See [the numerical checks](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/reports/STUDY.md) and [the new Qwen tests](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.0/reports/QWEN.md).
+Both SOMA RP 1.2 models export 77 joints at 30 Hz to BVH, NPZ and JSON. Root paths, full-body and end-effector controls are supported. The optional ARM correction extension requires a separate source build. See [the numerical checks](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/reports/STUDY.md) and [the new Qwen tests](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.2.1/reports/QWEN.md).
 
 ## Credits
 

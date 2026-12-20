@@ -25,7 +25,9 @@ def check_dist(folder):
         meta = f"{prefix}.dist-info"
         assert {f"{meta}/licenses/{name}" for name in licenses} <= members
         assert f"{meta}/entry_points.txt" in members
-        assert BytesParser().parsebytes(archive.read(f"{meta}/METADATA"))["Version"] == release
+        metadata = BytesParser().parsebytes(archive.read(f"{meta}/METADATA"))
+        assert metadata["Version"] == release
+        assert "tokenizers<1,>=0.22" in metadata.get_all("Requires-Dist")
         package = {p: archive.read(p) for p in members if p.startswith("kimodo_mlx/")}
         assert package == {
             str(p): p.read_bytes()

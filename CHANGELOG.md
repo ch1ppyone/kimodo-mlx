@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.1 · 20 December 2026 · Installation fix
+
+- Constrain Tokenizers to the compatible 0.x API. A fresh install of 0.2.0 could select 1.0, which removed the padding and truncation methods used by both text encoders. Add a portable regression test. The MLX code, weights, measurements and Blender 0.2.0 extension are unchanged.
+
 ## 0.2.0 · 20 December 2026 · Qwen text encoding
 
 - Add native MLX inference for Qwen3-Embedding-0.6B and [Ubaada's trained adapter](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). Verify pinned original files and defer loading until needed.

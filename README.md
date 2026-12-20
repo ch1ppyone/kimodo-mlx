@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/Kimodo_MLX-0.2.0-5449c8?logo=github&amp;logoColor=white" alt="Kimodo MLX 0.2.0 on GitHub"></a>
+  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/Kimodo_MLX-0.2.1-5449c8?logo=github&amp;logoColor=white" alt="Kimodo MLX 0.2.1 on GitHub"></a>
   <a href="https://pypi.org/project/kimodo-mlx/"><img src="https://img.shields.io/pypi/v/kimodo-mlx.svg?label=PyPI&amp;logo=pypi&amp;logoColor=white&amp;color=3775A9&amp;style=flat" alt="Kimodo MLX on PyPI"></a>
 </p>
 
@@ -33,16 +33,16 @@ Both views show the same Kimodo generation. The GIF plots 30 joints from the 77-
 
 **Reference check.** Across [50 prompts and two checkpoints](#measurements), 26 of 100 pairs met the 1 mm target with default BF16 text. All 100 met it with FP32 text in both runtimes.
 
-## Optional Qwen encoder · 0.2.0
+## Optional Qwen encoder · 0.2.1
 
 [Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [LoRA and projector](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). This project implements the encoder and adapter on MLX, integrates them with Kimodo and Blender, and measures their performance on Apple Silicon. Llama BF16 remains the default.
 
-[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/Kimodo-MLX-0.2.0-Compare.zip)
+[60 s · English](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-EN.mp4) · [60 с · Русский](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-RU.mp4) · [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
 
-Install from PyPI or use the [GitHub wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/kimodo_mlx-0.2.0-py3-none-any.whl) for 0.2.0. The earlier 0.1.2 package does not include Qwen. Review the [terms](ATTRIBUTION.md) before downloading.
+Install from PyPI or use the [GitHub wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_mlx-0.2.1-py3-none-any.whl) for 0.2.1. The earlier 0.1.2 package does not include Qwen. Review the [terms](ATTRIBUTION.md) before downloading.
 
 ```sh
-python -m pip install --upgrade kimodo-mlx==0.2.0
+python -m pip install --upgrade kimodo-mlx==0.2.1
 kimodo-mlx demo --text-encoder qwen --download
 kimodo-mlx demo --text-encoder qwen --encoder-bits 8
 kimodo-mlx demo --text-encoder qwen --encoder-bits 4 --motion-bits 4
@@ -54,10 +54,10 @@ The first demo verifies both original NVIDIA checkpoints, Qwen and the adapter, 
 
 ## Quick start
 
-Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. Install version 0.2.0 from [PyPI](https://pypi.org/project/kimodo-mlx/) in a virtual environment.
+Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. Install version 0.2.1 from [PyPI](https://pypi.org/project/kimodo-mlx/) in a virtual environment.
 
 ```sh
-python -m pip install --upgrade kimodo-mlx==0.2.0
+python -m pip install --upgrade kimodo-mlx==0.2.1
 ```
 
 Update the [Blender extension](#blender) separately.
@@ -94,7 +94,7 @@ Reuse the pipeline to keep weights and repeated prompts in memory. Joint positio
 For the research scripts and locked dependencies, clone the release with Git and use [uv](https://docs.astral.sh/uv/).
 
 ```sh
-git clone --branch v0.2.0 https://github.com/ch1ppyone/kimodo-mlx.git
+git clone --branch v0.2.1 https://github.com/ch1ppyone/kimodo-mlx.git
 cd kimodo-mlx
 uv sync --locked --python 3.12
 source .venv/bin/activate
@@ -105,7 +105,7 @@ kimodo-mlx demo --download
 
 Use **N → Kimodo → Generate local motion** in Blender 5. Choose the installed CLI, local models folder, checkpoint, encoder and precision. The ZIP is separate from the Python package.
 
-[Install Kimodo BVH](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.0/kimodo_bvh-0.2.0.zip) · [Sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-Walk.zip) · [Setup and controls](docs/BLENDER.md)
+[Install Kimodo BVH](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_bvh-0.2.0.zip) · [Sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-Walk.zip) · [Setup and controls](docs/BLENDER.md)
 
 See predicted foot contacts in the Blender viewport. Open **N → Kimodo**, import `walk.bvh` and turn on **Contact overlay**. Teal marks the left foot and amber marks the right. **Go to peak slip** takes the sample to frame 94 at 30 fps.
 

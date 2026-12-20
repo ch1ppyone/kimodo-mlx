@@ -34,6 +34,16 @@ def test_qwen_assets_only(command):
         assert size > 0 and len(digest) == 64
 
 
+def test_tokenizer_api_for_both_encoders():
+    from tokenizers import Tokenizer, models
+
+    tokenizer = Tokenizer(models.WordLevel({"walk": 0}))
+    tokenizer.no_padding()
+    tokenizer.no_truncation()
+    tokenizer.enable_truncation(max_length=1)
+    assert tokenizer.encode("walk", add_special_tokens=False).ids == [0]
+
+
 def test_invalid_precision_fails_before_load():
     for flags in (
         ["--encoder", "fp16"],

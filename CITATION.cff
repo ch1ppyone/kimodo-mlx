@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite this software for the MLX implementation and the original NVIDIA work for the model."
 type: software
 title: "Kimodo MLX"
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-12-20
 authors:
   - name: ch1ppyone

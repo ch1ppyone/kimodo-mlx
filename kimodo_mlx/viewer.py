@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .assets import MODELS, TEXT, ensure
+from .assets import MODELS, ensure, text_assets
 from .export import save
 from .skeleton import Soma
 
@@ -46,7 +46,7 @@ def _asset(clip, soma, label, model, directory):
     }
 
 
-def render_viewer(items, soma, destination, *, launch=False):
+def render_viewer(items, soma, destination, *, launch=False, measurements=None):
     """Each item provides a display title, model label and either a clip dictionary or NPZ path."""
     destination = Path(destination)
     if destination.suffix.lower() != ".html":
@@ -60,6 +60,8 @@ def render_viewer(items, soma, destination, *, launch=False):
             else:
                 clip = source
             data.append(_asset(clip, soma, label, model, Path(tmp)))
+            if measurements is not None:
+                data[-1]["measurement"] = measurements[label, model]
     if not data:
         raise ValueError("Provide at least one clip")
     # JSON goes inside an inert script. Escape HTML delimiters even for user-provided prompts.
@@ -74,16 +76,20 @@ def render_viewer(items, soma, destination, *, launch=False):
 
 
 def demo(args):
-    from .pipeline import Pipeline
-    from .text_encoder import TextEncoder
+    from .cli import model_options
 
     models = MODELS if args.model == "both" else (args.model,)
     if args.download:
-        ensure(args.models_dir, [*models, "soma", *TEXT], fetch=True)
-    enc = TextEncoder(args.models_dir, args.encoder, stream=args.stream_encoder)
+        ensure(args.models_dir, [*models, "soma", *text_assets(args.text_encoder)], fetch=True)
+    from .pipeline import Pipeline
+
+    options = model_options(args)
+    enc = args.encoder
     items = []
     for model in models:
-        pipe = Pipeline(model, models_dir=args.models_dir, encoder=enc)
+        pipe = Pipeline(model, args.models_dir, args.precision, enc, **options)
+        enc = pipe.encoder
+        options = {"motion_bits": args.motion_bits}
         clip = pipe.generate(args.prompt, duration=args.duration, steps=args.steps, seed=args.seed)
         label = "SOMA RP" if model == MODELS[0] else "ArdyRep"
         items.append((args.prompt, label, clip))

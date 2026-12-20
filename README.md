@@ -32,6 +32,20 @@ Both views show the same Kimodo generation. The GIF plots 30 joints from the 77-
 
 **Reference check.** Across [50 prompts and two checkpoints](#measurements), 26 of 100 pairs met the 1 mm target with default BF16 text. All 100 met it with FP32 text in both runtimes.
 
+## Optional Qwen encoder · 0.2.0 preview
+
+[Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [LoRA and projector](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). This project implements the encoder and adapter on MLX, integrates them with Kimodo and Blender, and measures their performance on Apple Silicon. Llama BF16 remains the default.
+
+Install this checkout with `python -m pip install .` or `uv sync --locked --python 3.12` and activate the environment. The published 0.1.2 package does not include Qwen. Review the [terms](ATTRIBUTION.md) before downloading.
+
+```sh
+kimodo-mlx demo --text-encoder qwen --download
+kimodo-mlx demo --text-encoder qwen --encoder-bits 8
+kimodo-mlx demo --text-encoder qwen --encoder-bits 4 --motion-bits 4
+```
+
+The first command verifies both original NVIDIA checkpoints, Qwen and the adapter, about 3.54 GB in total. Qwen never requests Llama weights. All subsequent examples work offline from the same directory. Motion quantization is experimental. [CLI and Python options](docs/USAGE.md#qwen-and-ubaada) · [Measured trade-offs](reports/QWEN.md) · [Generate from Blender](docs/BLENDER.md#generate-local-motion)
+
 ## Quick start
 
 Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. In a virtual environment, install [Kimodo MLX from PyPI](https://pypi.org/project/kimodo-mlx/).
@@ -83,6 +97,8 @@ kimodo-mlx demo --download
 
 ## Blender
 
+For local generation with encoder selection use the 0.2.0 extension built from this checkout. The following links are for the existing import and contact overlay release.
+
 [Install Kimodo BVH](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/kimodo_bvh-0.1.2.zip) · [Sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-Walk.zip) · [Setup and controls](docs/BLENDER.md)
 
 **New in 0.1.2** · See predicted foot contacts in the Blender viewport. Open **N → Kimodo**, import `walk.bvh` and turn on **Contact overlay**. Teal marks the left foot and amber marks the right. **Go to peak slip** takes the sample to frame 94 at 30 fps.
@@ -125,6 +141,8 @@ Watch the last two steps in the side view. Each checkpoint generated its own mot
 [Jump](docs/GALLERY.md#jump) · [Wave](docs/GALLERY.md#wave) · [Walk](docs/GALLERY.md#walk) · [Dance](docs/GALLERY.md#dance) · [Motion hashes](reports/pure_demo.json)
 
 ## Measurements
+
+[Qwen measurements](reports/QWEN.md) cover both SOMA checkpoints, matched-noise parity with Ubaada, fresh-process memory and time, and motion quality. The 50-prompt results below describe the original Llama path.
 
 We compared MLX on Metal with NVIDIA Kimodo on PyTorch CPU on one **Apple M4 Max with 48 GiB**. Each checkpoint ran the same 50 prompts with matched initial noise per pair, 2–6 seconds per clip, 15 diffusion steps and FP32 motion. We disabled motion correction.
 

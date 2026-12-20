@@ -14,9 +14,23 @@ def as_mx(values: NDArray[np.float32]) -> mx.array:
     return mx.array(np.ascontiguousarray(values, dtype=np.float32))
 
 
-def linear(x: mx.array, weight: mx.array, bias: mx.array) -> mx.array:
-    """Apply a PyTorch-layout linear layer: y = x @ W.T + b."""
-    return mx.matmul(x, mx.swapaxes(weight, -1, -2)) + bias
+def linear(x, weight, bias=None):
+    """PyTorch-layout matrix or the three affine arrays produced by mx.quantize."""
+    if isinstance(weight, (tuple, list)):
+        packed, scales, offsets = weight
+        width = x.shape[-1]
+        y = mx.quantized_matmul(
+            x,
+            packed,
+            scales,
+            offsets,
+            transpose=True,
+            bits=32 * packed.shape[-1] // width,
+            group_size=width // scales.shape[-1],
+        )
+    else:
+        y = mx.matmul(x, mx.swapaxes(weight, -1, -2))
+    return y if bias is None else y + bias
 
 
 def layer_norm(x: mx.array, weight: mx.array, bias: mx.array) -> mx.array:

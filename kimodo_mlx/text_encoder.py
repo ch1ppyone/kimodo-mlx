@@ -65,7 +65,26 @@ def _layer(x, t, positions):
     return x + _linear((gate * mx.sigmoid(gate)) * _linear(n, t, "ffn_up_proj"), t, "ffn_down_proj")
 
 
-class TextEncoder:
+class CachedEncoder:
+    """Per-instance cache. Each instance owns one verified weight configuration."""
+
+    def encode(self, prompt, trace=None):
+        text = sanitize_text(prompt)
+        if not text:
+            return np.zeros(4096, "f")
+        if text in self.cache and trace is None:
+            self.cache.move_to_end(text)
+            return self.cache[text].copy()
+        vec = self._encode(text, trace)
+        if not np.isfinite(vec).all():
+            raise FloatingPointError("Non-finite text embedding")
+        self.cache[text] = vec
+        if len(self.cache) > 128:
+            self.cache.popitem(last=False)
+        return vec.copy()
+
+
+class TextEncoder(CachedEncoder):
     """One resident or streamed encoder. The LRU cache holds at most 128 pooled CPU vectors."""
 
     def __init__(self, base, variant="bf16", *, stream=False):
@@ -117,13 +136,7 @@ class TextEncoder:
             return self.stream.inputs(ids)
         return nullcontext((self.embedding[mx.array(ids, dtype=mx.int32)], self.blocks, self.norm))
 
-    def encode(self, prompt, trace=None):
-        text = sanitize_text(prompt)
-        if not text:
-            return np.zeros(4096, "f")
-        if text in self.cache and trace is None:
-            self.cache.move_to_end(text)
-            return self.cache[text].copy()
+    def _encode(self, text, trace):
         ids, count = self.tokens(text)
         with self._inputs(ids) as (x, blocks, norm):
             # Promote the input and each active block only. The source weights stay in BF16.
@@ -143,11 +156,6 @@ class TextEncoder:
             pooled = mx.mean(x[-count:].astype(mx.float32), axis=0).astype(x.dtype).astype(mx.float32)
             mx.eval(pooled)
         vec = np.asarray(pooled)
-        if not np.isfinite(vec).all():
-            raise FloatingPointError("Non-finite LLM2Vec embedding")
         if trace is not None:
             trace.update(ids=np.array(ids), count=np.asarray(count), embedding=vec)
-        self.cache[text] = vec
-        if len(self.cache) > 128:
-            self.cache.popitem(last=False)
-        return vec.copy()
+        return vec

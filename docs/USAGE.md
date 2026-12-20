@@ -4,6 +4,47 @@
 
 Run these examples from an activated source checkout on an Apple Silicon Mac. `kimodo-mlx diagnose` should show `"metal": true`. The package uses MLX for inference. Tokenization, initial noise, constraint preparation, skeletal reconstruction, optional correction and file I/O use the CPU.
 
+## Qwen and Ubaada
+
+Use version 0.2.0 from this checkout. `download` and `demo --download` are the explicit network entry points. Both fetch missing files automatically and check the pinned revision, length and digest. A missing or corrupt asset in offline mode is an error. Re-run the same download command to repair it.
+
+```sh
+kimodo-mlx download --all --text-encoder qwen
+kimodo-mlx convert --all --text-encoder qwen
+kimodo-mlx demo --text-encoder qwen
+kimodo-mlx demo --text-encoder qwen --encoder fp16
+kimodo-mlx demo --text-encoder qwen --encoder-bits 8
+kimodo-mlx demo --text-encoder qwen --encoder-bits 4
+kimodo-mlx demo --text-encoder qwen --encoder-bits 4 --motion-bits 4
+kimodo-mlx generate --text-encoder qwen --encoder-bits 8 --prompt "Walk forward." --duration 3 --steps 30 --contacts --output outputs/walk.bvh
+kimodo-mlx benchmark --text-encoder qwen --encoder-bits 4 --durations 3 --steps 30 --batch-sizes 1 --output outputs/qwen-run.json
+```
+
+| CLI | Python keyword | Behavior |
+|---|---|---|
+| `--text-encoder` | `text_encoder` | `llama` (default) or `qwen`. Selecting Qwen implies text assets in download and convert. |
+| `--encoder` | `encoder` | Text arithmetic `bf16` (default), `fp32`, `fp16` (Qwen only), `int8` or `int4`. Existing unconditional mode remains available. |
+| `--encoder-bits` | `encoder_bits` | 4 or 8, an alternative spelling for the INT modes. Llama INT weights require the existing `quantize` step. |
+| `--adapter-bits` | `adapter_bits` | Experimental 4/8-bit projection matrices. The default projector uses FP32. LoRA is merged into Qwen before optional quantization. |
+| `--precision` | `precision` | Motion arithmetic `fp32` (default), `bf16` or `fp16`. |
+| `--motion-bits` | `motion_bits` | Experimental 4/8-bit attention and feed-forward matrices. |
+| `--stream-encoder` | `stream_encoder` | Block-by-block reading on either encoder. Qwen merges LoRA on each uncached prompt in this mode and always reads selected vocabulary rows. |
+
+```python
+from kimodo_mlx import Pipeline
+
+pipe = Pipeline(text_encoder="qwen", encoder_bits=8, models_dir="models")
+pipe.warmup()  # optional, loads and verifies deferred weights
+walk = pipe.generate("A person walks forward naturally.", duration=3, steps=30, seed=42)
+pipe.save(walk, "outputs/walk.npz")
+other = Pipeline("soma-rp-ardyrep-v1.2", encoder=pipe.encoder)
+wave = other.generate("A person waves their right hand.", duration=3, steps=30)
+```
+
+Reuse the pipeline to avoid loading weights again. A supplied encoder keeps its own configuration. Each instance caches up to 128 normalized prompt keys in RAM, returns copies and never writes prompts to a shared cache. The optional Python `group_size` is 32, 64 (default) or 128 for Qwen, projector and motion packing. The existing Llama packing layout is fixed. Packing happens in memory. Keep the original files in place. `pipe.load` reports cumulative setup time and `pipe.last` reports the latest sampling call excluding deferred loads. All numbers are seconds except fields marked as bytes, frame counts and fps.
+
+Qwen processes each sanitized input separately, with causal attention and right truncation at 256 tokens including the tokenizer's end marker. Whitespace-only text maps to zero. The final normalized token enters Ubaada's 1024 → 2048 → 2048 → 4096 projector. Empty and nonempty prompts can share a Python batch. Use English for motion descriptions. A tokenization check on another language does not establish motion quality in that language.
+
 ## Blender export
 
 After installation and asset setup, use `kimodo-mlx blender outputs/walk.npz --output outputs/walk.bvh` to save a standard BVH and predicted contact report. Add `--foot-lock` for a second, stabilized BVH and its own report. The default generation path is unchanged. [Install the extension, import a sample and inspect sliding](BLENDER.md).

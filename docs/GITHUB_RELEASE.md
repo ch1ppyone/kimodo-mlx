@@ -1,3 +1,7 @@
+# Kimodo MLX 0.2.0 · Local preview
+
+Use this source checkout or the locally built 0.2.0 wheel on Apple Silicon. Run `python -m pip install .` in a fresh virtual environment. The command `kimodo-mlx demo --text-encoder qwen --download` prepares both checkpoints and the alternative encoder. Use [the guide](USAGE.md#qwen-and-ubaada) for offline operation, [Blender setup](BLENDER.md#generate-local-motion) for the corresponding ZIP, and [the study](../reports/QWEN.md) for measurements. The published packages and asset links below refer to 0.1.2.
+
 # Kimodo MLX v0.1.2 — Blender Contact Overlay
 
 Generate 3D human motion from English text on Apple Silicon. This release runs both NVIDIA Kimodo 1.2 SOMA RP checkpoints on Metal and exports a 77-joint skeleton at 30 Hz. The local viewer lets you compare the same prompt across checkpoints, step through frames and inspect predicted foot contacts.

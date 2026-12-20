@@ -1,18 +1,20 @@
 """Public Python interface. All timings fence MLX at each stage."""
 
 import math
+from functools import cached_property
 from pathlib import Path
 from time import perf_counter
 
 import mlx.core as mx
 import numpy as np
 
-from .assets import MODELS
+from .assets import MODELS, encoder_variant
 from .constraints import prepare
 from .export import save
 from .motion import PRECISION, MotionModel
+from .qwen import QwenEncoder
 from .skeleton import Soma
-from .text_encoder import TextEncoder
+from .text_encoder import CachedEncoder, TextEncoder
 
 
 def stamp():
@@ -31,34 +33,70 @@ class Pipeline:
         encoder="bf16",
         *,
         stream_encoder=False,
+        text_encoder="llama",
+        encoder_bits=None,
+        motion_bits=None,
+        adapter_bits=None,
+        group_size=64,
     ):
         start = stamp()
         if model not in MODELS or precision not in PRECISION:
             raise ValueError(f"Expected {MODELS}, precision in {tuple(PRECISION)}")
         if not mx.metal.is_available() or mx.default_device() != mx.gpu:
             raise RuntimeError("Metal GPU required")
-        if stream_encoder and (encoder == "none" or isinstance(encoder, TextEncoder)):
-            raise ValueError("stream_encoder requires a named text encoder")
+        if isinstance(encoder, CachedEncoder):
+            if stream_encoder or encoder_bits or adapter_bits or text_encoder != "llama":
+                raise ValueError("A supplied encoder already has its own configuration")
+            self.encoder = encoder
+        else:
+            variant = encoder_variant(text_encoder, encoder, encoder_bits, stream_encoder, adapter_bits)
+            if text_encoder == "qwen":
+                self.encoder = QwenEncoder(
+                    models_dir,
+                    variant,
+                    stream=stream_encoder,
+                    adapter_bits=adapter_bits,
+                    group_size=group_size,
+                )
+            elif variant == "none":
+                self.encoder = None
+            else:
+                self.encoder = TextEncoder(Path(models_dir), variant, stream=stream_encoder)
+        split = stamp()
         self.base = Path(models_dir)
         self.model = model
         self.soma = Soma(self.base)
-        self.motion = MotionModel(self.base, model, precision)
-        split = stamp()
-        if isinstance(encoder, TextEncoder):
-            self.encoder = encoder
-        elif encoder == "none":
-            self.encoder = None
-        elif encoder in ("bf16", "fp32", "int8", "int4"):
-            self.encoder = TextEncoder(self.base, encoder, stream=stream_encoder)
-        else:
-            raise ValueError("Unsupported text encoder")
+        self._motion_options = {"precision": precision, "bits": motion_bits, "group_size": group_size}
         end = stamp()
         self.load = {
-            "motion_load_s": split - start,
-            "encoder_load_s": end - split,
+            "motion_load_s": end - split,
+            "encoder_load_s": split - start,
             "total_load_s": end - start,
         }
         self.last = {}
+        if not isinstance(self.encoder, QwenEncoder):
+            self.warmup()
+
+    @cached_property
+    def motion(self):
+        start = stamp()
+        model = MotionModel(self.base, self.model, **self._motion_options)
+        elapsed = stamp() - start
+        self.load["motion_load_s"] += elapsed
+        self.load["total_load_s"] += elapsed
+        return model
+
+    def warmup(self, *, text=True):
+        """Load deferred weights without running a prompt or sampling."""
+        _ = self.motion
+        if not text:
+            return
+        if isinstance(self.encoder, QwenEncoder) and self.encoder.weights is None:
+            start = stamp()
+            self.encoder.load()
+            elapsed = stamp() - start
+            self.load["encoder_load_s"] += elapsed
+            self.load["total_load_s"] += elapsed
 
     def batch(
         self,
@@ -72,7 +110,6 @@ class Pipeline:
         correct=False,
         initial_noise=None,
     ):
-        start = stamp()
         if isinstance(prompts, str) or not prompts or not all(isinstance(t, str) for t in prompts):
             raise ValueError("Supply a list of strings")
         if not math.isfinite(duration) or not 2 <= round(duration * 30) <= 300:
@@ -81,6 +118,8 @@ class Pipeline:
             raise ValueError("Expected integer steps 1..1000 and a nonnegative seed")
         if self.encoder is None and any(t.strip() for t in prompts):
             raise ValueError("A text prompt requires a text encoder")
+        self.warmup(text=any(t.strip() for t in prompts))
+        start = stamp()
         frames = round(duration * 30)
         conditions, targets = prepare(
             self.soma, self.motion, frames, [] if constraints is None else constraints

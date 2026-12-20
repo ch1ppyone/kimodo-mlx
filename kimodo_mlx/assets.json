@@ -228,5 +228,49 @@
         "f8582822d4f7cdd7c9cbb5ee8003f07d3116155fc49be11ed125d373d13e4e8a"
       ]
     }
+  },
+  "qwen": {
+    "repo": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "files": {
+      "README.md": [
+        17237,
+        "git:00a82ea60dfb1d8aed899c16e2b4f12673cd2f79"
+      ],
+      "config.json": [
+        727,
+        "git:cef2749ee93607b8f9a58ec72f4f6bfaf874e71d"
+      ],
+      "model.safetensors": [
+        1191586416,
+        "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+      ],
+      "tokenizer.json": [
+        11423705,
+        "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+      ],
+      "tokenizer_config.json": [
+        9706,
+        "git:7345216a0785dc7086e8c245b2a9d3896ce2b756"
+      ]
+    }
+  },
+  "ubaada": {
+    "repo": "ubaada/kimodo-qwen3-0.6b-adapter",
+    "revision": "96a6b9eb31a396d2c3600e874cada0a82a0ea94d",
+    "files": {
+      "README.md": [
+        6767,
+        "git:11275650640d6eea54497ad5c27953dadeb345ca"
+      ],
+      "adapter.safetensors": [
+        69815960,
+        "f629c5ce870ee4ab36db9b9351abe981495c73ca71982a77dcdfa95b59ff6bf2"
+      ],
+      "config.json": [
+        582,
+        "git:e0182431df4736552a7ce5c33805af09c6c4c13d"
+      ]
+    }
   }
 }

@@ -1,5 +1,16 @@
 # Kimodo MLX → Blender
 
+## Generate local motion
+
+For the 0.2.0 preview, install the current Python checkout on Apple Silicon. Run `kimodo-mlx download --all --text-encoder qwen` in the desired working directory. To use Llama, prepare its weights separately with `kimodo-mlx download --all --with-text`.
+
+1. Build with `blender --command extension build --source-dir blender/kimodo_bvh --output-dir dist`. Install the resulting 0.2.0 ZIP from disk and enable the BVH importer.
+2. In Object Mode open **N → Kimodo → Generate local motion**. Choose the trusted executable returned by `command -v kimodo-mlx` and the absolute `models` directory. Blender runs a local subprocess with your user permissions. It never installs MLX into Blender or fetches weights.
+3. Choose SOMA RP or ArdyRep, Llama or Qwen, text precision, motion arithmetic and optionally motion INT8 or INT4. Use **Stream encoder weights** for blockwise loading. FP16 text requires Qwen. For Qwen the optional projector setting controls Ubaada’s final linear layers. Keep FP32 for the baseline. Set the prompt, duration, seed and steps. Confirm to generate. Esc cancels an interactive run.
+4. The importer sets scene timing to 30 fps and imports a new armature with contact diagnostics. Temporary BVH and report files are removed. Save the scene to retain the take. For persistent files, use `generate --contacts --output path.bvh` with the same options.
+
+The 0.1.2 downloads below still work for importing a file and viewing contacts.
+
 [Install the extension](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/kimodo_bvh-0.1.2.zip) · [Download a sample walk](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.1.2/Kimodo-MLX-0.1.2-Walk.zip) · [Measurements](../reports/blender/README.md) · [Retargeting](#retargeting)
 
 The Blender extension is a separate ZIP. Installing or upgrading `kimodo-mlx` with pip updates the Python tools only.

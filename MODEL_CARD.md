@@ -17,6 +17,10 @@ An independent inference port for prototyping human motion on Apple Silicon. NVI
 
 Start with SOMA RP for the README examples. Use ArdyRep to compare how a different representation handles the same request. The input is an English description, optional kinematic targets and a seed. Unconditional generation can omit the text encoder. Each motion model predicts 30 joints and emits a 77-joint SOMA skeleton through forward kinematics. Output is sampled at 30 Hz, with Y up and distances in metres before export.
 
+## Alternative conditioning
+
+Both layouts ran with [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) and [Ubaada's adapter](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). Ubaada's configuration names SOMA RP 1.2 as the target. The ArdyRep experiments are independent compatibility checks. Review the [measurement scope](reports/QWEN.md) before selecting a precision. The default and earlier comparisons use Llama.
+
 ## Evaluation
 
 The [reproduction guide](docs/REPRODUCE.md) separates four questions.

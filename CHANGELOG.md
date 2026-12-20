@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.0 · Unreleased · Qwen text encoding
+
+- Add native MLX inference for Qwen3-Embedding-0.6B and [Ubaada's trained adapter](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). Verify pinned original files and defer loading until needed.
+- Select the text encoder through the CLI, Python API and Blender. Retain Llama BF16 defaults and streaming. Add BVH contact export to generation.
+- Support FP16 and BF16 Qwen, FP32 validation, MLX INT8/INT4 weights and experimental projector and motion quantization. See [measurements and limitations](reports/QWEN.md).
+- Add synchronized comparisons to the offline viewer and fresh-process, reference and regression checks.
+
 ## 0.1.2 · 14 December 2026 · Blender Contact Overlay
 
 - Inspect predicted contact markers for the active armature in the viewport. The optional guides disappear outside the clip and respect the viewport overlay switch.

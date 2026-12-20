@@ -71,6 +71,11 @@ def run(folder, addon):
     addon.register()
     try:
         assert not bpy.context.window_manager.kimodo_guides
+        options = bpy.ops.kimodo.generate.get_rna_type().properties
+        assert {"llama", "qwen"} == set(options["family"].enum_items.keys())
+        assert {"int4", "int8", "bf16", "fp16"} <= set(options["encoder"].enum_items.keys())
+        assert options["motion_bits"].default == options["adapter_bits"].default == "0"
+        assert not options["stream"].default
         for rate in (24, 24 / 1.001, 30, 60):
             at = addon.overlay.sample_at
             assert at(0, rate, 150) is None

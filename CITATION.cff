@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "Cite this software for the MLX implementation and the original NVIDIA work for the model."
 type: software
 title: "Kimodo MLX"
-version: 0.1.2
-date-released: 2026-12-14
+version: 0.2.0
 authors:
   - name: ch1ppyone
 repository-code: "https://github.com/ch1ppyone/kimodo-mlx"
@@ -20,3 +19,9 @@ references:
       - name: NomaDamas
     repository-code: "https://github.com/NomaDamas/kimodo-mlx"
     commit: bbb592aa2046361be541ab4f5e2b0e9ba4869b21
+  - type: software
+    title: "Kimodo Qwen adapter"
+    authors:
+      - name: Ubaada
+    repository-code: "https://github.com/ubaada/kimodo-qwen-adapter"
+    url: "https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter"

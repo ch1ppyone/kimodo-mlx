@@ -14,6 +14,13 @@ Apple [MLX](https://github.com/ml-explore/mlx) and [MLX-LM](https://github.com/m
 
 See docs/ARCHITECTURE_AUDIT.md and kimodo_mlx/assets.json for reproducibility. No affiliation or endorsement by NVIDIA, Apple, Meta, LocalAI, McGill or NomaDamas is implied.
 
+## Qwen and Ubaada
+
+- The [Qwen team](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3) provides Qwen3-Embedding-0.6B and its tokenizer under the repository's Apache-2.0 declaration.
+- **Ubaada trained the adapter.** The [reference implementation and evaluation scripts](https://github.com/ubaada/kimodo-qwen-adapter/tree/9d78389a1478e1e622adf80adf9448e449cb5973) declare Apache-2.0 in the README. The [adapter weights and configuration](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter/tree/96a6b9eb31a396d2c3600e874cada0a82a0ea94d) declare Apache-2.0 in the model card. The new MLX implementation in `qwen.py` adapts Ubaada's inference design with MLX attention, low-rank merging, row reads and affine quantization. Kimodo MLX provides the integration, optimization and Apple Silicon tests. No retraining was performed.
+- For redistribution of Apache-licensed material, include the [license](LICENSE-APACHE), retain applicable notices and attribution, mark changed files and reproduce applicable NOTICE content under [section 4](https://www.apache.org/licenses/LICENSE-2.0#redistribution). The downloads and locally transformed weights are excluded from distributions. The published adapter describes distillation from Llama-derived representations. The [Meta Llama 3 terms](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/blob/main/LICENSE) restrict use of outputs to improve another large language model. Applicability to this embedding adapter and upstream permissions have not been independently established. Review provenance before redistributing models. The Apache metadata alone cannot resolve this question.
+- Validation uses [NVIDIA TMR-SOMA-RP-v1](https://huggingface.co/nvidia/TMR-SOMA-RP-v1) under the NVIDIA Open Model License and locally reconstructed [HumanML3D](https://huggingface.co/datasets/lavinal712/HumanML3D) captions. This repository distributes neither those inputs nor the reference models. No rights to redistribute the dataset are assumed. The separate reference environment uses PyTorch (BSD-style), Transformers and PEFT (Apache-2.0). Hugging Face Tokenizers and Safetensors use Apache-2.0.
+
 ## Blender extension
 
 The separate Kimodo BVH extension is licensed under [GPL-3.0-or-later](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.1.2/blender/kimodo_bvh/LICENSE.txt). It calls the BVH importer supplied with Blender. The Python wheel excludes the extension.

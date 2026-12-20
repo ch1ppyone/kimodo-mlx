@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .assets import MODELS, TEXT, ensure
+from .assets import MODELS, encoder_variant, ensure, text_assets
 
 
 def diagnose():
@@ -45,7 +45,31 @@ def parser():
     def task(name, models=True):
         a = sub.add_parser(name)
         a.add_argument("--models-dir", type=Path, default=Path("models"))
+        if name in ("demo", "generate", "benchmark", "download", "convert"):
+            a.add_argument("--text-encoder", choices=("llama", "qwen"), default="llama")
         if name in ("demo", "generate", "benchmark"):
+            group = a.add_mutually_exclusive_group()
+            variants = ["bf16", "fp32", "fp16", "int8", "int4"]
+            if name != "demo":
+                variants.append("none")
+            group.add_argument(
+                "--encoder",
+                choices=variants,
+                default="bf16" if name == "demo" else None,
+                help="Text precision (FP16 requires Qwen)",
+            )
+            group.add_argument(
+                "--encoder-bits", type=int, choices=(4, 8), help="Weight-only text quantization"
+            )
+            a.add_argument(
+                "--adapter-bits", type=int, choices=(4, 8), help="Experimental Qwen projector quantization"
+            )
+            a.add_argument(
+                "--motion-bits", type=int, choices=(4, 8), help="Experimental Kimodo weight quantization"
+            )
+            a.add_argument(
+                "--precision", choices=["fp32", "fp16", "bf16"], default="fp32", help="Motion arithmetic"
+            )
             a.add_argument(
                 "--stream-encoder",
                 action="store_true",
@@ -71,18 +95,15 @@ def parser():
             a.add_argument("--duration", type=float, default=3)
             a.add_argument("--steps", type=int, default=50)
             a.add_argument("--seed", type=int, default=87)
-            a.add_argument("--encoder", choices=("bf16", "fp32", "int8", "int4"), default="bf16")
             a.add_argument(
                 "--download",
                 action="store_true",
-                help="Fetch missing weights under the NVIDIA and Meta terms",
+                help="Fetch and verify only the selected models",
             )
     for cmd in ("download", "convert"):
         a = task(cmd)
         a.add_argument("--all", action="store_true", help="both motion models")
-        a.add_argument(
-            "--with-text", action="store_true", help="include LocalAI BF16 under the Meta Llama 3 terms"
-        )
+        a.add_argument("--with-text", action="store_true", help="include text weights (implicit for Qwen)")
     a = task("quantize", False)
     a.add_argument("--bits", type=int, choices=[4, 8], required=True)
     a = task("blender", False)
@@ -95,12 +116,6 @@ def parser():
     a.add_argument("--title", default="SOMA 77")
     for cmd in ("generate", "benchmark"):
         a = task(cmd)
-        a.add_argument("--precision", choices=["fp32", "fp16", "bf16"], default="fp32", help="motion model")
-        a.add_argument(
-            "--encoder",
-            choices=["bf16", "fp32", "int8", "int4", "none"],
-            help="default bf16 for text, none for unconditional",
-        )
         a.add_argument("--steps", type=int, default=50)
         a.add_argument("--seed", type=int, default=42)
         a.add_argument("--correct", action="store_true")
@@ -112,6 +127,9 @@ def parser():
             g.add_argument("--unconditional", action="store_true")
             a.add_argument("--duration", type=float, default=5)
             a.add_argument("--constraints", type=Path)
+            a.add_argument(
+                "--contacts", action="store_true", help="Write a Blender contact report with BVH"
+            )
             a.add_argument("--heading", type=float, default=0, help="radians")
         else:
             a.add_argument("--durations", nargs="+", type=float, default=[1, 3, 5])
@@ -120,12 +138,30 @@ def parser():
     return p
 
 
+def model_options(a):
+    return {
+        "text_encoder": a.text_encoder,
+        "stream_encoder": a.stream_encoder,
+        "motion_bits": a.motion_bits,
+        "adapter_bits": a.adapter_bits,
+    }
+
+
 def run(a):
     if a.command == "diagnose":
         d = diagnose()
         print(json.dumps(d, indent=2))
         return 0 if d["metal"] else 1
     base = a.models_dir
+    if a.command in ("demo", "generate", "benchmark"):
+        if getattr(a, "unconditional", False) and (
+            a.text_encoder == "qwen" or a.encoder_bits or a.adapter_bits
+        ):
+            raise ValueError("An unconditional request cannot specify a text encoder")
+        if not getattr(a, "unconditional", False):
+            a.encoder = encoder_variant(
+                a.text_encoder, a.encoder, a.encoder_bits, a.stream_encoder, a.adapter_bits
+            )
     if a.command in ("demo", "view"):
         from .viewer import demo, view
 
@@ -139,7 +175,7 @@ def run(a):
                 or a.seed < 0
             ):
                 raise ValueError("Expected text, 2–300 frames, 1–1000 steps and a nonnegative seed")
-            if a.download and a.encoder in ("int4", "int8"):
+            if a.download and a.text_encoder == "llama" and a.encoder in ("int4", "int8"):
                 raise ValueError("Prepare local INT weights with quantize first and omit --download")
             return demo(a)
         return view(a)
@@ -147,10 +183,11 @@ def run(a):
         from .weights import inspect
 
         models = list(MODELS) if a.all else [a.model]
-        ensure(base, [*models, "soma", *(TEXT if a.with_text else ())], fetch=a.command == "download")
+        assets = text_assets(a.text_encoder) if a.with_text or a.text_encoder == "qwen" else ()
+        ensure(base, [*models, "soma", *assets], fetch=a.command == "download")
         for model in models:
             print(json.dumps(inspect(base, model)), "Verified. Direct MLX load, no copy.")
-        if a.with_text:
+        if a.with_text and a.text_encoder == "llama":
             from .text_weights import read_weights
 
             print(f"Checked {sum(1 for _ in read_weights(base))} encoder tensors")
@@ -185,7 +222,6 @@ def run(a):
     if a.command == "benchmark":
         from .benchmark import benchmark
 
-        a.encoder = a.encoder or "bf16"
         return benchmark(a)
     requests = a.prompts.read_text().splitlines() if a.prompts else a.prompt
     if a.unconditional:
@@ -197,11 +233,13 @@ def run(a):
         raise ValueError("Provide nonempty prompts and a text encoder or use --unconditional")
     if a.output.suffix not in (".npz", ".bvh", ".json"):
         raise ValueError("Use .npz, .bvh or .json")
+    if a.contacts and (a.output.suffix != ".bvh" or a.output.stem.endswith(".locked")):
+        raise ValueError("--contacts requires a source .bvh output")
     constraints = json.loads(a.constraints.read_text()) if a.constraints else []
     # Validate CLI arguments before importing MLX, which requires access to Metal.
     from .pipeline import Pipeline
 
-    pipe = Pipeline(a.model, base, a.precision, a.encoder or "bf16", stream_encoder=a.stream_encoder)
+    pipe = Pipeline(a.model, base, a.precision, a.encoder, **model_options(a))
     batch = pipe.batch(
         requests,
         duration=a.duration,
@@ -213,7 +251,13 @@ def run(a):
     )
     for i, clip in enumerate(batch):
         out = a.output if len(batch) == 1 else a.output.with_stem(f"{a.output.stem}_{i:02d}")
-        print(pipe.save(clip, out))
+        if a.contacts:
+            from .footwork import export_blender
+
+            export_blender(clip, pipe.soma, out)
+            print(out)
+        else:
+            print(pipe.save(clip, out))
     print(json.dumps({**pipe.load, **pipe.last}, indent=2))
 
 

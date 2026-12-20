@@ -26,9 +26,9 @@ jobs:
     steps:
       - name: Fetch and verify the two published GitHub release files
         env:
-          VERSION: "0.1.2"
-          WHEEL_SHA256: 30b18ec9304f17a8ffaba736f367328f02108c5cbac0e71eacb438981f709afb
-          SDIST_SHA256: 275a7d86e8e4acddc1de78d1b1c9e76b679e8a1402058d1f7480582b4d68c113
+          VERSION: "0.2.0"
+          WHEEL_SHA256: f2cb53b1b7463a7e20563d71571cc12423aed535d754de1153f20a2c1345bfce
+          SDIST_SHA256: 889c6ee54914e63b81ef955170e322244a28b4d8dbbe6a0d3b764fc981389d5a
         shell: bash
         run: |
           set -euo pipefail

@@ -52,7 +52,7 @@ def resident_gguf(base):
         return {name: as_mlx(span.read(source)) for name, span in tensors.items()}
 
 
-def packed_index(file, expected):
+def packed_index(file, expected=None):
     # safe_open validates the container. Read BF16 as raw uint16 because NumPy lacks a native BF16.
     with safe_open(file, framework="numpy") as archive, file.open("rb") as source:
         size = int.from_bytes(source.read(8), "little")
@@ -60,6 +60,9 @@ def packed_index(file, expected):
             raise ValueError("Invalid encoder header length")
         fields = json.loads(source.read(size))
         fields.pop("__metadata__", None)
+        if expected is None:
+            # Original model files already have their complete SHA-256 verified by ensure().
+            expected = {k: (tuple(v["shape"]), v["dtype"]) for k, v in fields.items()}
         if set(archive.keys()) != set(expected) or fields.keys() != expected.keys():
             raise ValueError("Incomplete quantized parameters")
         tensors = {}

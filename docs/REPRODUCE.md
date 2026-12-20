@@ -113,3 +113,57 @@ python benchmarks/figures/gen_fig_study.py --data outputs/reports
 ```
 
 To verify the committed summaries without model assets, run `python benchmarks/check_study.py`. To isolate the memory comparison after setup, use `python benchmarks/memory.py`. The latter runs one process per encoder format and loading strategy and checks every paired vector and motion fingerprint.
+
+## Native Qwen validation
+
+From this checkout use the environment above. For Qwen alone, the first two commands below replace the Llama asset commands. All comparisons against the earlier Llama runs also require the original Llama assets.
+
+```sh
+kimodo-mlx download --all --text-encoder qwen
+kimodo-mlx convert --all --text-encoder qwen
+KIMODO_TEST_QWEN=1 python -m pytest -q tests/test_qwen.py
+```
+
+Install the reference environment with `bash scripts/setup_reference.sh`. Keep Ubaada and NVIDIA reference imports scoped to that interpreter. The MLX command consumes fixtures from disk.
+
+```sh
+git clone https://github.com/ubaada/kimodo-qwen-adapter ../.research/ubaada
+git -C ../.research/ubaada checkout --detach 9d78389a1478e1e622adf80adf9448e449cb5973
+export HF_HUB_OFFLINE=1
+ref=../.research/ref/bin/python
+upstream="$PWD/../.research/kimodo:$PWD/../.research/ubaada:$PWD/build/reference:$PWD"
+for dtype in fp32 bf16 fp16; do
+  PYTHONPATH="$upstream" "$ref" scripts/qwen_parity.py reference "$dtype"
+  python scripts/qwen_parity.py compare "$dtype"
+done
+```
+
+Run the short study before the extended cases and viewer. Use a fresh output directory for a new study. Each configuration runs in a separate Python process. The cold time includes launch and import. The OS file cache is left alone. Record other machine activity. Do not mix the short timings with other GPU jobs.
+
+```sh
+python benchmarks/qwen_study.py short
+python benchmarks/qwen_study.py long llama stream bf16 fp16 q8 q4 q8m8 q4m4 q4a8 q4a4 q4m8 streamm8 streamm8a8
+python benchmarks/qwen_viewer.py
+python benchmarks/check_qwen.py
+```
+
+The first three scripts write to `outputs/qwen`. The last checks the [committed records](../reports/QWEN.md) on any CPU. It does not run inference.
+
+### Reconstruct the 64-caption evaluation
+
+Obtain the authorized [HumanML3D](https://huggingface.co/datasets/lavinal712/HumanML3D) files `texts.zip`, `val.txt` and `test.txt` in `../.research/hml`. Preserve the ZIP order. Put the [NVIDIA TMR snapshot](https://huggingface.co/nvidia/TMR-SOMA-RP-v1/tree/e427752ae3446dedba49e928c93ddc9f0e413401) in `../.research/tmr`. Review the upstream terms and verify the downloaded files. The first step checks the caption digest. The Llama step creates the raw local teacher vectors used for scoring. Keep these out of version control.
+
+```sh
+python benchmarks/qwen64.py prepare ../.research/hml
+"$ref" benchmarks/qwen64.py noise
+for mode in llama bf16 q8 q4 q4m4 q8m8 streamm8a8; do
+  python benchmarks/qwen64.py "$mode"
+done
+PYTHONPATH="$upstream:$PWD/../.research/ubaada/train" "$ref" benchmarks/qwen64.py reference ../.research/tmr
+PYTHONPATH="$upstream" "$ref" benchmarks/qwen64.py evaluate ../.research/tmr
+python benchmarks/qwen_summary.py
+```
+
+The last command collects metrics from the short, extended, parity and retrieval runs in `outputs/qwen/records/`.
+
+The `reference` stage uses the upstream `train/evaluate.py` and redirects its model lookup to local files. It saves the generated joint arrays. The `evaluate` stage scores native results with the same TMR model and local teacher. Results depend on this teacher, the caption order and the device random generator. The README's mixed caption list and original teacher cache were unavailable. See the [limitations](../reports/QWEN.md) before comparing scores.

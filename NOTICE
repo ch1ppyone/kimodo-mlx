@@ -8,7 +8,7 @@ This product includes software developed from:
 - LLM2Vec (MIT)
 - Apple MLX (MIT)
 
-Text encoding uses converted Meta Llama 3 material.
+Default text encoding uses converted Meta Llama 3 material.
 Built with Meta Llama 3.
 See ATTRIBUTION.md and the Meta Llama 3 Community License.
 
@@ -19,3 +19,9 @@ Modified components and license boundaries are recorded in ATTRIBUTION.md.
 Licensed by NVIDIA Corporation under the NVIDIA Open Model License (separately obtained models).
 Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
 No model weights are included.
+
+Optional Qwen3-Embedding-0.6B by the Qwen team (Apache-2.0).
+Kimodo Qwen adapter trained by Ubaada (Apache-2.0 declaration).
+https://github.com/ubaada/kimodo-qwen-adapter
+https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter
+Adapted inference for MLX, integration, quantization and evaluation by Kimodo MLX.

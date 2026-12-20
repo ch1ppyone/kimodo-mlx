@@ -9,12 +9,13 @@ ruff check .
 ruff format --check kimodo_mlx scripts tests benchmarks examples
 python -m pytest -q -m "not weights"
 python scripts/check_media.py
+python benchmarks/check_qwen.py
 ```
 
 After [downloading the assets](README.md#quick-start), enable the tests for both motion checkpoints and the encoder.
 
 ```sh
-KIMODO_TEST_ASSETS=1 KIMODO_TEST_TEXT=1 python -m pytest -q
+KIMODO_TEST_ASSETS=1 KIMODO_TEST_TEXT=1 KIMODO_TEST_QWEN=1 python -m pytest -q
 python scripts/pure_demo.py --out outputs/replay --check
 ```
 
@@ -27,3 +28,7 @@ For performance changes, include hardware, macOS, Python and MLX versions. Disti
 For bug reports, provide a small command, expected behavior, observed behavior and the relevant output of `kimodo-mlx diagnose`. Remove personal paths and credentials. Do not attach checkpoints, tokenizers, model caches or third-party assets.
 
 Run `python scripts/check_media.py` to validate the 10 skeleton GIFs without a GPU or weights. This checks GIF dimensions, frame timing, loop mode and file hashes against the manifest. The motion check above covers the decoded arrays before rendering.
+
+## AI-assisted development
+
+The Qwen port and evaluation used AI-assisted development. Disclose assistance, review generated changes, credit the original authors and verify results on the relevant hardware. Publication remains a human decision.

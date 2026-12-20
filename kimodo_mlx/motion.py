@@ -19,15 +19,30 @@ def silu(x):
 
 
 class MotionModel:
-    def __init__(self, base, name, precision="fp32"):
+    def __init__(self, base, name, precision="fp32", *, bits=None, group_size=64):
+        if bits not in (None, 4, 8) or group_size not in (32, 64, 128):
+            raise ValueError("Expected 4/8 bits and groups of 32/64/128")
         ensure(base, [name])
         self.dim = inspect(base, name)["dim"]
         folder = path(base, name)
         self.stats = stats(folder, self.dim)
         self.dtype = PRECISION[precision]
-        self.tensors = {
-            k: v.astype(self.dtype) for k, v in mx.load(str(folder / "model.safetensors")).items()
-        }
+        file = folder / "model.safetensors"
+        self.bits = bits
+        if bits or precision != "fp32":
+            from .streaming import as_mlx, packed_index
+
+            # Pack each matrix before reading the next to bound conversion memory.
+            self.tensors = {}
+            with file.open("rb", buffering=0) as source:
+                for key, span in packed_index(file).items():
+                    w = as_mlx(span.read(source)).astype(self.dtype)
+                    if bits and ".seqTransEncoder.layers." in key and w.ndim == 2:
+                        w = mx.quantize(w, group_size=group_size, bits=bits)
+                    mx.eval(w)
+                    self.tensors[key] = w
+        else:
+            self.tensors = {k: v.astype(self.dtype) for k, v in mx.load(str(file)).items()}
         self.pe = sinusoidal_encoding(1000, HIDDEN).astype(self.dtype)
         self.root_stats = [
             mx.array(v) for group in ("global_root", "local_root") for v in self.stats[group]
@@ -91,6 +106,9 @@ class MotionModel:
         tokens = tokens + self.pe[: tokens.shape[1]]
         for layer in range(LAYERS):
             tokens = encoder_layer(tokens, self.tensors, prefix + f"seqTransEncoder.layers.{layer}.", HEADS)
+            # Bound temporary matrix buffers during quantized diffusion.
+            if self.bits and layer % 4 == 3:
+                mx.eval(tokens)
             if trace is not None and layer == 0 and prefix == "root_model.":
                 trace.setdefault("layer0", tokens)
         motion_tokens = tokens[:, TEXT_TOKENS + 2 :, :]

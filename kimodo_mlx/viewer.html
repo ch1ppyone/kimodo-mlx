@@ -71,6 +71,12 @@ header,footer{gap:12px;flex-wrap:wrap;padding:12px 16px}
 .readout{margin:auto}.transport{gap:1px}#play{height:40px;width:40px}
 }
 @media(max-width:380px){.key{display:grid;gap:4px;bottom:18px}.transport button{padding:5px}.actions button{font-size:12px;padding:6px}.actions select{font-size:12px}}
+#numbers{margin-top:5px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.compare .switch{flex-wrap:wrap}
+.compare .switch button{padding-inline:9px;font-size:13px}
+.compare .info{max-width:min(65%,620px)}
+@media(max-width:1060px){.compare header{flex-wrap:wrap;gap:8px}.compare .switch{order:3;flex:0 0 100%}.compare .info{max-width:92%}.compare .switch button{flex:1;font-size:12px;padding:4px}}
+@media(max-width:600px){.compare .switch button{flex-basis:30%}.compare #numbers{font-size:11px}}
 </style>
 <header>
   <div class="brand"><svg viewBox="0 0 32 32" stroke-width="4"><path d="M5 6v20M26 5 13 16l13 11"/><circle cx="13" cy="16" r="2" fill="currentColor"/><circle cx="26" cy="5" r="3" fill="#df644d" stroke="none"/></svg>Kimodo <span>MLX</span></div>
@@ -81,7 +87,7 @@ header,footer{gap:12px;flex-wrap:wrap;padding:12px 16px}
   </div>
 </header>
 <main>
-  <div class="info"><div class="meta">SOMA 30 &nbsp; / &nbsp; 30 Hz &nbsp; / &nbsp; <span id="length"></span></div><select id="take" aria-label="Motion"></select></div>
+  <div class="info"><div class="meta">SOMA 30 &nbsp; / &nbsp; 30 Hz &nbsp; / &nbsp; <span id="length"></span></div><select id="take" aria-label="Motion"></select><div id="numbers"></div></div>
   <div class="tools" role="group" aria-label="Camera"><button id="orbit">Orbit</button><button id="front">Front</button><button id="side">Side</button><button id="reset" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M5 9a8 8 0 1 1 0 7"/></svg></button></div>
   <canvas id="stage" tabindex="0" aria-label="3D motion. Drag to rotate, scroll to zoom, press Space to play and arrow keys to step."></canvas>
   <div class="key"><span>Left</span><span>Right</span></div>
@@ -121,8 +127,37 @@ function draw() {
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
-  const index=Math.floor(position), pose=current.xyz[index], root=pose[0];
-  const mobile=w<=800, scale=zoom*Math.min((h-(mobile?116:36))/(extent+.35),w/2.5);
+  const index=Math.floor(position);
+  const items=current.measurement&&w>=940&&h>425?clips.filter(t=>t.label===current.label):[current];
+  const wide=items.length>1;
+  const cell=w/items.length;
+  items.forEach((take,i)=>{
+    ctx.save();ctx.translate(i*cell,0);
+    ctx.beginPath();ctx.rect(0,0,cell,h);ctx.clip();
+    if(wide){
+      ctx.fillStyle=take===current?"#795ac410":"#ffffff00";ctx.fillRect(0,0,cell,h);
+      ctx.translate(0,112);
+      ctx.textAlign="center";ctx.fillStyle="#302644";ctx.font="600 15px system-ui";
+      ctx.fillText(take.model,cell/2,24,cell-10);
+      ctx.font="13px system-ui";ctx.fillStyle="#6951d8";
+      ctx.fillText(stats(take),cell/2,46);
+      ctx.fillText((take.measurement.footprint/2**30).toFixed(2)+" GiB footprint",cell/2,65);
+      ctx.translate(0,70);
+    }
+    paint(ctx,take,index,cell,wide?h-215:h,wide);
+    ctx.restore();
+  });
+  $("clock").textContent=(index/30).toFixed(2)+" s";
+  $("frame").textContent=(index+1)+" / "+current.xyz.length;
+  $("scrub").value=index;
+}
+function stats(take){
+  const m=take.measurement;
+  return m?(m.rss/2**30).toFixed(2)+" GiB RSS · "+m.seconds.toFixed(2)+" s":"";
+}
+function paint(ctx,current,index,w,h,compare=false){
+  const pose=current.xyz[index], root=pose[0];
+  const mobile=w<=800, scale=zoom*Math.min((h-(compare?16:mobile?116:36))/(extent+.35),w/(compare?1.76:2.5));
   const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch);
   function project([x,y,z]){
     x-=root[0];z-=root[2];y-=extent*.5;
@@ -179,9 +214,6 @@ function draw() {
     if(i!==6)parts.push([p[2]+.02,()=>sphere(p,p[3]*(fine?.014:i===0?.046:.033),ink)]);
   }
   parts.sort((a,b)=>a[0]-b[0]).forEach(part=>part[1]());
-  $("clock").textContent=(index/30).toFixed(2)+" s";
-  $("frame").textContent=(index+1)+" / "+current.xyz.length;
-  $("scrub").value=index;
 }
 function setPlaying(value){
   playing=value;previous=performance.now();
@@ -191,7 +223,10 @@ function setPlaying(value){
 function activate(clip,keepTime=false){
   position=keepTime?Math.floor(position/current.xyz.length*clip.xyz.length):0;
   current=clip;
-  extent=Math.max(1.7,...clip.xyz.map(frame=>Math.max(...frame.map(j=>j[1]))))+.1;
+  document.body.classList.toggle("compare",!!clip.measurement);
+  $("numbers").textContent=clip.measurement?"M4 Max · "+stats(clip)+" · diffusion":"";
+  const group=clip.measurement?clips.filter(t=>t.label===clip.label):[clip];
+  extent=Math.max(1.7,...group.flatMap(t=>t.xyz.map(frame=>Math.max(...frame.map(j=>j[1])))))+.1;
   $("take").value=clip.label;
   $("take").title=clip.label;
   $("length").textContent=(clip.xyz.length/30).toFixed(2)+" s";

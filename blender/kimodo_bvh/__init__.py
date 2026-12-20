@@ -3,10 +3,12 @@
 
 import json
 import math
+import subprocess
+import tempfile
 from pathlib import Path
 
 import bpy
-from bpy.props import BoolProperty, EnumProperty, StringProperty
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
 from . import overlay
@@ -134,6 +136,162 @@ class KIMODO_OT_import_bvh(bpy.types.Operator, ImportHelper):
         return {"FINISHED"}
 
 
+class KIMODO_OT_generate(bpy.types.Operator):
+    bl_idname = "kimodo.generate"
+    bl_label = "Generate local motion"
+    bl_description = "Use an installed Kimodo MLX CLI and verified local weights, then import the take"
+    bl_options = {"UNDO"}  # noqa: RUF012
+
+    executable: StringProperty(name="Kimodo MLX", subtype="FILE_PATH", options={"SKIP_SAVE"})
+    models: StringProperty(name="Models", subtype="DIR_PATH", options={"SKIP_SAVE"})
+    prompt: StringProperty(name="Motion", default="A person walks forward naturally.")
+    model: EnumProperty(
+        name="Checkpoint", items=[("soma-rp-v1.2", "SOMA RP", ""), ("soma-rp-ardyrep-v1.2", "ArdyRep", "")]
+    )
+    family: EnumProperty(
+        name="Text encoder", items=[("llama", "Llama 3", ""), ("qwen", "Qwen 3 + Ubaada", "")]
+    )
+    encoder: EnumProperty(
+        name="Text precision", items=[(v, v.upper(), "") for v in ("bf16", "fp32", "fp16", "int8", "int4")]
+    )
+    stream: BoolProperty(name="Stream encoder weights")
+    precision: EnumProperty(
+        name="Motion arithmetic", items=[(v, v.upper(), "") for v in ("fp32", "bf16", "fp16")]
+    )
+    adapter_bits: EnumProperty(
+        name="Qwen projector",
+        items=[("0", "FP32", ""), ("8", "INT8 (experimental)", ""), ("4", "INT4 (experimental)", "")],
+    )
+    motion_bits: EnumProperty(
+        name="Motion weights",
+        items=[("0", "Original", ""), ("8", "INT8 (experimental)", ""), ("4", "INT4 (experimental)", "")],
+    )
+    duration: FloatProperty(name="Seconds", default=3, min=0.07, max=10)
+    steps: IntProperty(name="Steps", default=30, min=1, max=1000)
+    seed: IntProperty(name="Seed", default=42, min=0)
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode == "OBJECT"
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=480)
+
+    def draw(self, context):
+        for name in (
+            "executable",
+            "models",
+            "prompt",
+            "model",
+            "family",
+            "encoder",
+            "adapter_bits",
+            "stream",
+            "precision",
+            "motion_bits",
+            "duration",
+            "steps",
+            "seed",
+        ):
+            if name != "adapter_bits" or self.family == "qwen":
+                self.layout.prop(self, name)
+        if self.family == "llama" and self.encoder == "fp16":
+            self.layout.label(text="FP16 text requires Qwen", icon="ERROR")
+
+    def execute(self, context):
+        cli = Path(bpy.path.abspath(self.executable))
+        models = Path(bpy.path.abspath(self.models))
+        if (
+            not cli.is_absolute()
+            or cli.name != "kimodo-mlx"
+            or not cli.is_file()
+            or not models.is_absolute()
+            or not models.is_dir()
+        ):
+            self.report({"ERROR"}, "Select the installed kimodo-mlx executable and local models folder")
+            return {"CANCELLED"}
+        self.temp = tempfile.TemporaryDirectory()
+        self.output = Path(self.temp.name) / "motion.bvh"
+        args = [
+            str(cli),
+            "generate",
+            "--models-dir",
+            str(models),
+            "--model",
+            self.model,
+            "--prompt=" + self.prompt,
+            "--text-encoder",
+            self.family,
+            "--encoder",
+            self.encoder,
+            "--duration",
+            str(self.duration),
+            "--seed",
+            str(self.seed),
+            "--steps",
+            str(self.steps),
+            "--precision",
+            self.precision,
+            "--contacts",
+            "--output",
+            str(self.output),
+        ]
+        if self.stream:
+            args.append("--stream-encoder")
+        if self.family == "qwen" and self.adapter_bits != "0":
+            args.extend(["--adapter-bits", self.adapter_bits])
+        if self.motion_bits != "0":
+            args.extend(["--motion-bits", self.motion_bits])
+        self.timer = None
+        self.job = None
+        try:
+            self.log = self.output.with_suffix(".log")
+            with self.log.open("wb") as stream:
+                self.job = subprocess.Popen(
+                    args, cwd=self.temp.name, stdout=stream, stderr=subprocess.STDOUT
+                )
+        except OSError as error:
+            self.temp.cleanup()
+            self.report({"ERROR"}, str(error))
+            return {"CANCELLED"}
+        if bpy.app.background:
+            self.job.wait()
+            return self.finish(context)
+        self.timer = context.window_manager.event_timer_add(0.25, window=context.window)
+        context.window_manager.modal_handler_add(self)
+        context.workspace.status_text_set("Kimodo MLX generating motion · Esc to cancel")
+        return {"RUNNING_MODAL"}
+
+    def modal(self, context, event):
+        if event.type == "ESC":
+            self.cancel(context)
+            return {"CANCELLED"}
+        if event.type == "TIMER" and self.job.poll() is not None:
+            return self.finish(context)
+        return {"PASS_THROUGH"}
+
+    def finish(self, context):
+        try:
+            if self.job.returncode:
+                raise RuntimeError(self.log.read_text(errors="replace")[-512:] or "Kimodo MLX failed")
+            return bpy.ops.kimodo.import_bvh(filepath=str(self.output), timing="MATCH", foot_lock=False)
+        except (RuntimeError, OSError) as error:
+            self.report({"ERROR"}, str(error))
+            return {"CANCELLED"}
+        finally:
+            self.cancel(context)
+
+    def cancel(self, context):
+        if self.timer:
+            context.window_manager.event_timer_remove(self.timer)
+            context.workspace.status_text_set(None)
+            self.timer = None
+        if self.job.poll() is None:
+            self.job.terminate()
+            self.job.wait()
+        self.temp.cleanup()
+
+
 class KIMODO_OT_check(bpy.types.Operator):
     bl_idname = "kimodo.check_feet"
     bl_label = "Measure in scene"
@@ -201,6 +359,7 @@ class KIMODO_PT_motion(bpy.types.Panel):
         action = ui.row()
         action.scale_y = 1.35
         action.operator("kimodo.import_bvh", icon="IMPORT")
+        ui.operator("kimodo.generate", icon="PLAY")
         arm, report = active_take(context)
         if not arm:
             ui.label(text="SOMA77   ·   30 Hz   ·   0.01 scale", icon="INFO")
@@ -279,7 +438,7 @@ def menu(self, context):
     self.layout.operator("kimodo.import_bvh", text="Kimodo Motion (.bvh)")
 
 
-CLASSES = (KIMODO_OT_import_bvh, KIMODO_OT_check, KIMODO_OT_peak, KIMODO_PT_motion)
+CLASSES = (KIMODO_OT_import_bvh, KIMODO_OT_generate, KIMODO_OT_check, KIMODO_OT_peak, KIMODO_PT_motion)
 
 
 _handler = None

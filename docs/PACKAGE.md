@@ -8,6 +8,10 @@ Generate 3D human motion from English prompts on Apple Silicon. Both NVIDIA Kimo
 
 ## First clip
 
+### Qwen alternative in 0.2.0
+
+Install this build on Apple Silicon and run `kimodo-mlx demo --text-encoder qwen --download`. Subsequent calls can omit `--download`. Add `--encoder-bits 8` or `--encoder-bits 4` to pack the text model in memory. Motion quantization via `--motion-bits 4` or `8` remains experimental. [Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [adapter](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). This project supplies the native MLX implementation and integration. Qwen and the adapter carry Apache-2.0 declarations. Review the bundled ATTRIBUTION.md. The default instructions below use Llama.
+
 Use native macOS on Apple Silicon with Metal and Python 3.12 or 3.13. Install the package in a fresh virtual environment. Review the [upstream terms](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.1.2/ATTRIBUTION.md) before downloading the checkpoints and text encoder. These assets take about 17.5 GB and ship separately.
 
 ~~~sh

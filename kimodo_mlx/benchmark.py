@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 from time import perf_counter
 
-from .cli import diagnose
+from .cli import diagnose, model_options
 from .reporting import save_measurement
 from .sanitize import sanitize_text
 
@@ -40,14 +40,15 @@ def benchmark(a):
     start = perf_counter()
     from .pipeline import Pipeline
 
-    pipe = Pipeline(a.model, a.models_dir, a.precision, a.encoder, stream_encoder=a.stream_encoder)
+    pipe = Pipeline(a.model, a.models_dir, a.precision, a.encoder, **model_options(a))
+    pipe.warmup()
     rows = []
     report = {
         "device": diagnose(),
         "model": a.model,
         "precision": a.precision,
         "encoder": a.encoder,
-        "stream_encoder": a.stream_encoder,
+        **model_options(a),
         "load": pipe.load,
         "setup_s": perf_counter() - start,
         "rows": rows,

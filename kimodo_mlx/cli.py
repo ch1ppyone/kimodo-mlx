@@ -45,12 +45,12 @@ def parser():
     def task(name, models=True):
         a = sub.add_parser(name)
         a.add_argument("--models-dir", type=Path, default=Path("models"))
-        if name in ("demo", "generate", "benchmark", "download", "convert"):
+        if name in ("demo", "generate", "animate", "benchmark", "download", "convert"):
             a.add_argument("--text-encoder", choices=("llama", "qwen"), default="llama")
-        if name in ("demo", "generate", "benchmark"):
+        if name in ("demo", "generate", "animate", "benchmark"):
             group = a.add_mutually_exclusive_group()
             variants = ["bf16", "fp32", "fp16", "int8", "int4"]
-            if name != "demo":
+            if name not in ("demo", "animate"):
                 variants.append("none")
             group.add_argument(
                 "--encoder",
@@ -114,13 +114,27 @@ def parser():
     a.add_argument("input", type=Path)
     a.add_argument("--output", type=Path, required=True)
     a.add_argument("--title", default="SOMA 77")
-    for cmd in ("generate", "benchmark"):
+    for cmd in ("generate", "animate", "benchmark"):
         a = task(cmd)
         a.add_argument("--steps", type=int, default=50)
         a.add_argument("--seed", type=int, default=42)
         a.add_argument("--correct", action="store_true")
         a.add_argument("--output", type=Path, required=True)
-        if cmd == "generate":
+        if cmd == "animate":
+            a.add_argument(
+                "--character", type=Path, required=True, help="Skinned GLB or Mixamo FBX With Skin"
+            )
+            g = a.add_mutually_exclusive_group(required=True)
+            g.add_argument("--prompt", help="One English motion description")
+            g.add_argument("--clip", type=Path, help="Reuse a Kimodo MLX SOMA77 NPZ without inference")
+            a.add_argument("--duration", type=float, default=5)
+            a.add_argument("--heading", type=float, default=0, help="radians")
+            a.add_argument("--constraints", type=Path)
+            a.add_argument("--bone-map", type=Path, help="JSON from SOMA roles to exact joint names")
+            a.add_argument("--blender", type=Path, help="Trusted Blender executable for FBX conversion")
+            a.add_argument("--foot-lock", action="store_true", help="Stabilize feet on the target rig")
+            a.add_argument("--name", default="Kimodo", help="Unique name of the new animation")
+        elif cmd == "generate":
             g = a.add_mutually_exclusive_group(required=True)
             g.add_argument("--prompt", action="append")
             g.add_argument("--prompts", type=Path, help="one prompt per line")
@@ -147,13 +161,103 @@ def model_options(a):
     }
 
 
+def _animate(a):
+    import subprocess
+    from tempfile import TemporaryDirectory
+
+    import numpy as np
+
+    from .retarget import Retarget
+    from .skeleton import Soma
+
+    if a.prompt is not None and not a.prompt.strip():
+        raise ValueError("Provide a nonempty prompt")
+    if a.clip and (
+        a.clip.suffix.lower() != ".npz"
+        or a.correct
+        or a.constraints
+        or a.heading
+        or a.duration != 5
+        or a.seed != 42
+        or a.steps != 50
+        or a.model != MODELS[0]
+        or a.precision != "fp32"
+        or a.text_encoder != "llama"
+        or a.encoder not in (None, "bf16")
+        or a.stream_encoder
+        or a.motion_bits
+    ):
+        raise ValueError("--clip requires a Kimodo MLX NPZ without generation options")
+    if not a.name.strip():
+        raise ValueError("Provide an animation name")
+    mapping = json.loads(a.bone_map.read_text()) if a.bone_map else None
+    if a.output.suffix.lower() != ".glb" or a.output.exists() or a.output.is_symlink():
+        raise ValueError("Choose a new .glb output path")
+    rig = Soma(a.models_dir).full
+    if a.character.suffix.lower() == ".fbx":
+        if not a.blender or not a.blender.is_file():
+            raise ValueError("For FBX With Skin, supply --blender /path/to/blender or convert to GLB")
+        with TemporaryDirectory() as folder:
+            glb = Path(folder) / "character.glb"
+            status = subprocess.run(
+                [
+                    str(a.blender.resolve()),
+                    "--background",
+                    "--factory-startup",
+                    "--disable-autoexec",
+                    "--python-exit-code",
+                    "1",
+                    "--python",
+                    str(Path(__file__).with_name("mixamo.py")),
+                    "--",
+                    str(a.character.resolve(strict=True)),
+                    str(glb),
+                ],
+                check=False,
+                stdout=sys.stderr,
+            )
+            if status.returncode or not glb.exists():
+                raise ValueError("Blender conversion failed. Use a Mixamo FBX With Skin.")
+            target = Retarget(glb, rig, bone_map=mapping)
+    else:
+        target = Retarget(a.character, rig, bone_map=mapping)
+    if a.clip:
+        from zipfile import is_zipfile
+
+        if not is_zipfile(a.clip):
+            raise ValueError("Expected a Kimodo MLX NPZ archive")
+        with np.load(a.clip, allow_pickle=False) as clip:
+            result = target.bake(clip, a.output, name=a.name, foot_lock=a.foot_lock)
+    else:
+        from .pipeline import Pipeline
+
+        constraints = json.loads(a.constraints.read_text()) if a.constraints else []
+        pipe = Pipeline(a.model, a.models_dir, a.precision, a.encoder, **model_options(a))
+        clip = pipe.generate(
+            a.prompt,
+            duration=a.duration,
+            steps=a.steps,
+            seed=a.seed,
+            heading=a.heading,
+            constraints=constraints,
+            correct=a.correct,
+        )
+        result = target.bake(clip, a.output, name=a.name, foot_lock=a.foot_lock)
+        result["generation"] = pipe.last
+    print(
+        json.dumps(
+            {"output": str(a.output), "animation": a.name, "foot_lock": a.foot_lock, **result}, indent=2
+        )
+    )
+
+
 def run(a):
     if a.command == "diagnose":
         d = diagnose()
         print(json.dumps(d, indent=2))
         return 0 if d["metal"] else 1
     base = a.models_dir
-    if a.command in ("demo", "generate", "benchmark"):
+    if a.command in ("demo", "generate", "animate", "benchmark"):
         if getattr(a, "unconditional", False) and (
             a.text_encoder == "qwen" or a.encoder_bits or a.adapter_bits
         ):
@@ -219,6 +323,8 @@ def run(a):
         return
     if a.stream_encoder and (a.encoder == "none" or getattr(a, "unconditional", False)):
         raise ValueError("--stream-encoder requires text generation")
+    if a.command == "animate":
+        return _animate(a)
     if a.command == "benchmark":
         from .benchmark import benchmark
 

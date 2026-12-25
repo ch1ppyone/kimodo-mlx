@@ -1,0 +1,7282 @@
+[
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -10.20499953530738,
+    "max_mesh_cm": -0.20508576646456333,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.4228319617236593e-05,
+    "max_mesh_cm": 0.5655910680442133,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552640238777,
+      0.09959375858306885
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -8.01906847856948,
+    "max_mesh_cm": -0.2250088518113813,
+    "below_1cm": 109,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.441458413215969e-05,
+    "max_mesh_cm": 1.634242003945019e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323842199636,
+      0.1051558256149292
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -8.446368961557837,
+    "max_mesh_cm": -0.3756855520979485,
+    "below_1cm": 84,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.7581080885852316e-05,
+    "max_mesh_cm": 7.665273160710839,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851928065530956,
+      0.2807786762714386
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -1.2294843000919542,
+    "max_mesh_cm": -0.27372125998148533,
+    "below_1cm": 37,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.10036913475642e-05,
+    "max_mesh_cm": 2.587683489707615e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.014830960892140865,
+      0.008137226104736328
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -12.209120779261085,
+    "max_mesh_cm": -0.015061735138388599,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -4.508994528862331e-05,
+    "max_mesh_cm": 2.0786952088027277,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11493965983390808
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -5.22801765702674,
+    "max_mesh_cm": -0.2758284238726816,
+    "below_1cm": 85,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.2581118958319166e-05,
+    "max_mesh_cm": 1.3210847882305643e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.3021755814552307
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -10.654148100838157,
+    "max_mesh_cm": 0.04732765726735977,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.83261389455447e-05,
+    "max_mesh_cm": 3.0430149147658625,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777845612261444,
+      0.13325172662734985
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -11.128969876989814,
+    "max_mesh_cm": 0.13910418845703987,
+    "below_1cm": 112,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.9443726035083273e-05,
+    "max_mesh_cm": 0.13939252592614082,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924056558855227,
+      0.1075713038444519
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -10.661377399191352,
+    "max_mesh_cm": -0.5329599743337354,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.391407439323757e-05,
+    "max_mesh_cm": 0.18024703957131294,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.57424370732042,
+      0.08830749988555908
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -1.3596370955557546,
+    "max_mesh_cm": -0.8216954907030782,
+    "below_1cm": 93,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.6742890568698385e-05,
+    "max_mesh_cm": 2.075456073669102e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388668078696,
+      0.005870521068572998
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -12.40739712022254,
+    "max_mesh_cm": -0.7118911156059227,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 0.8663568506388941,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470513761044,
+      0.13691875338554382
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -7.9536382248253545,
+    "max_mesh_cm": -0.8043361967057905,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 1.861251881507542e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.0959939956665039
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -8.67999011181304,
+    "max_mesh_cm": -0.5472169397027216,
+    "below_1cm": 94,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.6649758311236837e-05,
+    "max_mesh_cm": 0.7668506214766779,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.1498143970966339
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -8.699036030992957,
+    "max_mesh_cm": -0.9912432310731134,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 3.68664412775388e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591729521751,
+      0.10871177911758423
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -12.357502072081061,
+    "max_mesh_cm": -0.3885784325749597,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.614924857231472e-05,
+    "max_mesh_cm": 2.305905134454278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.16909506916999817
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.972531869039031,
+    "max_mesh_cm": -1.2558292736859045,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -3.5031661482776144e-05,
+    "max_mesh_cm": 1.674987366584446e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.22899717092514038
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -12.37685719035575,
+    "max_mesh_cm": -1.2712724646181783,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -4.0247067900622824e-05,
+    "max_mesh_cm": 2.433938891664056,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858132733963,
+      0.12719738483428955
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -11.569486199840995,
+    "max_mesh_cm": -0.2380655984953961,
+    "below_1cm": 111,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 0.4709225008635798,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.10511690378189087
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -11.874442188963386,
+    "max_mesh_cm": -0.4240941395611486,
+    "below_1cm": 116,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -4.3599829169238546e-05,
+    "max_mesh_cm": 0.20328870512535957,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.10972219705581665
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.0379532267899236,
+    "max_mesh_cm": -1.1801367764920911,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "01_hero",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2872,
+    "min_mesh_cm": -2.3669526072467306e-05,
+    "max_mesh_cm": 2.9602125195538065e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491443052888,
+      0.00964808464050293
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -11.215792872831187,
+    "max_mesh_cm": -0.2395139978080607,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.7098581156792534e-05,
+    "max_mesh_cm": 0.5655971384793901,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552399724722,
+      0.10935741662979126
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -8.375352897569499,
+    "max_mesh_cm": -0.23254151165481574,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.374581988817681e-05,
+    "max_mesh_cm": 1.7674751617846596e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323951339,
+      0.10566061735153198
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -9.232412555143199,
+    "max_mesh_cm": -0.39206640504296786,
+    "below_1cm": 89,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.9706284365715874e-05,
+    "max_mesh_cm": 7.665271780565419,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.04585192783270031,
+      0.287919282913208
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -1.2697300844639159,
+    "max_mesh_cm": -0.29285084165628916,
+    "below_1cm": 39,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -3.3757537565293205e-05,
+    "max_mesh_cm": 2.7570053973136055e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.008327960968017578
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -13.332796373292766,
+    "max_mesh_cm": -0.017444664267785015,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -3.901951011187066e-05,
+    "max_mesh_cm": 2.078710219934621,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11297118663787842
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -5.228017547056041,
+    "max_mesh_cm": -0.30356282077725893,
+    "below_1cm": 86,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -3.1900713182153595e-05,
+    "max_mesh_cm": 1.604493711226951e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30328628420829773
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -11.808973082229457,
+    "max_mesh_cm": 0.03667881537232631,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -4.567846652037133e-05,
+    "max_mesh_cm": 3.043023965433278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777843232732266,
+      0.14413857460021973
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -12.3935955547541,
+    "max_mesh_cm": 0.12047831259671682,
+    "below_1cm": 114,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.7471110186638725e-05,
+    "max_mesh_cm": 0.13939859636131757,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924057753531088,
+      0.11990350484848022
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -11.941820659562907,
+    "max_mesh_cm": -0.5881178163736678,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.180242679193654,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.5742437075532507,
+      0.09971600770950317
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -1.411331162676177,
+    "max_mesh_cm": -0.8617736370116091,
+    "below_1cm": 100,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -3.166206177240838e-05,
+    "max_mesh_cm": 2.3192837872443306e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388591681141,
+      0.005986690521240234
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -13.547675588056407,
+    "max_mesh_cm": -0.750796680226884,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -3.603927787310113e-05,
+    "max_mesh_cm": 0.8663659013063096,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354472897946835,
+      0.14793238043785095
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -8.555309750959239,
+    "max_mesh_cm": -0.8770459302514411,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 1.6859844365058052e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.10128358006477356
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -9.289853551313243,
+    "max_mesh_cm": -0.5845665902644015,
+    "below_1cm": 102,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.6167258582177055e-05,
+    "max_mesh_cm": 0.7668507314473771,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.15494108200073242
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -9.527202227041087,
+    "max_mesh_cm": -1.096228879764638,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 3.697641197675239e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686592288315296,
+      0.11598634719848633
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -13.664613940641246,
+    "max_mesh_cm": -0.43507218070324427,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -3.3059045634331596e-05,
+    "max_mesh_cm": 2.3059052444249772,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.18072757124900818
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -4.250379555746875,
+    "max_mesh_cm": -1.3087387167662001,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -3.548048432833184e-05,
+    "max_mesh_cm": 1.611478630536567e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.2311423122882843
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -13.737088718339763,
+    "max_mesh_cm": -1.3563892775028563,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -4.460744555956353e-05,
+    "max_mesh_cm": 2.4339360214025163,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858125749044,
+      0.13497579097747803
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -12.683712222501597,
+    "max_mesh_cm": -0.26264679327603346,
+    "below_1cm": 114,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.635352309710015e-05,
+    "max_mesh_cm": 0.47090845473114484,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.11605942249298096
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -13.172053077146373,
+    "max_mesh_cm": -0.4826056741922713,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.20327987439934248,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.12099564075469971
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.128165119215808,
+    "max_mesh_cm": -1.2289249309151984,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "03_knight",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3532,
+    "min_mesh_cm": -2.2814497313561333e-05,
+    "max_mesh_cm": 3.1947270073828804e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.01010143756866455
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -10.20499953530738,
+    "max_mesh_cm": -0.20508576646456333,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.4228319617236593e-05,
+    "max_mesh_cm": 0.5655910680442133,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552640238777,
+      0.09959375858306885
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -8.01906847856948,
+    "max_mesh_cm": -0.2250088518113813,
+    "below_1cm": 109,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.441458413215969e-05,
+    "max_mesh_cm": 1.634242003945019e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323842199636,
+      0.1051558256149292
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -8.446368961557837,
+    "max_mesh_cm": -0.3756855520979485,
+    "below_1cm": 84,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.7581080885852316e-05,
+    "max_mesh_cm": 7.665273160710839,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851928065530956,
+      0.2807786762714386
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -1.2294843000919542,
+    "max_mesh_cm": -0.27372125998148533,
+    "below_1cm": 37,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -3.10036913475642e-05,
+    "max_mesh_cm": 2.587683489707615e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.014830960892140865,
+      0.008137226104736328
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -12.209120779261085,
+    "max_mesh_cm": -0.015061735138388599,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -4.508994528862331e-05,
+    "max_mesh_cm": 2.0786952088027277,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11493965983390808
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -23.89748880170295,
+    "max_mesh_cm": -0.2758284238726816,
+    "below_1cm": 87,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -20.102532594427558,
+    "max_mesh_cm": 1.3210847882305643e-05,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.3021755814552307
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -10.654148100838157,
+    "max_mesh_cm": 0.04732765726735977,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.83261389455447e-05,
+    "max_mesh_cm": 3.0430149147658625,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777845612261444,
+      0.13325172662734985
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -11.128969876989814,
+    "max_mesh_cm": 0.13910418845703987,
+    "below_1cm": 112,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.9443726035083273e-05,
+    "max_mesh_cm": 0.13939252592614082,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924056558855227,
+      0.1075713038444519
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -10.661377399191352,
+    "max_mesh_cm": -0.5329599743337354,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -3.391407439323757e-05,
+    "max_mesh_cm": 0.18024703957131294,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.57424370732042,
+      0.08830749988555908
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -1.3596370955557546,
+    "max_mesh_cm": -0.8216954907030782,
+    "below_1cm": 93,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.6742890568698385e-05,
+    "max_mesh_cm": 2.075456073669102e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388668078696,
+      0.005870521068572998
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -12.40739712022254,
+    "max_mesh_cm": -0.7118911156059227,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 0.8663568506388941,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470513761044,
+      0.13691875338554382
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -7.9536382248253545,
+    "max_mesh_cm": -0.8043361967057905,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 1.861251881507542e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.0959939956665039
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -8.67999011181304,
+    "max_mesh_cm": -0.5472169397027216,
+    "below_1cm": 94,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.6649758311236837e-05,
+    "max_mesh_cm": 0.7668506214766779,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.1498143970966339
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -8.699036030992957,
+    "max_mesh_cm": -0.9912432310731134,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 3.68664412775388e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591729521751,
+      0.10871177911758423
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -12.357502072081061,
+    "max_mesh_cm": -0.3885784325749597,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -3.614924857231472e-05,
+    "max_mesh_cm": 2.305905134454278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.16909506916999817
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -21.583606689199897,
+    "max_mesh_cm": -1.2558292736859045,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -19.173176973089667,
+    "max_mesh_cm": 1.674987366584446e-05,
+    "below_1cm": 76,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.22899717092514038
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -12.37685719035575,
+    "max_mesh_cm": -1.2712724646181783,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -4.0247067900622824e-05,
+    "max_mesh_cm": 2.433938891664056,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858132733963,
+      0.12719738483428955
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -11.569486199840995,
+    "max_mesh_cm": -0.2380655984953961,
+    "below_1cm": 111,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 0.4709225008635798,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.10511690378189087
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -11.874442188963386,
+    "max_mesh_cm": -0.4240941395611486,
+    "below_1cm": 116,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -4.3599829169238546e-05,
+    "max_mesh_cm": 0.20328870512535957,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.10972219705581665
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.0379532267899236,
+    "max_mesh_cm": -1.1801367764920911,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "05_wizard",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3628,
+    "min_mesh_cm": -2.3669526072467306e-05,
+    "max_mesh_cm": 2.9602125195538065e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491443052888,
+      0.00964808464050293
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -11.215792872831187,
+    "max_mesh_cm": -0.2395139978080607,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.7098581156792534e-05,
+    "max_mesh_cm": 0.5655971384793901,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552399724722,
+      0.10935741662979126
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -8.375352897569499,
+    "max_mesh_cm": -0.23254151165481574,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.374581988817681e-05,
+    "max_mesh_cm": 1.7674751617846596e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323951339,
+      0.10566061735153198
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -9.232412555143199,
+    "max_mesh_cm": -0.39206640504296786,
+    "below_1cm": 89,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.9706284365715874e-05,
+    "max_mesh_cm": 7.665271780565419,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.04585192783270031,
+      0.287919282913208
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -1.2697300844639159,
+    "max_mesh_cm": -0.29285084165628916,
+    "below_1cm": 39,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -3.3757537565293205e-05,
+    "max_mesh_cm": 2.7570053973136055e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.008327960968017578
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -13.332796373292766,
+    "max_mesh_cm": -0.017444664267785015,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -3.901951011187066e-05,
+    "max_mesh_cm": 2.078710219934621,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11297118663787842
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -5.228017547056041,
+    "max_mesh_cm": -0.30356282077725893,
+    "below_1cm": 86,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -3.1900713182153595e-05,
+    "max_mesh_cm": 1.604493711226951e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30328628420829773
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -11.808973082229457,
+    "max_mesh_cm": 0.03667881537232631,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -4.567846652037133e-05,
+    "max_mesh_cm": 3.043023965433278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777843232732266,
+      0.14413857460021973
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -12.3935955547541,
+    "max_mesh_cm": 0.12047831259671682,
+    "below_1cm": 114,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.7471110186638725e-05,
+    "max_mesh_cm": 0.13939859636131757,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924057753531088,
+      0.11990350484848022
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -11.941820659562907,
+    "max_mesh_cm": -0.5881178163736678,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.180242679193654,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.5742437075532507,
+      0.09971600770950317
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -1.411331162676177,
+    "max_mesh_cm": -0.8617736370116091,
+    "below_1cm": 100,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -3.166206177240838e-05,
+    "max_mesh_cm": 2.3192837872443306e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388591681141,
+      0.005986690521240234
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -13.547675588056407,
+    "max_mesh_cm": -0.750796680226884,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -3.603927787310113e-05,
+    "max_mesh_cm": 0.8663659013063096,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354472897946835,
+      0.14793238043785095
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -8.555309750959239,
+    "max_mesh_cm": -0.8770459302514411,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 1.6859844365058052e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.10128358006477356
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -9.289853551313243,
+    "max_mesh_cm": -0.5845665902644015,
+    "below_1cm": 102,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.6167258582177055e-05,
+    "max_mesh_cm": 0.7668507314473771,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.15494108200073242
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -9.527202227041087,
+    "max_mesh_cm": -1.096228879764638,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 3.697641197675239e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686592288315296,
+      0.11598634719848633
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -13.664613940641246,
+    "max_mesh_cm": -0.43507218070324427,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -3.3059045634331596e-05,
+    "max_mesh_cm": 2.3059052444249772,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.18072757124900818
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -4.250379555746875,
+    "max_mesh_cm": -1.3087387167662001,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -3.548048432833184e-05,
+    "max_mesh_cm": 1.611478630536567e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.2311423122882843
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -13.737088718339763,
+    "max_mesh_cm": -1.3563892775028563,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -4.460744555956353e-05,
+    "max_mesh_cm": 2.4339360214025163,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858125749044,
+      0.13497579097747803
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -12.683712222501597,
+    "max_mesh_cm": -0.26264679327603346,
+    "below_1cm": 114,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.635352309710015e-05,
+    "max_mesh_cm": 0.47090845473114484,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.11605942249298096
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -13.172053077146373,
+    "max_mesh_cm": -0.4826056741922713,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.20327987439934248,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.12099564075469971
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.128165119215808,
+    "max_mesh_cm": -1.2289249309151984,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "06_pirate",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 4220,
+    "min_mesh_cm": -2.2814497313561333e-05,
+    "max_mesh_cm": 3.1947270073828804e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.01010143756866455
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -11.215792872831187,
+    "max_mesh_cm": -0.2395139978080607,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.7098581156792534e-05,
+    "max_mesh_cm": 0.5655971384793901,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552399724722,
+      0.10935741662979126
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -8.375352897569499,
+    "max_mesh_cm": -0.23254151165481574,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.374581988817681e-05,
+    "max_mesh_cm": 1.7674751617846596e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323951339,
+      0.10566061735153198
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -9.232412555143199,
+    "max_mesh_cm": -0.39206640504296786,
+    "below_1cm": 89,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.9706284365715874e-05,
+    "max_mesh_cm": 7.665271780565419,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.04585192783270031,
+      0.287919282913208
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -1.2697300844639159,
+    "max_mesh_cm": -0.29285084165628916,
+    "below_1cm": 39,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -3.3757537565293205e-05,
+    "max_mesh_cm": 2.7570053973136055e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.008327960968017578
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -13.332796373292766,
+    "max_mesh_cm": -0.017444664267785015,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -3.901951011187066e-05,
+    "max_mesh_cm": 2.078710219934621,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11297118663787842
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -5.228017547056041,
+    "max_mesh_cm": -0.30356282077725893,
+    "below_1cm": 86,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -3.1900713182153595e-05,
+    "max_mesh_cm": 1.604493711226951e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30328628420829773
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -11.808973082229457,
+    "max_mesh_cm": 0.03667881537232631,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -4.567846652037133e-05,
+    "max_mesh_cm": 3.043023965433278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777843232732266,
+      0.14413857460021973
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -12.3935955547541,
+    "max_mesh_cm": 0.12047831259671682,
+    "below_1cm": 114,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.7471110186638725e-05,
+    "max_mesh_cm": 0.13939859636131757,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924057753531088,
+      0.11990350484848022
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -11.941820659562907,
+    "max_mesh_cm": -0.5881178163736678,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.180242679193654,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.5742437075532507,
+      0.09971600770950317
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -1.411331162676177,
+    "max_mesh_cm": -0.8617736370116091,
+    "below_1cm": 100,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -3.166206177240838e-05,
+    "max_mesh_cm": 2.3192837872443306e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388591681141,
+      0.005986690521240234
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -13.547675588056407,
+    "max_mesh_cm": -0.750796680226884,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -3.603927787310113e-05,
+    "max_mesh_cm": 0.8663659013063096,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354472897946835,
+      0.14793238043785095
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -8.555309750959239,
+    "max_mesh_cm": -0.8770459302514411,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 1.6859844365058052e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.10128358006477356
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -9.289853551313243,
+    "max_mesh_cm": -0.5845665902644015,
+    "below_1cm": 102,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.6167258582177055e-05,
+    "max_mesh_cm": 0.7668507314473771,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.15494108200073242
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -9.527202227041087,
+    "max_mesh_cm": -1.096228879764638,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 3.697641197675239e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686592288315296,
+      0.11598634719848633
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -13.664613940641246,
+    "max_mesh_cm": -0.43507218070324427,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -3.3059045634331596e-05,
+    "max_mesh_cm": 2.3059052444249772,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.18072757124900818
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -4.250379555746875,
+    "max_mesh_cm": -1.3087387167662001,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -3.548048432833184e-05,
+    "max_mesh_cm": 1.611478630536567e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.2311423122882843
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -13.737088718339763,
+    "max_mesh_cm": -1.3563892775028563,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -4.460744555956353e-05,
+    "max_mesh_cm": 2.4339360214025163,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858125749044,
+      0.13497579097747803
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -12.683712222501597,
+    "max_mesh_cm": -0.26264679327603346,
+    "below_1cm": 114,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.635352309710015e-05,
+    "max_mesh_cm": 0.47090845473114484,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.11605942249298096
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -13.172053077146373,
+    "max_mesh_cm": -0.4826056741922713,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.20327987439934248,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.12099564075469971
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.128165119215808,
+    "max_mesh_cm": -1.2289249309151984,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 4229,
+    "min_mesh_cm": -2.2814497313561333e-05,
+    "max_mesh_cm": 3.1947270073828804e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.01010143756866455
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -11.215792872831187,
+    "max_mesh_cm": -0.2395139978080607,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.7098581156792534e-05,
+    "max_mesh_cm": 0.5655971384793901,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552399724722,
+      0.10935741662979126
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -8.375352897569499,
+    "max_mesh_cm": -0.23254151165481574,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.374581988817681e-05,
+    "max_mesh_cm": 1.7674751617846596e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323951339,
+      0.10566061735153198
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -9.232412555143199,
+    "max_mesh_cm": -0.39206640504296786,
+    "below_1cm": 89,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.9706284365715874e-05,
+    "max_mesh_cm": 7.665271780565419,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.04585192783270031,
+      0.287919282913208
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -1.2697300844639159,
+    "max_mesh_cm": -0.29285084165628916,
+    "below_1cm": 39,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -3.3757537565293205e-05,
+    "max_mesh_cm": 2.7570053973136055e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.008327960968017578
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -13.332796373292766,
+    "max_mesh_cm": -0.017444664267785015,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -3.901951011187066e-05,
+    "max_mesh_cm": 2.078710219934621,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11297118663787842
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -5.228017547056041,
+    "max_mesh_cm": -0.30356282077725893,
+    "below_1cm": 86,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -3.1900713182153595e-05,
+    "max_mesh_cm": 1.604493711226951e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30328628420829773
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -11.808973082229457,
+    "max_mesh_cm": 0.03667881537232631,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -4.567846652037133e-05,
+    "max_mesh_cm": 3.043023965433278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777843232732266,
+      0.14413857460021973
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -12.3935955547541,
+    "max_mesh_cm": 0.12047831259671682,
+    "below_1cm": 114,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.7471110186638725e-05,
+    "max_mesh_cm": 0.13939859636131757,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924057753531088,
+      0.11990350484848022
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -11.941820659562907,
+    "max_mesh_cm": -0.5881178163736678,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.180242679193654,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.5742437075532507,
+      0.09971600770950317
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -1.411331162676177,
+    "max_mesh_cm": -0.8617736370116091,
+    "below_1cm": 100,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -3.166206177240838e-05,
+    "max_mesh_cm": 2.3192837872443306e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388591681141,
+      0.005986690521240234
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -13.547675588056407,
+    "max_mesh_cm": -0.750796680226884,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -3.603927787310113e-05,
+    "max_mesh_cm": 0.8663659013063096,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354472897946835,
+      0.14793238043785095
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -8.555309750959239,
+    "max_mesh_cm": -0.8770459302514411,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 1.6859844365058052e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.10128358006477356
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -9.289853551313243,
+    "max_mesh_cm": -0.5845665902644015,
+    "below_1cm": 102,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.6167258582177055e-05,
+    "max_mesh_cm": 0.7668507314473771,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.15494108200073242
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -9.527202227041087,
+    "max_mesh_cm": -1.096228879764638,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 3.697641197675239e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686592288315296,
+      0.11598634719848633
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -13.664613940641246,
+    "max_mesh_cm": -0.43507218070324427,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -3.3059045634331596e-05,
+    "max_mesh_cm": 2.3059052444249772,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.18072757124900818
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -4.250379555746875,
+    "max_mesh_cm": -1.3087387167662001,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -3.548048432833184e-05,
+    "max_mesh_cm": 1.611478630536567e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.2311423122882843
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -13.737088718339763,
+    "max_mesh_cm": -1.3563892775028563,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -4.460744555956353e-05,
+    "max_mesh_cm": 2.4339360214025163,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858125749044,
+      0.13497579097747803
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -12.683712222501597,
+    "max_mesh_cm": -0.26264679327603346,
+    "below_1cm": 114,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.635352309710015e-05,
+    "max_mesh_cm": 0.47090845473114484,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.11605942249298096
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -13.172053077146373,
+    "max_mesh_cm": -0.4826056741922713,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.85886972761773e-05,
+    "max_mesh_cm": 0.20327987439934248,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.12099564075469971
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.128165119215808,
+    "max_mesh_cm": -1.2289249309151984,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2333,
+    "min_mesh_cm": -2.2814497313561333e-05,
+    "max_mesh_cm": 3.1947270073828804e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.01010143756866455
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -10.20499953530738,
+    "max_mesh_cm": -0.20508576646456333,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.4228319617236593e-05,
+    "max_mesh_cm": 0.5655910680442133,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552640238777,
+      0.09959375858306885
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -8.01906847856948,
+    "max_mesh_cm": -0.2250088518113813,
+    "below_1cm": 109,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.441458413215969e-05,
+    "max_mesh_cm": 1.634242003945019e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323842199636,
+      0.1051558256149292
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -8.446368961557837,
+    "max_mesh_cm": -0.3756855520979485,
+    "below_1cm": 84,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.7581080885852316e-05,
+    "max_mesh_cm": 7.665273160710839,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851928065530956,
+      0.2807786762714386
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -1.2294843000919542,
+    "max_mesh_cm": -0.27372125998148533,
+    "below_1cm": 37,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.10036913475642e-05,
+    "max_mesh_cm": 2.587683489707615e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.014830960892140865,
+      0.008137226104736328
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -12.209120779261085,
+    "max_mesh_cm": -0.015061735138388599,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -4.508994528862331e-05,
+    "max_mesh_cm": 2.0786952088027277,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11493965983390808
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -5.22801765702674,
+    "max_mesh_cm": -0.2758284238726816,
+    "below_1cm": 85,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.2581118958319166e-05,
+    "max_mesh_cm": 1.3210847882305643e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.3021755814552307
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -10.654148100838157,
+    "max_mesh_cm": 0.04732765726735977,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.83261389455447e-05,
+    "max_mesh_cm": 3.0430149147658625,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777845612261444,
+      0.13325172662734985
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -11.128969876989814,
+    "max_mesh_cm": 0.13910418845703987,
+    "below_1cm": 112,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.9443726035083273e-05,
+    "max_mesh_cm": 0.13939252592614082,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924056558855227,
+      0.1075713038444519
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -10.661377399191352,
+    "max_mesh_cm": -0.5329599743337354,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.391407439323757e-05,
+    "max_mesh_cm": 0.18024703957131294,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.57424370732042,
+      0.08830749988555908
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -1.3596370955557546,
+    "max_mesh_cm": -0.8216954907030782,
+    "below_1cm": 93,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.6742890568698385e-05,
+    "max_mesh_cm": 2.075456073669102e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388668078696,
+      0.005870521068572998
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -12.40739712022254,
+    "max_mesh_cm": -0.7118911156059227,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 0.8663568506388941,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470513761044,
+      0.13691875338554382
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -7.9536382248253545,
+    "max_mesh_cm": -0.8043361967057905,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 1.861251881507542e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.0959939956665039
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -8.67999011181304,
+    "max_mesh_cm": -0.5472169397027216,
+    "below_1cm": 94,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.6649758311236837e-05,
+    "max_mesh_cm": 0.7668506214766779,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.1498143970966339
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -8.699036030992957,
+    "max_mesh_cm": -0.9912432310731134,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 3.68664412775388e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591729521751,
+      0.10871177911758423
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -12.357502072081061,
+    "max_mesh_cm": -0.3885784325749597,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.614924857231472e-05,
+    "max_mesh_cm": 2.305905134454278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.16909506916999817
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.972531869039031,
+    "max_mesh_cm": -1.2558292736859045,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -3.5031661482776144e-05,
+    "max_mesh_cm": 1.674987366584446e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.22899717092514038
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -12.37685719035575,
+    "max_mesh_cm": -1.2712724646181783,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -4.0247067900622824e-05,
+    "max_mesh_cm": 2.433938891664056,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858132733963,
+      0.12719738483428955
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -11.569486199840995,
+    "max_mesh_cm": -0.2380655984953961,
+    "below_1cm": 111,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 0.4709225008635798,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.10511690378189087
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -11.874442188963386,
+    "max_mesh_cm": -0.4240941395611486,
+    "below_1cm": 116,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -4.3599829169238546e-05,
+    "max_mesh_cm": 0.20328870512535957,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.10972219705581665
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.0379532267899236,
+    "max_mesh_cm": -1.1801367764920911,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "09_zombie",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2432,
+    "min_mesh_cm": -2.3669526072467306e-05,
+    "max_mesh_cm": 2.9602125195538065e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491443052888,
+      0.00964808464050293
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -10.20499953530738,
+    "max_mesh_cm": -0.20508576646456333,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.2885524045559578,
+      0.045982182025909424
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.4228319617236593e-05,
+    "max_mesh_cm": 0.5655910680442133,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1517402334138751,
+      2.288552640238777,
+      0.09959375858306885
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -8.01906847856948,
+    "max_mesh_cm": -0.2250088518113813,
+    "below_1cm": 109,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.04853632056074275,
+      0.09835517406463623
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.441458413215969e-05,
+    "max_mesh_cm": 1.634242003945019e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14547840878367424,
+      0.048536323842199636,
+      0.1051558256149292
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -8.446368961557837,
+    "max_mesh_cm": -0.3756855520979485,
+    "below_1cm": 84,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851920382119715,
+      0.19807559251785278
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.7581080885852316e-05,
+    "max_mesh_cm": 7.665273160710839,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03317818987488863,
+      0.045851928065530956,
+      0.2807786762714386
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -1.2294843000919542,
+    "max_mesh_cm": -0.27372125998148533,
+    "below_1cm": 37,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.01483095996081829,
+      0.0006711483001708984
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -3.10036913475642e-05,
+    "max_mesh_cm": 2.587683489707615e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.03372324910014868,
+      0.014830960892140865,
+      0.008137226104736328
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -12.209120779261085,
+    "max_mesh_cm": -0.015061735138388599,
+    "below_1cm": 108,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.864710357564036,
+      0.058228135108947754
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -4.508994528862331e-05,
+    "max_mesh_cm": 2.0786952088027277,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07048976793885231,
+      5.8647103576222435,
+      0.11493965983390808
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -6.457071392759772,
+    "max_mesh_cm": -0.2758284238726816,
+    "below_1cm": 85,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.30309051275253296
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -1.1018026759476385,
+    "max_mesh_cm": 1.3210847882305643e-05,
+    "below_1cm": 6,
+    "hip_span_m": [
+      0.09217341616749763,
+      0.08352533914148808,
+      0.3021755814552307
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -10.654148100838157,
+    "max_mesh_cm": 0.04732765726735977,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.977784557035193,
+      0.06879687309265137
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.83261389455447e-05,
+    "max_mesh_cm": 3.0430149147658625,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09192453324794769,
+      3.9777845612261444,
+      0.13325172662734985
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -11.128969876989814,
+    "max_mesh_cm": 0.13910418845703987,
+    "below_1cm": 112,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.192405655490802,
+      0.02913641929626465
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.9443726035083273e-05,
+    "max_mesh_cm": 0.13939252592614082,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.4144587386399508,
+      1.1924056558855227,
+      0.1075713038444519
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -10.661377399191352,
+    "max_mesh_cm": -0.5329599743337354,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.574243706680136,
+      0.02825978398323059
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -3.391407439323757e-05,
+    "max_mesh_cm": 0.18024703957131294,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07530457898974419,
+      3.57424370732042,
+      0.08830749988555908
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -1.3596370955557546,
+    "max_mesh_cm": -0.8216954907030782,
+    "below_1cm": 93,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.0060533893447427545,
+      0.0014542043209075928
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.6742890568698385e-05,
+    "max_mesh_cm": 2.075456073669102e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.015276274178177118,
+      0.006053388668078696,
+      0.005870521068572998
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -12.40739712022254,
+    "max_mesh_cm": -0.7118911156059227,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470551013947,
+      0.03466898202896118
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 0.8663568506388941,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.18501796945929527,
+      3.6354470513761044,
+      0.13691875338554382
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -7.9536382248253545,
+    "max_mesh_cm": -0.8043361967057905,
+    "below_1cm": 117,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202635467052,
+      0.0656290054321289
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 1.861251881507542e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07338324002921581,
+      0.07501202821731567,
+      0.0959939956665039
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -8.67999011181304,
+    "max_mesh_cm": -0.5472169397027216,
+    "below_1cm": 94,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598673306405544,
+      0.0925455093383789
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.6649758311236837e-05,
+    "max_mesh_cm": 0.7668506214766779,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.07392171770334244,
+      0.043598662596195936,
+      0.1498143970966339
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -8.699036030992957,
+    "max_mesh_cm": -0.9912432310731134,
+    "below_1cm": 119,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591543257236,
+      0.033589720726013184
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -3.0188784094775656e-05,
+    "max_mesh_cm": 3.68664412775388e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.09533001482486725,
+      0.06686591729521751,
+      0.10871177911758423
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -12.357502072081061,
+    "max_mesh_cm": -0.3885784325749597,
+    "below_1cm": 112,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.06510412693023682
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -3.614924857231472e-05,
+    "max_mesh_cm": 2.305905134454278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5502464189194143,
+      5.363571312278509,
+      0.16909506916999817
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -3.972531869039031,
+    "max_mesh_cm": -1.2558292736859045,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923811167479,
+      0.2173837423324585
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -3.5031661482776144e-05,
+    "max_mesh_cm": 1.674987366584446e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06929495371878147,
+      0.11538923904299736,
+      0.22899717092514038
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -12.37685719035575,
+    "max_mesh_cm": -1.2712724646181783,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858124002814,
+      0.07804059982299805
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -4.0247067900622824e-05,
+    "max_mesh_cm": 2.433938891664056,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2891075825318694,
+      3.7657858132733963,
+      0.12719738483428955
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -11.569486199840995,
+    "max_mesh_cm": -0.2380655984953961,
+    "below_1cm": 111,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822267331183,
+      0.027482956647872925
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.869866797539089e-05,
+    "max_mesh_cm": 0.4709225008635798,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.446919714100659,
+      1.374822269193828,
+      0.10511690378189087
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -11.874442188963386,
+    "max_mesh_cm": -0.4240941395611486,
+    "below_1cm": 116,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986795067787,
+      0.032861411571502686
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -4.3599829169238546e-05,
+    "max_mesh_cm": 0.20328870512535957,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5224780639982782,
+      4.086986318230629,
+      0.10972219705581665
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.0379532267899236,
+    "max_mesh_cm": -1.1801367764920911,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491210222244,
+      0.0021995902061462402
+    ]
+  },
+  {
+    "asset": "19_princess",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3152,
+    "min_mesh_cm": -2.3669526072467306e-05,
+    "max_mesh_cm": 2.9602125195538065e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.012319040950387716,
+      0.009960491443052888,
+      0.00964808464050293
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -12.294717852637405,
+    "max_mesh_cm": 0.11680531533784233,
+    "below_1cm": 105,
+    "hip_span_m": [
+      0.13398777320981026,
+      2.0208086537895724,
+      0.04060262441635132
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.248333086958155e-05,
+    "max_mesh_cm": 0.4994231530872639,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13398777320981026,
+      2.0208086657803506,
+      0.12761744856834412
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -7.442592804000014,
+    "max_mesh_cm": -0.525638156250352,
+    "below_1cm": 116,
+    "hip_span_m": [
+      0.12845851853489876,
+      0.04285794999123027,
+      0.08684834837913513
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.797249519266188e-05,
+    "max_mesh_cm": 1.3705539458896965e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.12845851853489876,
+      0.04285793834424112,
+      0.0901787281036377
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -6.9365918381663505,
+    "max_mesh_cm": -0.5268496206554119,
+    "below_1cm": 32,
+    "hip_span_m": [
+      0.029296594013430877,
+      0.040487590013071895,
+      0.17490226030349731
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.1736635719425976e-05,
+    "max_mesh_cm": 6.768480713799363,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.029296594013430877,
+      0.04048758710268885,
+      0.23677942156791687
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -1.3021784579905216,
+    "max_mesh_cm": -0.48532921136938967,
+    "below_1cm": 53,
+    "hip_span_m": [
+      0.02977788168936968,
+      0.01309584965929389,
+      0.000592648983001709
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -2.9336661100387573e-05,
+    "max_mesh_cm": 2.3957181838341057e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.02977788168936968,
+      0.013095849193632603,
+      0.007319033145904541
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -11.026429359480971,
+    "max_mesh_cm": -0.4617241422238294,
+    "below_1cm": 109,
+    "hip_span_m": [
+      0.06224307604134083,
+      5.178583486704156,
+      0.05141589045524597
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -6.309546733973548e-05,
+    "max_mesh_cm": 1.8354840831307229,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06224307604134083,
+      5.178583010099828,
+      0.09798425436019897
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -2.302965868875617,
+    "max_mesh_cm": 1.8987393261340912,
+    "below_1cm": 38,
+    "hip_span_m": [
+      0.08138981647789478,
+      0.07375352457165718,
+      0.2676311731338501
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.5686207411345094e-05,
+    "max_mesh_cm": 9.608447726350278e-06,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.08138981647789478,
+      0.07375351339578629,
+      0.30522167682647705
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -11.275317494437331,
+    "max_mesh_cm": -0.4247655837389175,
+    "below_1cm": 83,
+    "hip_span_m": [
+      0.0811701025813818,
+      3.5124137829989195,
+      0.06074810028076172
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -4.802204784937203e-05,
+    "max_mesh_cm": 2.686999018624192,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.0811701025813818,
+      3.51241404004395,
+      0.12147489190101624
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -12.016981814667815,
+    "max_mesh_cm": 0.027249033882981166,
+    "below_1cm": 108,
+    "hip_span_m": [
+      1.2489777216687799,
+      1.0529030399957264,
+      0.025727778673171997
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -2.9787406674586236e-05,
+    "max_mesh_cm": 0.12309428057051264,
+    "below_1cm": 0,
+    "hip_span_m": [
+      1.2489777216687799,
+      1.0529031746009423,
+      0.11625680327415466
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -11.196050022408599,
+    "max_mesh_cm": -0.31704893117421307,
+    "below_1cm": 115,
+    "hip_span_m": [
+      0.06649455707520247,
+      3.156083865062101,
+      0.024953633546829224
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -4.477878974284977e-05,
+    "max_mesh_cm": 0.15914868781692348,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06649455707520247,
+      3.1560841049649753,
+      0.10314646363258362
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -1.2097401289793197,
+    "max_mesh_cm": -0.7285303181561176,
+    "below_1cm": 47,
+    "hip_span_m": [
+      0.013489066157490015,
+      0.0053451949897862505,
+      0.0012841224670410156
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.084969648625702e-05,
+    "max_mesh_cm": 1.782082108547911e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.013489066157490015,
+      0.005345179837604519,
+      0.0043579041957855225
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -10.950683776900405,
+    "max_mesh_cm": -1.0723455554398242,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.16337230242788792,
+      3.2101271227002144,
+      0.030613034963607788
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.341901901876554e-05,
+    "max_mesh_cm": 0.7649984931049403,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.16337230242788792,
+      3.210126865655184,
+      0.10944303870201111
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -7.137608502671355,
+    "max_mesh_cm": -0.8186139843019191,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.06479795277118683,
+      0.06623618863523006,
+      0.057950884103775024
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.685490810312331e-05,
+    "max_mesh_cm": 1.768785296007991e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06479795277118683,
+      0.06623619236052036,
+      0.06502833962440491
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -6.370063845679397,
+    "max_mesh_cm": -0.5463477435114328,
+    "below_1cm": 78,
+    "hip_span_m": [
+      0.06527342833578587,
+      0.03849793178960681,
+      0.08171841502189636
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -2.810047590173781e-05,
+    "max_mesh_cm": 0.6771341686544474,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.06527342833578587,
+      0.03849791502580047,
+      0.11662673950195312
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -6.078706656262511,
+    "max_mesh_cm": -0.8591994388552848,
+    "below_1cm": 103,
+    "hip_span_m": [
+      0.08417711593210697,
+      0.05904309079051018,
+      0.029659956693649292
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -3.052191459573805e-05,
+    "max_mesh_cm": 3.20629624184221e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.08417711593210697,
+      0.059043122455477715,
+      0.08156976103782654
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -10.686028723284835,
+    "max_mesh_cm": -0.3793848190980498,
+    "below_1cm": 106,
+    "hip_span_m": [
+      0.48587163304910064,
+      4.736073540523648,
+      0.05748748779296875
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -4.3627915147226304e-05,
+    "max_mesh_cm": 2.036137159302598,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.48587163304910064,
+      4.736073540523648,
+      0.1324339210987091
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -8.154281203314895,
+    "max_mesh_cm": -1.0310592806490604,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.06118796207010746,
+      0.10188957396894693,
+      0.19195151329040527
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -7.063015524909133,
+    "max_mesh_cm": 2.1951564121991396e-05,
+    "below_1cm": 68,
+    "hip_span_m": [
+      0.06118796207010746,
+      0.10188957396894693,
+      0.2191820740699768
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -11.739791159197921,
+    "max_mesh_cm": -1.0763807898911182,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.255284053273499,
+      3.325217202771455,
+      0.06890997290611267
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -5.1354254537727684e-05,
+    "max_mesh_cm": 2.149175878003007,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.255284053273499,
+      3.3252169524203055,
+      0.10982009768486023
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -11.535363618895644,
+    "max_mesh_cm": -0.48354894170188345,
+    "below_1cm": 105,
+    "hip_span_m": [
+      2.1606485210359097,
+      1.2139784153550863,
+      0.02426767349243164
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -4.259836714481935e-05,
+    "max_mesh_cm": 0.41582442572689615,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.1606485210359097,
+      1.2139784153550863,
+      0.11344695091247559
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -12.142547194525832,
+    "max_mesh_cm": -0.38130192333483137,
+    "below_1cm": 113,
+    "hip_span_m": [
+      0.46135202611912973,
+      3.6088402289897203,
+      0.029016852378845215
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -4.318790161050856e-05,
+    "max_mesh_cm": 0.17950188121176325,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.46135202611912973,
+      3.6088402294553816,
+      0.11630788445472717
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -1.3276740653964225,
+    "max_mesh_cm": -0.9924020363541786,
+    "below_1cm": 118,
+    "hip_span_m": [
+      0.010877806693315506,
+      0.008795198518782854,
+      0.0019422173500061035
+    ]
+  },
+  {
+    "asset": "character02",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 3530,
+    "min_mesh_cm": -2.9774673748761415e-05,
+    "max_mesh_cm": 2.2241147235035896e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.010877806693315506,
+      0.008795198518782854,
+      0.0043194591999053955
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.8973452746868134,
+    "max_mesh_cm": 0.6265977397561073,
+    "below_1cm": 44,
+    "hip_span_m": [
+      0.2721696710214019,
+      4.104873419739306,
+      0.08247637748718262
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -4.3958425521850586e-05,
+    "max_mesh_cm": 1.0144944302737713,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2721696710214019,
+      4.104873421601951,
+      0.08230829238891602
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.4053100496530533,
+    "max_mesh_cm": 0.29190871864557266,
+    "below_1cm": 56,
+    "hip_span_m": [
+      0.2609380139037967,
+      0.08705743309110403,
+      0.17641526460647583
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -6.370246410369873e-05,
+    "max_mesh_cm": 3.7439167499542236e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2609380139037967,
+      0.0870574340224266,
+      0.16027098894119263
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.1050769835710526,
+    "max_mesh_cm": 10.159680247306824,
+    "below_1cm": 2,
+    "hip_span_m": [
+      0.05951021370856324,
+      0.08224254846572876,
+      0.35527926683425903
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -7.767230272293091e-05,
+    "max_mesh_cm": 13.748883455991745,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.05951021370856324,
+      0.08224255312234163,
+      0.3867378234863281
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.8007451891899109,
+    "max_mesh_cm": -0.3141772001981735,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.060487862676382065,
+      0.026601623743772507,
+      0.0012038350105285645
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -5.420297384262085e-05,
+    "max_mesh_cm": 5.587935447692871e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.060487862676382065,
+      0.02660162467509508,
+      0.005191147327423096
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.626766636967659,
+    "max_mesh_cm": 2.934374287724495,
+    "below_1cm": 40,
+    "hip_span_m": [
+      0.1264345869421959,
+      10.519264190457761,
+      0.10444128513336182
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.00016726553440093994,
+    "max_mesh_cm": 3.7283403798937798,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1264345869421959,
+      10.519264189526439,
+      0.12757128477096558
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -3.7633024156093597,
+    "max_mesh_cm": -0.19909627735614777,
+    "below_1cm": 82,
+    "hip_span_m": [
+      0.1653272695839405,
+      0.14981568232178688,
+      0.5436397790908813
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.00023581087589263916,
+    "max_mesh_cm": 4.302710294723511e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1653272695839405,
+      0.14981567859649658,
+      0.5146134793758392
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.4455904960632324,
+    "max_mesh_cm": 1.9419394549913704,
+    "below_1cm": 10,
+    "hip_span_m": [
+      0.16488100960850716,
+      7.134771942161024,
+      0.1233975887298584
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.00015031546354293823,
+    "max_mesh_cm": 5.45806847512722,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.16488100960850716,
+      7.1347719402983785,
+      0.1358320116996765
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.883029356598854,
+    "max_mesh_cm": 0.3663032315671444,
+    "below_1cm": 29,
+    "hip_span_m": [
+      2.537050629965961,
+      2.1387642985209823,
+      0.052260756492614746
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -6.854534149169922e-05,
+    "max_mesh_cm": 0.24997536092996597,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.537050629965961,
+      2.1387642975896597,
+      0.04173678159713745
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -3.4240595996379852,
+    "max_mesh_cm": -0.27379244565963745,
+    "below_1cm": 52,
+    "hip_span_m": [
+      0.13507054932415485,
+      6.410959110595286,
+      0.05068844556808472
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.000134296715259552,
+    "max_mesh_cm": 0.32330509275197983,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13507054932415485,
+      6.410959109663963,
+      0.04881221055984497
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -1.0479923337697983,
+    "max_mesh_cm": -0.6979005411267281,
+    "below_1cm": 7,
+    "hip_span_m": [
+      0.027400360442698002,
+      0.010857690125703812,
+      0.0026084184646606445
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -3.129243850708008e-05,
+    "max_mesh_cm": 6.48200511932373e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.027400360442698002,
+      0.010857689194381237,
+      0.003960251808166504
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.622482180595398,
+    "max_mesh_cm": 0.40925340726971626,
+    "below_1cm": 46,
+    "hip_span_m": [
+      0.3318584877997637,
+      6.520736671984196,
+      0.06218463182449341
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -1.7136335372924805e-05,
+    "max_mesh_cm": 1.55399888753891,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.3318584877997637,
+      6.520736671984196,
+      0.06318604946136475
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.896026149392128,
+    "max_mesh_cm": -0.08977055549621582,
+    "below_1cm": 51,
+    "hip_span_m": [
+      0.13162418082356453,
+      0.1345456913113594,
+      0.11771583557128906
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -5.345791578292847e-05,
+    "max_mesh_cm": 3.0174851417541504e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13162418082356453,
+      0.1345456913113594,
+      0.11119616031646729
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.679041028022766,
+    "max_mesh_cm": 0.2443179488182068,
+    "below_1cm": 30,
+    "hip_span_m": [
+      0.13259003311395645,
+      0.07820097613148391,
+      0.1659948229789734
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -3.557652235031128e-05,
+    "max_mesh_cm": 1.3754838146269321,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13259003311395645,
+      0.07820097892545164,
+      0.18952906131744385
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.601122483611107,
+    "max_mesh_cm": -0.2086792141199112,
+    "below_1cm": 58,
+    "hip_span_m": [
+      0.17098911479115486,
+      0.11993438750505447,
+      0.060248374938964844
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -3.259629011154175e-05,
+    "max_mesh_cm": 7.990747690200806e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.17098911479115486,
+      0.11993438377976418,
+      0.08145755529403687
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.5622624903917313,
+    "max_mesh_cm": 1.2316544074565172,
+    "below_1cm": 13,
+    "hip_span_m": [
+      0.9869517046026886,
+      9.620395880192518,
+      0.11677443981170654
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.0001607462763786316,
+    "max_mesh_cm": 4.135982505977154,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.9869517046026886,
+      9.620395880192518,
+      0.13190943002700806
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -4.054195061326027,
+    "max_mesh_cm": -0.35431869328022003,
+    "below_1cm": 94,
+    "hip_span_m": [
+      0.124291205778718,
+      0.20696849934756756,
+      0.38991135358810425
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.150294929742813,
+    "max_mesh_cm": 5.103647708892822e-05,
+    "below_1cm": 26,
+    "hip_span_m": [
+      0.124291205778718,
+      0.2069684974849224,
+      0.3808945417404175
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -3.514133393764496,
+    "max_mesh_cm": 0.7813246920704842,
+    "below_1cm": 31,
+    "hip_span_m": [
+      0.5185588840395212,
+      6.754519293084741,
+      0.13997739553451538
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.00015702098608016968,
+    "max_mesh_cm": 4.365578852593899,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.5185588840395212,
+      6.7545192912220955,
+      0.13049328327178955
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.921639010310173,
+    "max_mesh_cm": 0.2419421449303627,
+    "below_1cm": 43,
+    "hip_span_m": [
+      4.388928826898336,
+      2.465957172214985,
+      0.04929494857788086
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -6.780028343200684e-05,
+    "max_mesh_cm": 0.8446356281638145,
+    "below_1cm": 0,
+    "hip_span_m": [
+      4.388928826898336,
+      2.4659571712836623,
+      0.04207921028137207
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.9546357691287994,
+    "max_mesh_cm": 0.2980690449476242,
+    "below_1cm": 44,
+    "hip_span_m": [
+      0.9371448853635229,
+      7.3306432738900185,
+      0.05894285440444946
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -0.00012032687664031982,
+    "max_mesh_cm": 0.36451108753681183,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.9371448853635229,
+      7.330643272493035,
+      0.06388705968856812
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -1.0768773034214973,
+    "max_mesh_cm": -0.5801310762763023,
+    "below_1cm": 6,
+    "hip_span_m": [
+      0.02209610491991043,
+      0.01786568108946085,
+      0.003945291042327881
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 2794,
+    "min_mesh_cm": -2.8498470783233643e-05,
+    "max_mesh_cm": 5.5693089962005615e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.02209610491991043,
+      0.017865682020783424,
+      0.006750285625457764
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.183475920506339,
+    "max_mesh_cm": 0.6502490792939852,
+    "below_1cm": 92,
+    "hip_span_m": [
+      0.22782812733203173,
+      3.436115124990465,
+      0.06903934478759766
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -3.0139037221488252e-05,
+    "max_mesh_cm": 0.8491638884464692,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.22782812640070915,
+      3.4361148864845745,
+      0.07708317041397095
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.303819747217517,
+    "max_mesh_cm": -0.7437544572582055,
+    "below_1cm": 107,
+    "hip_span_m": [
+      0.21842652931809425,
+      0.07287420227658004,
+      0.14767402410507202
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -4.48911833927923e-05,
+    "max_mesh_cm": 7.522707221596647e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.21842651441693306,
+      0.07287419564090669,
+      0.14648467302322388
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.6055574804028083,
+    "max_mesh_cm": 12.274450233630319,
+    "below_1cm": 97,
+    "hip_span_m": [
+      0.04981492993829306,
+      0.06884374772198498,
+      0.2973979711532593
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -3.6486929388956924e-05,
+    "max_mesh_cm": 12.274450233630319,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.049814929319836665,
+      0.06884374027140439,
+      0.2856026887893677
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.3075148850163032,
+    "max_mesh_cm": -1.082891428418975,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.050633298233151436,
+      0.022267738357186317,
+      0.001007676124572754
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": 7.74716681917198e-06,
+    "max_mesh_cm": 0.00011353050979323598,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.050633298233151436,
+      0.022267738357186317,
+      0.002189815044403076
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.0668523549517204,
+    "max_mesh_cm": 5.01898916666903,
+    "below_1cm": 45,
+    "hip_span_m": [
+      0.105835672467947,
+      8.805486676617875,
+      0.0874258279800415
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00014597320898701582,
+    "max_mesh_cm": 5.01898916666903,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1058356836438179,
+      8.805487629244453,
+      0.1209951639175415
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -3.01838369811378,
+    "max_mesh_cm": -0.7686093612988998,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.13839245960116386,
+      0.1254079956561327,
+      0.45507100224494934
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00026770079841753613,
+    "max_mesh_cm": 0.00020648394354338961,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13839246332645416,
+      0.12540798261761665,
+      0.43644875288009644
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.6793294041832496,
+    "max_mesh_cm": 3.783957830123086,
+    "below_1cm": 44,
+    "hip_span_m": [
+      0.13801871612668037,
+      5.972388719092123,
+      0.10329389572143555
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -9.555641611314059e-05,
+    "max_mesh_cm": 4.5688999653378914,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13801871612668037,
+      5.9723887197324075,
+      0.10439449548721313
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.501997204073291,
+    "max_mesh_cm": -0.5101927253832628,
+    "below_1cm": 105,
+    "hip_span_m": [
+      2.12371955672279,
+      1.7903208946809173,
+      0.04374653100967407
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -4.273051388281601e-05,
+    "max_mesh_cm": 0.2093792729596089,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.1237195557914674,
+      1.7903208934003487,
+      0.04675769805908203
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.8210930913170387,
+    "max_mesh_cm": -0.34751081144861473,
+    "below_1cm": 109,
+    "hip_span_m": [
+      0.1130649009719491,
+      5.366497901617549,
+      0.04243040084838867
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00010001057546560332,
+    "max_mesh_cm": 0.27063233540900455,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1130649009719491,
+      5.366497424955014,
+      0.05221211910247803
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.7131993710478355,
+    "max_mesh_cm": -1.5587774268766452,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.022936349734663963,
+      0.009088775492273271,
+      0.0021834373474121094
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.471815889748541e-05,
+    "max_mesh_cm": 7.711207103966444e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.022936346009373665,
+      0.00908877665642649,
+      0.0037384033203125
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.8285073503335525,
+    "max_mesh_cm": 0.33607211192645536,
+    "below_1cm": 35,
+    "hip_span_m": [
+      0.2777925245463848,
+      5.45839124545455,
+      0.052053630352020264
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": 5.499060762303998e-07,
+    "max_mesh_cm": 1.3008045800546597,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2777925245463848,
+      5.45839124545455,
+      0.0527496337890625
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.6152497544368316,
+    "max_mesh_cm": -0.8125220588823368,
+    "below_1cm": 116,
+    "hip_span_m": [
+      0.11018024012446404,
+      0.11262577027082443,
+      0.09853780269622803
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.8075223212908895e-05,
+    "max_mesh_cm": 0.00010574464965884545,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11018023267388344,
+      0.11262576282024384,
+      0.09675973653793335
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.3815138652404357,
+    "max_mesh_cm": 1.4360835612336587,
+    "below_1cm": 59,
+    "hip_span_m": [
+      0.11098872497677803,
+      0.06546061020344496,
+      0.13895124197006226
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -3.640497254764341e-05,
+    "max_mesh_cm": 1.4360835612336587,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11098872497677803,
+      0.06546061858534813,
+      0.13083100318908691
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.7780909478148033,
+    "max_mesh_cm": 0.48268081849016653,
+    "below_1cm": 73,
+    "hip_span_m": [
+      0.14313193038105965,
+      0.10039490461349487,
+      0.050432801246643066
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -4.5643693624697335e-05,
+    "max_mesh_cm": 0.00010598306801057333,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14313192665576935,
+      0.10039490088820457,
+      0.0347408652305603
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.1090679034074356,
+    "max_mesh_cm": 3.6285051912585686,
+    "below_1cm": 34,
+    "hip_span_m": [
+      0.8261599952820688,
+      8.053060248494148,
+      0.09774976968765259
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -9.614372231681045e-05,
+    "max_mesh_cm": 3.6285051912585686,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.8261599950492382,
+      8.053060252219439,
+      0.10264986753463745
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.6119703813870956,
+    "max_mesh_cm": -0.5129412911315967,
+    "below_1cm": 48,
+    "hip_span_m": [
+      0.10404193587601185,
+      0.17324957437813282,
+      0.326387882232666
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00011469567482436105,
+    "max_mesh_cm": 0.0005731121149210594,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.104041937738657,
+      0.1732495967298746,
+      0.3324986696243286
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.320108392783027,
+    "max_mesh_cm": 3.0410591349522065,
+    "below_1cm": 82,
+    "hip_span_m": [
+      0.4340766426175833,
+      5.654085709480569,
+      0.11717289686203003
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00013376170784340502,
+    "max_mesh_cm": 3.654378822497506,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.4340766444802284,
+      5.654085710877553,
+      0.10781854391098022
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.715918274172168,
+    "max_mesh_cm": -0.014706261904962048,
+    "below_1cm": 88,
+    "hip_span_m": [
+      3.6738937720656395,
+      2.064207714982331,
+      0.04126399755477905
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -4.167253280229488e-05,
+    "max_mesh_cm": 0.7070468109617423,
+    "below_1cm": 0,
+    "hip_span_m": [
+      3.6738935336470604,
+      2.0642079515382648,
+      0.045374155044555664
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.838753575034957,
+    "max_mesh_cm": 0.5537253641108464,
+    "below_1cm": 83,
+    "hip_span_m": [
+      0.784467491263058,
+      6.136348957195878,
+      0.04933971166610718
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -7.040942193725641e-05,
+    "max_mesh_cm": 0.5537253641108464,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.7844674311345443,
+      6.136348953470588,
+      0.05578911304473877
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.7145078792651702,
+    "max_mesh_cm": -1.4888535417100002,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.018496251665055752,
+      0.014955039834603667,
+      0.0033025145530700684
+    ]
+  },
+  {
+    "asset": "test24",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -3.177071050686209e-05,
+    "max_mesh_cm": 4.6855262780809426e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.018496251665055752,
+      0.014955040765926242,
+      0.0026053190231323242
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.183608235705492,
+    "max_mesh_cm": 0.6502125971877604,
+    "below_1cm": 92,
+    "hip_span_m": [
+      0.22782794386148453,
+      3.4361079721711576,
+      0.06903868913650513
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00012492170355926646,
+    "max_mesh_cm": 0.8491964173430233,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.22782792802900076,
+      3.4361079775262624,
+      0.07708162069320679
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.3039328771716328,
+    "max_mesh_cm": -0.7437900080418558,
+    "below_1cm": 107,
+    "hip_span_m": [
+      0.21842609625309706,
+      0.07287404034286737,
+      0.14767372608184814
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00015562042392502917,
+    "max_mesh_cm": 2.114460073698865e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.21842609625309706,
+      0.07287402462679893,
+      0.1464819312095642
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.6056326123958797,
+    "max_mesh_cm": 12.27445277393997,
+    "below_1cm": 97,
+    "hip_span_m": [
+      0.04981482907169266,
+      0.06884359323885292,
+      0.29739731550216675
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.0001738685256214012,
+    "max_mesh_cm": 12.27445277393997,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.04981483284791466,
+      0.06884358578827232,
+      0.2856009602546692
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.3075159768646927,
+    "max_mesh_cm": -1.08292129813492,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.050633203238248825,
+      0.02226769272238016,
+      0.001007676124572754
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -5.752038134687609e-05,
+    "max_mesh_cm": 4.1278630646957026e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.05063319951295853,
+      0.022267693653702736,
+      0.002189815044403076
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.0667555647975178,
+    "max_mesh_cm": 5.018904535185698,
+    "below_1cm": 45,
+    "hip_span_m": [
+      0.10583602264523506,
+      8.805467604484875,
+      0.08742541074752808
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00016995115004192485,
+    "max_mesh_cm": 5.018904535185698,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.10583601519465446,
+      8.805467604426667,
+      0.12099313735961914
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -3.0188682395106525,
+    "max_mesh_cm": -0.7686047255134554,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.13839221373200417,
+      0.12540769390761852,
+      0.45507004857063293
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.0002754525354475845,
+    "max_mesh_cm": 3.8265596913333866e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13839220628142357,
+      0.12540769018232822,
+      0.436442494392395
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.67949152170479,
+    "max_mesh_cm": 3.7839525473231106,
+    "below_1cm": 44,
+    "hip_span_m": [
+      0.13801870122551918,
+      5.972376795951277,
+      0.10329413414001465
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -8.802386730621947e-05,
+    "max_mesh_cm": 4.568946091544035,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13801870867609978,
+      5.972376797464676,
+      0.10439294576644897
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.501994384366867,
+    "max_mesh_cm": -0.5102625488376589,
+    "below_1cm": 105,
+    "hip_span_m": [
+      2.123715012334287,
+      1.7903171974467114,
+      0.04374629259109497
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -9.237780034254683e-05,
+    "max_mesh_cm": 0.2093032562100916,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.123715012334287,
+      1.7903171979123726,
+      0.046757638454437256
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.8211823794132442,
+    "max_mesh_cm": -0.34758231128364514,
+    "below_1cm": 109,
+    "hip_span_m": [
+      0.11306494288146496,
+      5.366486453684047,
+      0.042430102825164795
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -4.847388765938376e-05,
+    "max_mesh_cm": 0.27061936919778873,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11306495685130358,
+      5.366486456012353,
+      0.05221271514892578
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.7131886350995273,
+    "max_mesh_cm": -1.5587657596057625,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.022936304099857807,
+      0.009088758379220963,
+      0.0021834373474121094
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -3.9939189377946605e-05,
+    "max_mesh_cm": 3.0496443059746525e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.022936305962502956,
+      0.00908875756431371,
+      0.0037383437156677246
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.8287164065128536,
+    "max_mesh_cm": 0.33603518744200755,
+    "below_1cm": 35,
+    "hip_span_m": [
+      0.277792283333838,
+      5.458379682153463,
+      0.052052438259124756
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.0001583270801575054,
+    "max_mesh_cm": 1.300762882542017,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.277792252600193,
+      5.458379205316305,
+      0.052748680114746094
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.6152647229915829,
+    "max_mesh_cm": -0.8127947243934841,
+    "below_1cm": 116,
+    "hip_span_m": [
+      0.11018002405762672,
+      0.11262551695108414,
+      0.09853756427764893
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.0001447879782290329,
+    "max_mesh_cm": 1.4514748158944712e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11018001288175583,
+      0.11262553185224533,
+      0.09676128625869751
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.381571208972332,
+    "max_mesh_cm": 1.4360389766210346,
+    "below_1cm": 59,
+    "hip_span_m": [
+      0.11098849773406982,
+      0.06546047981828451,
+      0.13895094394683838
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00011590533688377036,
+    "max_mesh_cm": 1.4360389766210346,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11098850518465042,
+      0.06546047609299421,
+      0.13083213567733765
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.778112249363062,
+    "max_mesh_cm": 0.4826398660355835,
+    "below_1cm": 73,
+    "hip_span_m": [
+      0.14313162118196487,
+      0.10039468854665756,
+      0.05043274164199829
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.735984310220374e-05,
+    "max_mesh_cm": 5.416580677319871e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.14313162490725517,
+      0.10039469972252846,
+      0.03474020957946777
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.1090910676008434,
+    "max_mesh_cm": 3.6286574882382183,
+    "below_1cm": 34,
+    "hip_span_m": [
+      0.8261576809454709,
+      8.053042206913233,
+      0.09774935245513916
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00017387066293395037,
+    "max_mesh_cm": 3.6286574882382183,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.8261577403172851,
+      8.053041256964207,
+      0.10264968872070312
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.6120216715222568,
+    "max_mesh_cm": -0.512961102563736,
+    "below_1cm": 48,
+    "hip_span_m": [
+      0.10404172912240028,
+      0.17324922606348991,
+      0.32638710737228394
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00032395115852068557,
+    "max_mesh_cm": 3.7797812524331675e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.10404172725975513,
+      0.17324919812381268,
+      0.3324945569038391
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -2.319995025086996,
+    "max_mesh_cm": 3.041260792028311,
+    "below_1cm": 82,
+    "hip_span_m": [
+      0.4340753387659788,
+      5.654073777608573,
+      0.1171722412109375
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -0.00012925235353122844,
+    "max_mesh_cm": 3.6545091402643948,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.43407536670565605,
+      5.654074256308377,
+      0.10782289505004883
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.7159572708493442,
+    "max_mesh_cm": -0.014622337099012839,
+    "below_1cm": 88,
+    "hip_span_m": [
+      3.6738861836493015,
+      2.0642036870121956,
+      0.041263699531555176
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -6.460110455464019e-05,
+    "max_mesh_cm": 0.7071093750113278,
+    "below_1cm": 0,
+    "hip_span_m": [
+      3.6738859452307224,
+      2.064203687943518,
+      0.04537677764892578
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.8387411627060146,
+    "max_mesh_cm": 0.5537880678588181,
+    "below_1cm": 83,
+    "hip_span_m": [
+      0.7844654719810933,
+      6.136336104944348,
+      0.04933863878250122
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -8.26221963734497e-05,
+    "max_mesh_cm": 0.5537880678588181,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.7844655913067982,
+      6.136336104013026,
+      0.055787742137908936
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -1.7145461308842869,
+    "max_mesh_cm": -1.4888923521226616,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.018496215343475342,
+      0.014955009333789349,
+      0.0033025741577148438
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 23021,
+    "min_mesh_cm": -4.6137634512888326e-05,
+    "max_mesh_cm": 4.425886288572656e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.018496214412152767,
+      0.014955009333789349,
+      0.002605259418487549
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -2.1745970267858183,
+    "max_mesh_cm": 0.6633251644615257,
+    "below_1cm": 95,
+    "hip_span_m": [
+      0.22760144993662834,
+      3.432698985328898,
+      0.06897073984146118
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -6.48228507316162e-05,
+    "max_mesh_cm": 0.8483611252103174,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.22760147973895073,
+      3.4326989877736196,
+      0.0760040283203125
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -2.235545383771864,
+    "max_mesh_cm": -0.717264765879122,
+    "below_1cm": 106,
+    "hip_span_m": [
+      0.21820937376469374,
+      0.07280173117760569,
+      0.14752721786499023
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -0.00011864747477829951,
+    "max_mesh_cm": 2.314784239842993e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.21820937283337116,
+      0.0728017456131056,
+      0.14657217264175415
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.5724917668904936,
+    "max_mesh_cm": 11.510432532051595,
+    "below_1cm": 98,
+    "hip_span_m": [
+      0.049765404604841024,
+      0.06877529341727495,
+      0.2971022129058838
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -7.83532215109517e-05,
+    "max_mesh_cm": 11.510432532051595,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.04976540457573719,
+      0.06877529341727495,
+      0.2846298813819885
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.3201787862982428,
+    "max_mesh_cm": -1.0560914669241583,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.050582967698574066,
+      0.022245598025619984,
+      0.0010067224502563477
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -2.335061992653209e-05,
+    "max_mesh_cm": 5.592384866304201e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.05058296583592892,
+      0.022245598025619984,
+      0.0025371313095092773
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -2.0216859672274268,
+    "max_mesh_cm": 4.977862557390722,
+    "below_1cm": 43,
+    "hip_span_m": [
+      0.10573004558682442,
+      8.7967321483884,
+      0.08733880519866943
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -0.00013046945070982474,
+    "max_mesh_cm": 4.977862557390722,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.10573004558682442,
+      8.796733101364225,
+      0.12085074186325073
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -3.031654635449854,
+    "max_mesh_cm": -0.7784551736023104,
+    "below_1cm": 110,
+    "hip_span_m": [
+      0.13825488463044167,
+      0.1252832729369402,
+      0.45461857318878174
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -0.00015632529368758696,
+    "max_mesh_cm": 5.8778206835086166e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13825490325689316,
+      0.12528329342603683,
+      0.4360077679157257
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.6522567514385855,
+    "max_mesh_cm": 4.3154821004662836,
+    "below_1cm": 44,
+    "hip_span_m": [
+      0.13788128271698952,
+      5.966451730579138,
+      0.10319125652313232
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -9.305938704073924e-05,
+    "max_mesh_cm": 4.564349746326002,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.13788128271698952,
+      5.966451726621017,
+      0.10378754138946533
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.516324074944464,
+    "max_mesh_cm": -0.49606382661124826,
+    "below_1cm": 99,
+    "hip_span_m": [
+      2.121608069166541,
+      1.7885407753055915,
+      0.04370301961898804
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -7.075421137869853e-05,
+    "max_mesh_cm": 0.20911239273289084,
+    "below_1cm": 0,
+    "hip_span_m": [
+      2.12160830758512,
+      1.7885407748399302,
+      0.04723149538040161
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.824115755042044,
+    "max_mesh_cm": -0.011709591379371886,
+    "below_1cm": 107,
+    "hip_span_m": [
+      0.11295230127871037,
+      5.361162809072994,
+      0.04238814115524292
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -7.057376762986678e-05,
+    "max_mesh_cm": 0.2703403094727719,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11295230966061354,
+      5.361163761117496,
+      0.05235874652862549
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.6949943993296301,
+    "max_mesh_cm": -1.5492232311572707,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.022913548164069653,
+      0.009079740848392248,
+      0.0021812915802001953
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-ardyrep-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -3.0174740572874725e-05,
+    "max_mesh_cm": 5.387857697769505e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.022913548164069653,
+      0.009079740266315639,
+      0.0036268234252929688
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "back.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.7350014094319022,
+    "max_mesh_cm": 0.43039892054537177,
+    "below_1cm": 31,
+    "hip_span_m": [
+      0.27751605212688446,
+      5.45296398550272,
+      0.052001357078552246
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "back.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -3.619632309437293e-05,
+    "max_mesh_cm": 1.299501603463682,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.2775161415338516,
+      5.45296398177743,
+      0.05180025100708008
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "dance.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.5869449619259512,
+    "max_mesh_cm": -0.8026438560392535,
+    "below_1cm": 111,
+    "hip_span_m": [
+      0.11007070168852806,
+      0.11251378059387207,
+      0.09843987226486206
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "dance.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -8.190970959276456e-05,
+    "max_mesh_cm": 2.5099254230553925e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11007070913910866,
+      0.11251378059387207,
+      0.09624171257019043
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "jump.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.3467937503065741,
+    "max_mesh_cm": 0.9530872311387384,
+    "below_1cm": 62,
+    "hip_span_m": [
+      0.11087838560342789,
+      0.0653955265879631,
+      0.1388130784034729
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "jump.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -7.969199771196145e-05,
+    "max_mesh_cm": 1.1502295937333429,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.11087838932871819,
+      0.0653955303132534,
+      0.13293808698654175
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "reach.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.521198151638714,
+    "max_mesh_cm": 0.24243828094938635,
+    "below_1cm": 73,
+    "hip_span_m": [
+      0.142989631742239,
+      0.10029507428407669,
+      0.05038267374038696
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "reach.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -4.336750691891211e-05,
+    "max_mesh_cm": 5.636549929022294e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1429896391928196,
+      0.10029507428407669,
+      0.03848522901535034
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "run.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -2.110433930536715,
+    "max_mesh_cm": 3.8569584693703973,
+    "below_1cm": 30,
+    "hip_span_m": [
+      0.825339158764109,
+      8.045052908360958,
+      0.09765249490737915
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "run.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -9.758212229371566e-05,
+    "max_mesh_cm": 3.8569584693703973,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.8253391585312784,
+      8.045052904635668,
+      0.10261982679367065
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "squat.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.5247517991866744,
+    "max_mesh_cm": -0.5386887379046357,
+    "below_1cm": 43,
+    "hip_span_m": [
+      0.10393851436674595,
+      0.1730773150920868,
+      0.32606327533721924
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "squat.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -0.0002474784906780769,
+    "max_mesh_cm": 3.334436939894658e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.1039385050535202,
+      0.1730773188173771,
+      0.33068519830703735
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "stop.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -2.3337330464329398,
+    "max_mesh_cm": 3.6964494939837778,
+    "below_1cm": 80,
+    "hip_span_m": [
+      0.4336454439908266,
+      5.648464952246286,
+      0.11705654859542847
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "stop.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -9.59057416594078e-05,
+    "max_mesh_cm": 3.6964494939837778,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.43364547193050385,
+      5.6484654262894765,
+      0.10552012920379639
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "turn.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.6663279179539359,
+    "max_mesh_cm": 0.14791518635490775,
+    "below_1cm": 84,
+    "hip_span_m": [
+      3.670241119340062,
+      2.0621553752571344,
+      0.04122287034988403
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "turn.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -5.5078888294701756e-05,
+    "max_mesh_cm": 0.7063460275475109,
+    "below_1cm": 0,
+    "hip_span_m": [
+      3.670240642502904,
+      2.062155374325812,
+      0.04756808280944824
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "walk.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.734408343216387,
+    "max_mesh_cm": 0.7619991172049367,
+    "below_1cm": 78,
+    "hip_span_m": [
+      0.7836879882379435,
+      6.1302483240142465,
+      0.04929041862487793
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "walk.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -6.538164427638549e-05,
+    "max_mesh_cm": 0.7619991172049367,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.7836880478425883,
+      6.130248323082924,
+      0.05575042963027954
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "wave.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -1.6092423144783652,
+    "max_mesh_cm": -1.4187966268565333,
+    "below_1cm": 120,
+    "hip_span_m": [
+      0.018477865494787693,
+      0.014940171036869287,
+      0.0032992959022521973
+    ]
+  },
+  {
+    "asset": "testHD",
+    "model": "soma-rp-v1.2",
+    "file": "wave.locked.glb",
+    "vertices": 93133,
+    "min_mesh_cm": -2.7308013272886456e-05,
+    "max_mesh_cm": 4.543119018762809e-05,
+    "below_1cm": 0,
+    "hip_span_m": [
+      0.018477863632142544,
+      0.014940171036869287,
+      0.002319157123565674
+    ]
+  }
+]

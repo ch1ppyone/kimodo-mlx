@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1000" viewBox="0 0 1160 1000" role="img" aria-labelledby="title">
+<title id="title">Kimodo MLX character export, contact slip, floor clearance and timings</title>
+<rect x="0" y="0" width="1160.00" height="1000" rx="20" fill="#f1f4fa"/>
+<text x="36" y="43" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="700" text-anchor="start">KIMODO MLX   /   0.3.0                                        APPLE M4 MAX    •    BLENDER 5.3</text>
+<text x="36" y="91" font-family="Helvetica,Arial,sans-serif" font-size="36" fill="#152039" font-weight="700" text-anchor="start">Motion on 13 character files</text>
+<text x="36" y="124" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#475873" font-weight="400" text-anchor="start">520 GLB exports   /   62,400 frames   /   Two checkpoints   /   Ten actions</text>
+<rect x="868" y="77" width="18.00" height="10" rx="5" fill="#7056c9"/>
+<text x="894" y="88" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#7056c9" font-weight="700" text-anchor="start">Raw</text>
+<rect x="972" y="77" width="18.00" height="10" rx="5" fill="#00846e"/>
+<text x="998" y="88" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#00846e" font-weight="700" text-anchor="start">Foot Lock</text>
+<rect x="32" y="151" width="538.00" height="489" rx="14" fill="white"/>
+<text x="54" y="185" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#152039" font-weight="700" text-anchor="start">Foot motion during contact</text>
+<text x="54" y="210" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Mean horizontal speed per clip, cm/s</text>
+<text x="54" y="247" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Walk</text>
+<rect x="175" y="233" width="185.20" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="247" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">7.44</text>
+<rect x="175" y="244" width="117.56" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="247" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">4.72</text>
+<text x="54" y="286" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Run</text>
+<rect x="175" y="272" width="162.21" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="286" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">6.51</text>
+<rect x="175" y="283" width="91.55" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="286" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">3.68</text>
+<text x="54" y="325" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Stop</text>
+<rect x="175" y="311" width="96.39" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="325" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">3.87</text>
+<rect x="175" y="322" width="46.31" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="325" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">1.86</text>
+<text x="54" y="364" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Turn</text>
+<rect x="175" y="350" width="203.77" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="364" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">8.18</text>
+<rect x="175" y="361" width="116.60" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="364" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">4.68</text>
+<text x="54" y="403" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Back</text>
+<rect x="175" y="389" width="186.27" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="403" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">7.48</text>
+<rect x="175" y="400" width="122.74" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="403" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">4.93</text>
+<text x="54" y="442" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Jump</text>
+<rect x="175" y="428" width="59.16" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="442" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">2.38</text>
+<rect x="175" y="439" width="25.55" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="442" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">1.03</text>
+<text x="54" y="481" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Squat</text>
+<rect x="175" y="467" width="53.51" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="481" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">2.15</text>
+<rect x="175" y="478" width="27.39" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="481" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">1.10</text>
+<text x="54" y="520" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Wave</text>
+<rect x="175" y="506" width="31.34" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="520" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">1.26</text>
+<rect x="175" y="517" width="9.36" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="520" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.38</text>
+<text x="54" y="559" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Reach</text>
+<rect x="175" y="545" width="71.56" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="559" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">2.87</text>
+<rect x="175" y="556" width="15.81" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="559" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.64</text>
+<text x="54" y="598" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Dance</text>
+<rect x="175" y="584" width="203.60" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="598" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">8.18</text>
+<rect x="175" y="595" width="110.01" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="598" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">4.42</text>
+<rect x="590" y="151" width="538.00" height="489" rx="14" fill="white"/>
+<text x="612" y="185" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#152039" font-weight="700" text-anchor="start">Mesh below the floor</text>
+<text x="612" y="210" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Frames over 1 cm below rest minimum, %</text>
+<text x="612" y="247" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Walk</text>
+<rect x="733" y="233" width="220.99" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="247" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">88.8</text>
+<rect x="733" y="244" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="247" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="286" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Run</text>
+<rect x="733" y="272" width="180.60" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="286" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">72.5</text>
+<rect x="733" y="283" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="286" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="325" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Stop</text>
+<rect x="733" y="311" width="177.17" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="325" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">71.2</text>
+<rect x="733" y="322" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="325" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="364" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Turn</text>
+<rect x="733" y="350" width="212.13" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="364" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">85.2</text>
+<rect x="733" y="361" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="364" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="403" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Back</text>
+<rect x="733" y="389" width="203.27" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="403" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">81.6</text>
+<rect x="733" y="400" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="403" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="442" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Jump</text>
+<rect x="733" y="428" width="166.80" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="442" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">67.0</text>
+<rect x="733" y="439" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="442" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="481" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Squat</text>
+<rect x="733" y="467" width="195.45" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="481" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">78.5</text>
+<rect x="733" y="478" width="20.43" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="481" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">8.2</text>
+<text x="612" y="520" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Wave</text>
+<rect x="733" y="506" width="209.89" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="520" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">84.3</text>
+<rect x="733" y="517" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="520" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="559" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Reach</text>
+<rect x="733" y="545" width="163.85" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="559" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">65.8</text>
+<rect x="733" y="556" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="559" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<text x="612" y="598" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Dance</text>
+<rect x="733" y="584" width="224.10" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="598" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">90.0</text>
+<rect x="733" y="595" width="0.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="598" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">0.0</text>
+<rect x="32" y="656" width="538.00" height="333" rx="14" fill="white"/>
+<text x="54" y="690" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#152039" font-weight="700" text-anchor="start">Contact slip by character</text>
+<text x="54" y="715" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Mean of both checkpoints, cm/s</text>
+<text x="54" y="752" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Vuena ×8</text>
+<rect x="175" y="738" width="162.58" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="752" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">5.22</text>
+<rect x="175" y="749" width="89.58" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="752" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">2.88</text>
+<text x="54" y="791" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Mixamo</text>
+<rect x="175" y="777" width="173.44" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="791" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">5.57</text>
+<rect x="175" y="788" width="101.21" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="791" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">3.25</text>
+<text x="54" y="830" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">CHAR-02</text>
+<rect x="175" y="816" width="235.29" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="830" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">7.56</text>
+<rect x="175" y="827" width="117.29" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="830" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">3.77</text>
+<text x="54" y="869" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Test 24</text>
+<rect x="175" y="855" width="108.99" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="869" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">3.50</text>
+<rect x="175" y="866" width="58.21" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="869" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">1.87</text>
+<text x="54" y="908" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Test 53</text>
+<rect x="175" y="894" width="108.98" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="908" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">3.50</text>
+<rect x="175" y="905" width="58.21" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="908" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">1.87</text>
+<text x="54" y="947" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Test HD</text>
+<rect x="175" y="933" width="108.80" height="7" rx="3" fill="#7056c9"/>
+<text x="483" y="947" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">3.50</text>
+<rect x="175" y="944" width="58.14" height="7" rx="3" fill="#00846e"/>
+<text x="548" y="947" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">1.87</text>
+<rect x="590" y="656" width="538.00" height="333" rx="14" fill="white"/>
+<text x="612" y="690" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#152039" font-weight="700" text-anchor="start">GLB export time</text>
+<text x="612" y="715" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Median including disk write, excluding generation, ms</text>
+<text x="612" y="752" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Vuena ×8</text>
+<rect x="733" y="738" width="66.61" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="752" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">10.7</text>
+<rect x="733" y="749" width="123.80" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="752" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">19.9</text>
+<text x="612" y="791" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Mixamo</text>
+<rect x="733" y="777" width="66.54" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="791" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">10.7</text>
+<rect x="733" y="788" width="124.00" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="791" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">19.9</text>
+<text x="612" y="830" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">CHAR-02</text>
+<rect x="733" y="816" width="108.71" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="830" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">17.5</text>
+<rect x="733" y="827" width="167.99" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="830" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">27.0</text>
+<text x="612" y="869" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Test 24</text>
+<rect x="733" y="855" width="88.75" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="869" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">14.3</text>
+<rect x="733" y="866" width="156.06" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="869" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">25.1</text>
+<text x="612" y="908" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Test 53</text>
+<rect x="733" y="894" width="107.14" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="908" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">17.2</text>
+<rect x="733" y="905" width="175.12" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="908" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">28.1</text>
+<text x="612" y="947" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Test HD</text>
+<rect x="733" y="933" width="106.43" height="7" rx="3" fill="#7056c9"/>
+<text x="1041" y="947" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#7056c9" font-weight="600" text-anchor="end">17.1</text>
+<rect x="733" y="944" width="201.30" height="7" rx="3" fill="#00846e"/>
+<text x="1106" y="947" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#00846e" font-weight="600" text-anchor="end">32.3</text>
+</svg>

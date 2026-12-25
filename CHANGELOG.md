@@ -1,5 +1,12 @@
 # Changes
 
+## 0.3.0 · Animate your character
+
+- Add `kimodo-mlx animate` for skinned GLB characters, Mixamo names and optional FBX With Skin import through Blender. Keep prior GLB clips and refuse to overwrite files.
+- Reuse existing Kimodo MLX NPZ files, configure body roles by name and add named animations through the Python API.
+- Add optional target Foot Lock using leg IK, deformed mesh heights and airborne source clearance. The BVH solver and model inference stay unchanged.
+- Verify 520 exports on 13 character files. See [measurements, charts and limitations](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md).
+
 ## 0.2.1 · 20 December 2026 · Installation fix
 
 - Constrain Tokenizers to the compatible 0.x API. A fresh install of 0.2.0 could select 1.0, which removed the padding and truncation methods used by both text encoders. Add a portable regression test. The MLX code, weights, measurements and Blender 0.2.0 extension are unchanged.

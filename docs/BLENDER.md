@@ -1,8 +1,12 @@
 # Kimodo MLX → Blender
 
+## Animate a skinned character
+
+The [0.3.0 character command](USAGE.md#animate-a-character) exports a rigged GLB with a new action. In Blender, set the scene to 30 fps and use **File → Import → glTF 2.0**. Select the imported armature in the Action Editor. The default new action is named `Kimodo`. It starts at frame zero. The separate BVH extension below continues to create a SOMA source armature.
+
 ## Generate local motion
 
-Install the [0.2.1 Python wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_mlx-0.2.1-py3-none-any.whl) on Apple Silicon. Run `kimodo-mlx download --all --text-encoder qwen` in the desired working directory. To use Llama, prepare its weights separately with `kimodo-mlx download --all --with-text`.
+Install the [0.3.0 Python wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.3.0/kimodo_mlx-0.3.0-py3-none-any.whl) on Apple Silicon. Run `kimodo-mlx download --all --text-encoder qwen` in the desired working directory. To use Llama, prepare its weights separately with `kimodo-mlx download --all --with-text`.
 
 1. Download [Kimodo BVH 0.2.0](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_bvh-0.2.0.zip) or build with `blender --command extension build --source-dir blender/kimodo_bvh --output-dir dist`. Install the resulting 0.2.0 ZIP from disk and enable the BVH importer.
 2. In Object Mode open **N → Kimodo → Generate local motion**. Choose the trusted executable returned by `command -v kimodo-mlx` and the absolute `models` directory. Blender runs a local subprocess with your user permissions. It never installs MLX into Blender or fetches weights.

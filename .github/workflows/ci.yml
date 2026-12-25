@@ -45,6 +45,7 @@ jobs:
         run: |
           .venv/bin/python benchmarks/check_study.py
           .venv/bin/python benchmarks/check_qwen.py
+          .venv/bin/python benchmarks/figures/characters.py --check
       - name: Build and verify distributions
         run: |
           .venv/bin/python -m build --no-isolation

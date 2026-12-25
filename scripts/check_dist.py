@@ -50,6 +50,7 @@ def check_dist(folder):
             "uv.lock",
             "docs/PACKAGE.md",
             "tests/test_footwork.py",
+            "tests/test_characters.py",
             "benchmarks/study.py",
             "benchmarks/analyze_study.py",
             "benchmarks/prompts.json",

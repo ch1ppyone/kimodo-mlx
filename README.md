@@ -8,12 +8,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/Kimodo_MLX-0.2.1-5449c8?logo=github&amp;logoColor=white" alt="Kimodo MLX 0.2.1 on GitHub"></a>
+  <a href="https://github.com/ch1ppyone/kimodo-mlx/releases/tag/v0.3.0"><img src="https://img.shields.io/badge/Kimodo_MLX-0.3.0-5449c8?logo=github&amp;logoColor=white" alt="Kimodo MLX 0.3.0 on GitHub"></a>
   <a href="https://pypi.org/project/kimodo-mlx/"><img src="https://img.shields.io/pypi/v/kimodo-mlx.svg?label=PyPI&amp;logo=pypi&amp;logoColor=white&amp;color=3775A9&amp;style=flat" alt="Kimodo MLX on PyPI"></a>
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#animate-your-character">GLB and Mixamo</a> ·
   <a href="#blender">Blender</a> ·
   <a href="docs/GALLERY.md">Gallery</a> ·
   <a href="MODEL_CARD.md">Models</a> ·
@@ -21,7 +22,7 @@
   <a href="docs/USAGE.md">Guide</a>
 </p>
 
-Kimodo MLX runs both NVIDIA SOMA RP 1.2 checkpoints on Metal. Describe an action in English, guide it with an optional path or pose, and inspect the result in an offline 3D viewer. Export motion to BVH, NPZ or JSON. Inference runs locally without PyTorch or a server.
+Kimodo MLX runs both NVIDIA SOMA RP 1.2 checkpoints on Metal. Describe an action in English, guide it with an optional path or pose, and inspect the result in an offline 3D viewer. Animate a rigged GLB or Mixamo character, or export motion to BVH, NPZ or JSON. Inference runs locally without PyTorch or a server.
 
 <p align="center">
   <a href="docs/GALLERY.md#jump"><img src="media/soma-rp-v1.2/jump.gif" width="720" alt="Front and side views of the SOMA skeleton jumping"></a><br>
@@ -33,16 +34,33 @@ Both views show the same Kimodo generation. The GIF plots 30 joints from the 77-
 
 **Reference check.** Across [50 prompts and two checkpoints](#measurements), 26 of 100 pairs met the 1 mm target with default BF16 text. All 100 met it with FP32 text in both runtimes.
 
-## Optional Qwen encoder · 0.2.1
+## Animate your character
+
+With [Kimodo MLX installed](#quick-start), use a self-contained, rigged humanoid GLB. The first command prepares the model. The second runs offline and writes a new file, preserving the original mesh, materials and existing GLB animations.
+
+~~~sh
+kimodo-mlx download --text-encoder qwen
+kimodo-mlx animate --character hero.glb --text-encoder qwen \
+  --prompt "A person walks forward and waves." --duration 4 --steps 30 \
+  --foot-lock --name Greeting --output greeting.glb
+~~~
+
+Mixamo bone names are recognized automatically. For a Mixamo FBX With Skin, supply the Blender executable with `--blender`. You can reuse a previous generation with `--clip walk.npz` instead of a prompt. See the [character guide](docs/USAGE.md#animate-a-character) for bone maps, Python usage and supported rigs.
+
+**520 exports checked in Blender.** Across 13 files and 20 source motions, target Foot Lock reduced mean contact speed from **5.03 to 2.74 cm/s**. Eight files share one skeleton. Squats can still put geometry below the floor. [Measurements, data and limitations](reports/characters/README.md)
+
+![Contact speed, mesh clearance and export timings on Apple Silicon](reports/characters/comparison.svg)
+
+## Optional Qwen encoder
 
 [Ubaada](https://github.com/ubaada/kimodo-qwen-adapter) trained the [LoRA and projector](https://huggingface.co/ubaada/kimodo-qwen3-0.6b-adapter). This project implements the encoder and adapter on MLX, integrates them with Kimodo and Blender, and measures their performance on Apple Silicon. Llama BF16 remains the default.
 
 [Offline 3D comparison](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/Kimodo-MLX-0.2.1-Compare.zip)
 
-Install from PyPI or use the [GitHub wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_mlx-0.2.1-py3-none-any.whl) for 0.2.1. The earlier 0.1.2 package does not include Qwen. Review the [terms](ATTRIBUTION.md) before downloading.
+Install from PyPI or use the [GitHub wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.3.0/kimodo_mlx-0.3.0-py3-none-any.whl) for 0.3.0. The earlier 0.1.2 package does not include Qwen. Review the [terms](ATTRIBUTION.md) before downloading.
 
 ```sh
-python -m pip install --upgrade kimodo-mlx==0.2.1
+python -m pip install --upgrade kimodo-mlx==0.3.0
 kimodo-mlx demo --text-encoder qwen --download
 kimodo-mlx demo --text-encoder qwen --encoder-bits 8
 kimodo-mlx demo --text-encoder qwen --encoder-bits 4 --motion-bits 4
@@ -54,10 +72,10 @@ The first demo verifies both original NVIDIA checkpoints, Qwen and the adapter, 
 
 ## Quick start
 
-Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. Install version 0.2.1 from [PyPI](https://pypi.org/project/kimodo-mlx/) in a virtual environment.
+Use an **Apple Silicon Mac** with Metal and **Python 3.12 or 3.13**. Install version 0.3.0 from [PyPI](https://pypi.org/project/kimodo-mlx/) in a virtual environment.
 
 ```sh
-python -m pip install --upgrade kimodo-mlx==0.2.1
+python -m pip install --upgrade kimodo-mlx==0.3.0
 ```
 
 Update the [Blender extension](#blender) separately.
@@ -94,7 +112,7 @@ Reuse the pipeline to keep weights and repeated prompts in memory. Joint positio
 For the research scripts and locked dependencies, clone the release with Git and use [uv](https://docs.astral.sh/uv/).
 
 ```sh
-git clone --branch v0.2.1 https://github.com/ch1ppyone/kimodo-mlx.git
+git clone --branch v0.3.0 https://github.com/ch1ppyone/kimodo-mlx.git
 cd kimodo-mlx
 uv sync --locked --python 3.12
 source .venv/bin/activate

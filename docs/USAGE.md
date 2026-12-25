@@ -4,9 +4,59 @@
 
 Run these examples from an activated source checkout on an Apple Silicon Mac. `kimodo-mlx diagnose` should show `"metal": true`. The package uses MLX for inference. Tokenization, initial noise, constraint preparation, skeletal reconstruction, optional correction and file I/O use the CPU.
 
+## Animate a character
+
+Start with a human character that has a skeleton and skin weights. Use one embedded GLB 2.0 file in its upright rest pose. The character can have existing animations. The new clip plays first in viewers that select the first action. Original animations and geometry stay in the output. Choose a fresh filename for each export.
+
+~~~sh
+kimodo-mlx download --text-encoder qwen
+kimodo-mlx animate --character hero.glb --text-encoder qwen \
+  --prompt "A person walks forward and waves with their right hand." \
+  --duration 4 --steps 30 --seed 42 --foot-lock --name Greeting --output greeting.glb
+~~~
+
+Use `--model soma-rp-ardyrep-v1.2` for the other checkpoint after downloading it. The model, text encoder, precision, constraints, heading and optional native correction flags work as in `generate`. Without an encoder selection the default remains Llama. To reuse an existing SOMA77 motion without loading the neural models, supply a Kimodo MLX NPZ and the prepared skeleton. The CLI keeps the file's frame count and 30 Hz timing.
+
+~~~sh
+kimodo-mlx animate --character hero.glb --clip walk.npz --name Walk --output walking.glb
+kimodo-mlx animate --character walking.glb --clip jump.npz --name Jump --output both.glb
+~~~
+
+For Mixamo, use the skinned character in GLB form or download an FBX **With Skin**. For a trusted FBX, provide your local Blender executable. Blender runs in the background with factory settings and script auto-execution disabled. The FBX path uses the rest mesh and skeleton, discards FBX animation and converts materials and skin weights using Blender's GLB exporter. Some materials, UV layers and influences beyond the strongest four may change. The GLB path runs directly in Python.
+
+~~~sh
+kimodo-mlx animate --character hero.fbx --clip walk.npz --foot-lock \
+  --blender /Applications/Blender.app/Contents/MacOS/Blender --output mixamo-walk.glb
+~~~
+
+### Bone names and limitations
+
+Automatic matching understands Mixamo names with or without the `mixamorig:` prefix, common humanoid names and side suffixes such as `upperarm.l`. The importer orders the spine by ancestry, scales hip travel by leg length, and maps limb directions in the character's rest frame. The GLB should have one skin, a Y-up rest pose, uniform positive scale and a neutral standing skeleton. The node transforms must describe the bind pose. Extra helper joints inherit their parents. Control rigs, arbitrary IK chains and automatic rigging are outside this release.
+
+Use `--bone-map roles.json` for nonstandard names. Keys are SOMA roles and values are exact, unique GLB joint names. An example mapping is `{"Hips":"BodyRoot","LeftLeg":"L_Thigh","LeftShin":"L_Calf"}`. Hips, Head, Arm, ForeArm, Hand, Leg, Shin and Foot are required, with Left and Right prefixes on each limb. Shoulder, ToeBase, Neck1, Neck2, Spine1, Spine2 and Chest are optional. If you override spine roles, supply the whole spine mapping. Fingers keep the character's rest pose.
+
+### Target Foot Lock
+
+`--foot-lock` first reduces horizontal drift with two-bone leg IK, then adjusts hip height using deformed lower-leg and foot vertices. It preserves horizontal hip travel and uses the source ankle and toe heights for airborne frames. This needs uncompressed dense positions, joint indices, inverse bind matrices and up to four weights per vertex. It does not simulate collisions with clothing, props or terrain. The printed `marker_below_rest_cm` measures bone markers relative to rest. Blender's separate mesh measurement includes clothing. Check [results and limitations](../reports/characters/README.md) before relying on deep squats.
+
+### Python
+
+~~~python
+from kimodo_mlx import Pipeline
+from kimodo_mlx.retarget import Retarget
+
+pipe = Pipeline(text_encoder="qwen")
+actor = Retarget("hero.glb", pipe.soma.full)
+clip = pipe.generate("A person waves with their right hand.", duration=4, steps=30)
+metrics = actor.bake(clip, "wave.glb", name="Wave", foot_lock=True)
+~~~
+
+Reuse `actor` to make separate outputs from the original character. Load the previous output as the next input to stack named actions. A duplicate clip name or an existing destination is an error.
+
+
 ## Qwen and Ubaada
 
-Use the [0.2.1 wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.2.1/kimodo_mlx-0.2.1-py3-none-any.whl) or this checkout. `download` and `demo --download` are the explicit network entry points. Both fetch missing files automatically and check the pinned revision, length and digest. A missing or corrupt asset in offline mode is an error. Re-run the same download command to repair it.
+Use the [0.3.0 wheel](https://github.com/ch1ppyone/kimodo-mlx/releases/download/v0.3.0/kimodo_mlx-0.3.0-py3-none-any.whl) or this checkout. `download` and `demo --download` are the explicit network entry points. Both fetch missing files automatically and check the pinned revision, length and digest. A missing or corrupt asset in offline mode is an error. Re-run the same download command to repair it.
 
 ```sh
 kimodo-mlx download --all --text-encoder qwen

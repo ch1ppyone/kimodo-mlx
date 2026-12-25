@@ -1,0 +1,181 @@
+{
+  "01_hero": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "03_knight": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "05_wizard": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "06_pirate": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "07_astronaut": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "08_robot": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "09_zombie": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "19_princess": {
+    "errors": 0,
+    "warnings": 0,
+    "codes": [],
+    "checked": 40
+  },
+  "character02": {
+    "errors": 0,
+    "warnings": 6,
+    "codes": [
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/47",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ],
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/48",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ],
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/49",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ],
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/50",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ],
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/51",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ],
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/52",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ]
+    ],
+    "checked": 40
+  },
+  "mixamo": {
+    "errors": 0,
+    "warnings": 5,
+    "codes": [
+      [
+        "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+        1,
+        "/meshes/0/primitives/0/material",
+        "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations."
+      ],
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/41",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ],
+      [
+        "IMAGE_FEATURES_UNSUPPORTED",
+        1,
+        "/images/0",
+        "Image contains unsupported features like non-default colorspace information, non-square pixels, or animation."
+      ],
+      [
+        "IMAGE_FEATURES_UNSUPPORTED",
+        1,
+        "/images/1",
+        "Image contains unsupported features like non-default colorspace information, non-square pixels, or animation."
+      ],
+      [
+        "IMAGE_FEATURES_UNSUPPORTED",
+        1,
+        "/images/2",
+        "Image contains unsupported features like non-default colorspace information, non-square pixels, or animation."
+      ]
+    ],
+    "checked": 40
+  },
+  "test24": {
+    "errors": 2,
+    "warnings": 1,
+    "codes": [
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/24",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ],
+      [
+        "ACCESSOR_VECTOR3_NON_UNIT",
+        0,
+        "/meshes/0/primitives/0/attributes/TANGENT",
+        "Vector3 at accessor indices 5800..5802 is not of unit length: 0."
+      ],
+      [
+        "ACCESSOR_VECTOR3_NON_UNIT",
+        0,
+        "/meshes/0/primitives/0/attributes/TANGENT",
+        "Vector3 at accessor indices 75464..75466 is not of unit length: 0."
+      ]
+    ],
+    "checked": 40
+  },
+  "test53": {
+    "errors": 0,
+    "warnings": 1,
+    "codes": [
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/53",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ]
+    ],
+    "checked": 40
+  },
+  "testHD": {
+    "errors": 0,
+    "warnings": 1,
+    "codes": [
+      [
+        "NODE_SKINNED_MESH_NON_ROOT",
+        1,
+        "/nodes/53",
+        "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh."
+      ]
+    ],
+    "checked": 40
+  }
+}

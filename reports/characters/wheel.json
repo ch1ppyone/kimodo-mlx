@@ -1,0 +1,330 @@
+{
+  "command": "kimodo-mlx animate --character FILE --text-encoder qwen --steps 30 --duration 3 --seed 42 --foot-lock --prompt 'A person waves with their right hand.' --output RESULT.glb",
+  "settings": {
+    "basic": [],
+    "slim": [
+      "--stream-encoder",
+      "--adapter-bits",
+      "8",
+      "--motion-bits",
+      "8"
+    ],
+    "fbx": [
+      "--blender",
+      "BLENDER"
+    ]
+  },
+  "profiles": {
+    "basic": "GLB · Qwen BF16",
+    "slim": "GLB · Qwen BF16 streamed, INT8 projection and INT8 motion",
+    "fbx": "FBX With Skin via Blender 5.3 · Qwen BF16"
+  },
+  "runs": [
+    {
+      "profile": "basic",
+      "seconds": 3.59,
+      "footprint_bytes": 2975024976,
+      "sha256": "45314c572385437203eadb4cce948341172ae223150da2c113f24a341ca491b3",
+      "metrics": {
+        "output": "basic.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.49825240088479894,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.3948249202994056,
+        "p95_slide_cm_s": 1.0799230253607321,
+        "marker_below_rest_cm": 0.0,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.00016220798715949059,
+          "text_s": 0.0997209589695558,
+          "diffusion_s": 1.0533098330488428,
+          "post_s": 0.0019652079790830612,
+          "total_s": 1.1551582079846412,
+          "fps": 77.91140588181375,
+          "active_bytes": 2077140492,
+          "cache_bytes": 556705712,
+          "peak_bytes": 2574664400
+        }
+      }
+    },
+    {
+      "profile": "slim",
+      "seconds": 2.54,
+      "footprint_bytes": 922600624,
+      "sha256": "4ac14ddaf1e43bac539f1a07f10fa63fbeb8aae5a9544b0e877f59a02a1d251d",
+      "metrics": {
+        "output": "slim.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.49825240088479894,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.3851935371689645,
+        "p95_slide_cm_s": 1.0749155213798027,
+        "marker_below_rest_cm": 0.0,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.00014704198110848665,
+          "text_s": 0.16409929108340293,
+          "diffusion_s": 1.0589412089902908,
+          "post_s": 0.0013585409615188837,
+          "total_s": 1.224546083016321,
+          "fps": 73.4966215222465,
+          "active_bytes": 422620684,
+          "cache_bytes": 153991992,
+          "peak_bytes": 576129336
+        }
+      }
+    },
+    {
+      "profile": "fbx",
+      "seconds": 3.73,
+      "footprint_bytes": 2975254280,
+      "sha256": "e47b4ef1c1a6546f03074bb12c80cba97ba6d9c177c24e6f4727a16616aead11",
+      "metrics": {
+        "output": "fbx.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.8936928351618768,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.45268615734844436,
+        "p95_slide_cm_s": 0.9578502301948219,
+        "marker_below_rest_cm": 0.45210662617390096,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.000161500065587461,
+          "text_s": 0.010837916983291507,
+          "diffusion_s": 0.9868875000393018,
+          "post_s": 0.0015780000248923898,
+          "total_s": 0.9994649171130732,
+          "fps": 90.04818324185156,
+          "active_bytes": 2077140492,
+          "cache_bytes": 555345840,
+          "peak_bytes": 2574664400
+        }
+      }
+    },
+    {
+      "profile": "slim",
+      "seconds": 2.71,
+      "footprint_bytes": 914146432,
+      "sha256": "4ac14ddaf1e43bac539f1a07f10fa63fbeb8aae5a9544b0e877f59a02a1d251d",
+      "metrics": {
+        "output": "slim2.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.49825240088479894,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.3851935371689645,
+        "p95_slide_cm_s": 1.0749155213798027,
+        "marker_below_rest_cm": 0.0,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.0001893340377137065,
+          "text_s": 0.22586362494621426,
+          "diffusion_s": 1.075591583037749,
+          "post_s": 0.0014029579469934106,
+          "total_s": 1.3030474999686703,
+          "fps": 69.06885589524856,
+          "active_bytes": 422620684,
+          "cache_bytes": 153991992,
+          "peak_bytes": 576129336
+        }
+      }
+    },
+    {
+      "profile": "fbx",
+      "seconds": 3.39,
+      "footprint_bytes": 2977318664,
+      "sha256": "e47b4ef1c1a6546f03074bb12c80cba97ba6d9c177c24e6f4727a16616aead11",
+      "metrics": {
+        "output": "fbx2.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.8936928351618768,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.45268615734844436,
+        "p95_slide_cm_s": 0.9578502301948219,
+        "marker_below_rest_cm": 0.45210662617390096,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.00015429197810590267,
+          "text_s": 0.009576792013831437,
+          "diffusion_s": 1.0148675829404965,
+          "post_s": 0.0024720830842852592,
+          "total_s": 1.027070750016719,
+          "fps": 87.62784842089499,
+          "active_bytes": 2077140492,
+          "cache_bytes": 555362224,
+          "peak_bytes": 2574664400
+        }
+      }
+    },
+    {
+      "profile": "basic",
+      "seconds": 2.41,
+      "footprint_bytes": 2967881480,
+      "sha256": "45314c572385437203eadb4cce948341172ae223150da2c113f24a341ca491b3",
+      "metrics": {
+        "output": "basic2.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.49825240088479894,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.3948249202994056,
+        "p95_slide_cm_s": 1.0799230253607321,
+        "marker_below_rest_cm": 0.0,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.00014649995137006044,
+          "text_s": 0.006739250035025179,
+          "diffusion_s": 1.0030824579298496,
+          "post_s": 0.0016006670193746686,
+          "total_s": 1.0115688749356195,
+          "fps": 88.97070899470684,
+          "active_bytes": 2077140492,
+          "cache_bytes": 552642480,
+          "peak_bytes": 2574664400
+        }
+      }
+    },
+    {
+      "profile": "fbx",
+      "seconds": 3.38,
+      "footprint_bytes": 2984396528,
+      "sha256": "e47b4ef1c1a6546f03074bb12c80cba97ba6d9c177c24e6f4727a16616aead11",
+      "metrics": {
+        "output": "fbx3.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.8936928351618768,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.45268615734844436,
+        "p95_slide_cm_s": 0.9578502301948219,
+        "marker_below_rest_cm": 0.45210662617390096,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.00014474999625235796,
+          "text_s": 0.009361833101138473,
+          "diffusion_s": 1.0063916669460014,
+          "post_s": 0.0016457500169053674,
+          "total_s": 1.0175440000602975,
+          "fps": 88.4482636570672,
+          "active_bytes": 2077140492,
+          "cache_bytes": 555231152,
+          "peak_bytes": 2574664400
+        }
+      }
+    },
+    {
+      "profile": "basic",
+      "seconds": 2.49,
+      "footprint_bytes": 2974811912,
+      "sha256": "45314c572385437203eadb4cce948341172ae223150da2c113f24a341ca491b3",
+      "metrics": {
+        "output": "basic3.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.49825240088479894,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.3948249202994056,
+        "p95_slide_cm_s": 1.0799230253607321,
+        "marker_below_rest_cm": 0.0,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.0001598750241100788,
+          "text_s": 0.017361082951538265,
+          "diffusion_s": 1.0255801670718938,
+          "post_s": 0.0021087080240249634,
+          "total_s": 1.0452098330715671,
+          "fps": 86.10711184711708,
+          "active_bytes": 2077140492,
+          "cache_bytes": 556705712,
+          "peak_bytes": 2574664400
+        }
+      }
+    },
+    {
+      "profile": "slim",
+      "seconds": 2.82,
+      "footprint_bytes": 915801240,
+      "sha256": "4ac14ddaf1e43bac539f1a07f10fa63fbeb8aae5a9544b0e877f59a02a1d251d",
+      "metrics": {
+        "output": "slim3.glb",
+        "animation": "Kimodo",
+        "foot_lock": true,
+        "frames": 90,
+        "joints": 22,
+        "leg_scale": 0.49825240088479894,
+        "contact_pairs": 356,
+        "slide_cm_s": 0.3851935371689645,
+        "p95_slide_cm_s": 1.0749155213798027,
+        "marker_below_rest_cm": 0.0,
+        "generation": {
+          "batch": 1,
+          "frames": 90,
+          "steps": 30,
+          "seed": 42,
+          "correct": false,
+          "prep_s": 0.0001469579292461276,
+          "text_s": 0.1672255420126021,
+          "diffusion_s": 1.2655352499568835,
+          "post_s": 0.001649791025556624,
+          "total_s": 1.4345575409242883,
+          "fps": 62.73711401078609,
+          "active_bytes": 422620684,
+          "cache_bytes": 153991992,
+          "peak_bytes": 576129336
+        }
+      }
+    }
+  ]
+}

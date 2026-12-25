@@ -1,0 +1,77 @@
+"""Small bent-leg rig with a sleeve that can swing below the soles."""
+
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from kimodo_mlx import ground
+from kimodo_mlx.retarget import Retarget
+
+
+@pytest.fixture
+def crouch():
+    target = Retarget.__new__(Retarget)
+    target.rest = {"Hips": [0, 0.6, 0], "RightHand": [-0.3, 0.5, 0]}
+    target.parent = {"RightHand": "Hips"}
+    for side, x in (("Left", 0.1), ("Right", -0.1)):
+        leg, shin, foot = (side + k for k in ("Leg", "Shin", "Foot"))
+        target.rest.update({leg: [x, 0.6, 0], shin: [x, 0.35, 0.3], foot: [x, 0.1, 0]})
+        target.parent.update({leg: "Hips", shin: leg, foot: shin})
+    target.rest = {k: np.array(v) for k, v in target.rest.items()}
+    target.roles = {k: i for i, k in enumerate(target.rest)}
+    xyz = np.array([[0.1, 0, 0], [-0.1, 0, 0], [-0.95, 0.5, 0]])
+    joints = np.array([[target.roles[k]] for k in ("LeftFoot", "RightFoot", "RightHand")])
+    bind = np.tile(np.eye(4), (len(target.roles), 1, 1))
+    target.character = SimpleNamespace(
+        names=target.roles.values(), skin=lambda: [(xyz, joints, np.ones_like(joints), bind)]
+    )
+    root = np.tile(target.rest["Hips"], (15, 1))
+    deltas = {k: np.tile(np.eye(3), (len(root), 1, 1)) for k in target.roles}
+    return target, root, deltas
+
+
+def test_sleeve_clears_floor_without_moving_either_foot(crouch):
+    target, root, deltas = crouch
+    deltas["RightHand"][7] = [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+    ground.adjust(target, root, deltas, np.ones((len(root), 6), bool), np.zeros(len(root)))
+    p = target._positions(root, deltas)
+    assert p["RightHand"][7, 1] == pytest.approx(0.65)
+    assert root[0, 1] == root[-1, 1] == 0.6
+    assert 0.6 < root[6, 1] < root[7, 1]
+    for side in ("Left", "Right"):
+        foot = side + "Foot"
+        np.testing.assert_allclose(p[foot], np.tile(target.rest[foot], (len(root), 1)), atol=1e-8)
+    np.testing.assert_allclose(ground.clearance(target, root, deltas), 0, atol=1e-8)
+
+
+def test_lift_limited_by_shorter_leg(crouch):
+    target, root, deltas = crouch
+    target.rest["RightShin"][2] = 0.1
+    ground._extend(target._positions(root, deltas), deltas, root, np.ones(len(root)))
+    p = target._positions(root, deltas)
+    assert np.all((root[:, 1] > 0.6) & (root[:, 1] < 0.64))
+    np.testing.assert_allclose(p["LeftFoot"][:, 1], 0.1)
+    np.testing.assert_allclose(p["RightFoot"][:, 1], 0.1)
+
+
+def test_stance_and_flight_use_sole_height(crouch):
+    target, root, deltas = crouch
+    root[:, 1] += 0.1
+    flight = np.zeros(len(root))
+    flight[4:11] = 0.3
+    flight[7] = 0.05
+    ground.adjust(target, root, deltas, (flight == 0)[:, None], flight)
+    gap = ground.clearance(target, root, deltas)
+    np.testing.assert_allclose(gap[[0, 5, 7, 14]], [0, 0.3, 0.1, 0], atol=1e-8)
+
+
+def test_singular_leg_keeps_both_original_poses(crouch):
+    target, root, deltas = crouch
+    target.rest["RightShin"][2] = 0
+    target.rest["RightShin"][1] = -0.05
+    before = root.copy()
+    ground._extend(target._positions(root, deltas), deltas, root, np.full(len(root), 0.1))
+    np.testing.assert_array_equal(root, before)
+    for rotation in deltas.values():
+        np.testing.assert_array_equal(rotation, np.tile(np.eye(3), (len(root), 1, 1)))

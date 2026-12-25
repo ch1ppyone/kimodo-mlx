@@ -15,7 +15,7 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen \
   --duration 4 --steps 30 --seed 42 --foot-lock --name Greeting --output greeting.glb
 ~~~
 
-Use `--model soma-rp-ardyrep-v1.2` for the other checkpoint after downloading it. The model, text encoder, precision, constraints, heading and optional native correction flags work as in `generate`. Without an encoder selection the default remains Llama. To reuse an existing SOMA77 motion without loading the neural models, supply a Kimodo MLX NPZ and the prepared skeleton. The CLI keeps the file's frame count and 30 Hz timing.
+Use `--model soma-rp-ardyrep-v1.2` for the other checkpoint after downloading it. The model, text encoder, precision, constraints, heading and optional native correction flags work as in `generate`. Without an encoder selection the default remains Llama. To reuse an existing SOMA77 motion without loading the neural models, supply a Kimodo MLX NPZ and the prepared skeleton. The CLI preserves the 30 Hz timing and keeps all frames unless you request a loop.
 
 ~~~sh
 kimodo-mlx animate --character hero.glb --clip walk.npz --name Walk --output walking.glb
@@ -29,6 +29,28 @@ kimodo-mlx animate --character hero.fbx --clip walk.npz --foot-lock \
   --blender /Applications/Blender.app/Contents/MacOS/Blender --output mixamo-walk.glb
 ~~~
 
+### Game actions in one GLB
+
+Use the [seven-action example](../examples/game-actions.json) from a source checkout or make a smaller JSON list. Each action needs a unique name and exactly one `prompt` or `clip`. NPZ paths resolve relative to the JSON file. For example, with `jump.npz` beside `moves.json`, use this list.
+
+~~~json
+[
+  {"name":"Walk","prompt":"A person walks straight ahead at a steady pace.","duration":4,"loop":true,"in_place":true},
+  {"name":"Jump","clip":"jump.npz"}
+]
+~~~
+
+~~~sh
+kimodo-mlx animate --character hero.glb --actions moves.json --text-encoder qwen \
+  --steps 30 --best-of 4 --foot-lock --stabilize --smooth 0.7 --output moves.glb
+~~~
+
+The exporter builds the new actions in list order, then retains all existing GLB clips. It writes one fresh output after all actions succeed. Each entry can override `foot_lock`, `stabilize`, `smooth`, `loop` and `in_place`. Prompt entries also accept `duration`, `seed` and `best_of`. Generation options apply only to prompts. Omit them for NPZ-only packs. All prompts share one pipeline and the same model settings.
+
+- **Loop** (`--loop`) searches for a repeating section, blends across its boundary and matches the first and last velocities in the exported local rotations and translation. Start with 3–5 seconds of steady locomotion or idle. The minimum is 16 frames. A single jump or punch can be cut down to a pause. Leave one-shot actions unlooped. Set repeat playback in your viewer or engine.
+- **Travel** (`--root-motion`, default) keeps translation on the hips. No separate root bone is added. For a moving cycle, accumulate `travel_xz_m` once per `duration_s` in the target frame. The final key closes the loop. Avoid playing it twice. **In place** (`--in-place`) removes linear horizontal travel while preserving sway, height and turns. Move your game character at the original velocity to keep the feet planted. Contact speed in the report accounts for this moving ground.
+- **Selection** (`--best-of N`) runs N consecutive seeds starting at `--seed` (42 by default). It reports each candidate, its score and the selected seed when N exceeds one. The lowest score wins, with ties going to the earliest seed. Inference cost scales with N. The rule favors low contact drift and small changes in angular velocity. It can prefer a less energetic action and cannot check whether a clip matches the text.
+
 ### Bone names and limitations
 
 Automatic matching understands Mixamo names with or without the `mixamorig:` prefix, common humanoid names and side suffixes such as `upperarm.l`. The importer orders the spine by ancestry, scales hip travel by leg length, and maps limb directions in the character's rest frame. The GLB should have one skin, a Y-up rest pose, uniform positive scale and a neutral standing skeleton. The node transforms must describe the bind pose. Extra helper joints inherit their parents. Control rigs, arbitrary IK chains and automatic rigging are outside this release.
@@ -37,7 +59,9 @@ Use `--bone-map roles.json` for nonstandard names. Keys are SOMA roles and value
 
 ### Target Foot Lock
 
-`--foot-lock` first reduces horizontal drift with two-bone leg IK, then adjusts hip height using deformed lower-leg and foot vertices. It preserves horizontal hip travel and uses the source ankle and toe heights for airborne frames. This needs uncompressed dense positions, joint indices, inverse bind matrices and up to four weights per vertex. It does not simulate collisions with clothing, props or terrain. The printed `marker_below_rest_cm` measures bone markers relative to rest. Blender's separate mesh measurement includes clothing. Check [results and limitations](../reports/characters/README.md) before relying on deep squats.
+`--foot-lock` first reduces horizontal drift with two-bone leg IK, then adjusts hip height using deformed lower-leg and foot vertices. It preserves horizontal hip travel and uses the source ankle and toe heights for airborne frames. This needs uncompressed dense positions, joint indices, inverse bind matrices and up to four weights per vertex. For deep crouches it checks upper-body vertices and extends the legs within reach while holding the ankles. Geometry with mixed thigh weights, extreme proportions and uneven terrain can still intersect the floor. The printed `marker_below_rest_cm` measures bone markers relative to rest. Blender's separate mesh measurement includes clothing. Check [results and limitations](../reports/characters/README.md) before relying on deep squats.
+
+`--stabilize` corrects isolated bend reversals at elbows and knees. It checks the forearm and wrist against a rounded torso volume fitted to the character, limiting the shoulder correction to 20 degrees. This approximation cannot certify clearance from the actual skin or clothing. `--smooth` applies a three-frame filter before these corrections. It uses 0.7 when given without a number, takes values from 0 to 1 and defaults to off. Fast rotations receive less smoothing. The filter leaves vertical hip motion unchanged.
 
 ### Python
 
@@ -49,9 +73,15 @@ pipe = Pipeline(text_encoder="qwen")
 actor = Retarget("hero.glb", pipe.soma.full)
 clip = pipe.generate("A person waves with their right hand.", duration=4, steps=30)
 metrics = actor.bake(clip, "wave.glb", name="Wave", foot_lock=True)
+
+walk = pipe.generate("A person walks at a steady pace.", duration=4, steps=30)
+actor.write("actions.glb", {
+    "Wave": actor.prepare(clip, stabilize=True, smooth=0.7),
+    "Walk": actor.prepare(walk, foot_lock=True, loop=True, in_place=True),
+})
 ~~~
 
-Reuse `actor` to make separate outputs from the original character. Load the previous output as the next input to stack named actions. A duplicate clip name or an existing destination is an error.
+Reuse `actor` to make separate outputs from the original character. Keep each prepared take with the actor that produced it. Read its `.metrics` before writing. A duplicate clip name or an existing destination is an error.
 
 
 ## Qwen and Ubaada

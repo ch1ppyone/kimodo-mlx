@@ -128,14 +128,23 @@ class Character:
             raise FileExistsError(f"Output already exists: {path}")
         return path
 
-    def write(self, output, name, hips, translation, rotations):
+    def check_names(self, names):
+        existing = {a.get("name") for a in self.doc.get("animations", [])}
+        if (
+            not names
+            or any(not isinstance(n, str) or not n.strip() for n in names)
+            or len(set(names)) != len(names)
+            or not existing.isdisjoint(names)
+        ):
+            raise ValueError("Choose nonempty, unique animation names distinct from existing clips")
+
+    def write(self, output, hips, actions):
         path = self.destination(output)
         # Work on copies of the edited collections so a character can be reused.
         doc = self.doc.copy()
         for key in ("accessors", "bufferViews", "nodes", "animations"):
             doc[key] = list(doc.get(key, []))
-        if not name.strip() or any(a.get("name") == name for a in doc["animations"]):
-            raise ValueError("Choose a nonempty, unique animation name with --name")
+        self.check_names(list(actions))
         extra = bytearray()
 
         def accessor(array, kind):
@@ -156,9 +165,6 @@ class Character:
             extra.extend(values.tobytes())
             return len(doc["accessors"]) - 1
 
-        times = accessor(np.arange(len(translation)) / 30, "SCALAR")
-        channels, samplers = [], []
-
         def channel(i, prop, values, kind):
             node = doc["nodes"][i]
             if "matrix" in node:
@@ -174,11 +180,17 @@ class Character:
             channels.append({"sampler": len(samplers), "target": {"node": i, "path": prop}})
             samplers.append({"input": times, "output": accessor(values, kind), "interpolation": "LINEAR"})
 
-        channel(hips, "translation", translation, "VEC3")
-        qs = quaternions(np.stack(list(rotations.values()), axis=1))
-        for i, values in zip(rotations, qs.transpose(1, 0, 2), strict=True):
-            channel(i, "rotation", values, "VEC4")
-        doc["animations"].insert(0, {"name": name, "channels": channels, "samplers": samplers})
+        new_animations = []
+        for name, take in actions.items():
+            translation, rotations = take.translation, take.rotations
+            times = accessor(np.arange(len(translation)) / 30, "SCALAR")
+            channels, samplers = [], []
+            channel(hips, "translation", translation, "VEC3")
+            qs = quaternions(np.stack(list(rotations.values()), axis=1))
+            for i, values in zip(rotations, qs.transpose(1, 0, 2), strict=True):
+                channel(i, "rotation", values, "VEC4")
+            new_animations.append({"name": name, "channels": channels, "samplers": samplers})
+        doc["animations"][:0] = new_animations
         size = len(self.data) + len(extra)
         doc["buffers"] = [dict(doc["buffers"][0], byteLength=size)]
         meta = json.dumps(doc, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()

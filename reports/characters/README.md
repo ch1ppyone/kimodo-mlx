@@ -4,9 +4,43 @@ Kimodo MLX 0.3.0 · Apple M4 Max, 48 GiB · Blender 5.3 · Python 3.12 · MLX 0.
 
 [Usage](../../docs/USAGE.md#animate-a-character) · [Character and clip results](results.json) · [Blender geometry](blender.json) · [Validator diagnostics](validator.json) · [Generation timings and prompts](timing.json)
 
-![Contact speed, floor crossings and export time by motion and rig](comparison.svg)
+![Three passes on the same inputs and a separate four-seed study](gameplay.svg)
 
-## What changed
+## Target corrections
+
+We replayed the same 20 saved motions on the same 13 files with updated Foot Lock, limb stabilization and smoothing at 0.7. This adds 260 Blender imports to the original 520. No loops or seed selection were used for this comparison.
+
+| Measurement | Earlier Foot Lock | Updated pass |
+| --- | ---: | ---: |
+| Mean contact speed per export | 2.74 cm/s | 2.71 cm/s |
+| Frames deeper than 1 cm below rest height | 256 / 31,200 | 0 / 31,200 |
+| Worst depth below rest height | 20.10 cm | 0.039 cm |
+| Median export time | 23.71 ms | 40.44 ms |
+| 95th percentile export time | 33.03 ms | 54.03 ms |
+
+The new pass checks upper-body geometry during deep crouches and raises the hips as far as leg reach allows. Princess still crossed the floor by 0.39 mm. The ground is flat. Clearance on new rigs depends on skin weights, limb lengths and the motion. Comparing two passes cannot isolate the effect of smoothing.
+
+At the arm correction stage, 2,876 out of 62,400 arm observations intersected a rounded torso volume before correction and zero after. Each arm counts once per frame. The test samples nine points from elbow to wrist. It does not check the actual body surface, the fingers or clothing. The guard stops at 20 degrees. No new glTF validator errors or warnings appeared.
+
+[Updated timings and arm observations](polished/results.json) · [Blender geometry](polished/blender.json) · [Validator diagnostics](polished/validator.json)
+
+## Motion loops
+
+We reloaded 156 animation tracks from 13 multi-action GLBs for walking forward, running and walking backward. The files cover both checkpoints and both travel modes. All 78 in-place tracks had identical first and last hip positions. With travel enabled, the end position differs by the reported horizontal displacement.
+
+Using serialized float32 keys and timestamps, the largest boundary difference was 0.00057 cm/s for hip velocity and 0.00065 degrees/s for local angular velocity. Median contact drift was 5.85 cm/s across these cycles. A continuous seam can still have sliding feet. Enable looping in the engine and accumulate travel or apply the matching ground speed. [Per-track measurements](cycles.json)
+
+## Choosing a take
+
+The [seven prompts](../../examples/game-actions.json) ran on both models with Qwen BF16, motion FP32, 30 steps and seeds 42–45. We reused those 56 motions on Test 53, Mixamo, Robot and Astronaut. The latter two share a skeleton. Each of the 56 four-way selections used the same target corrections. Idle, Walk and Run used in-place loops. Other actions used all 120 frames.
+
+The rule selected a different seed than 42 in 43 of 56 groups. Compared with always using seed 42, average contact drift fell from 3.16 to 2.52 cm/s and mean angular speed fell from 2.33 to 2.13 degrees/frame. The rule directly optimizes drift and can prefer slower takes. These figures do not demonstrate better prompt alignment or human preference.
+
+The [score](../../kimodo_mlx/quality.py) adds contact speed in cm/s, twice the mean change in angular velocity in degrees/frame², and a penalty up to 20 for speeds below half the median moving take. A missing contact measurement costs one more than the highest measured drift in the group. With no measured contacts, this term is zero. Loops also include 0.1 times the hip velocity discontinuity in cm/s and 0.01 times the angular discontinuity in degrees/s. It is an uncalibrated ranking within one action. [All 224 candidate measurements](ranking.json)
+
+![Baseline contact speed, floor crossings and export time by motion and rig](comparison.svg)
+
+## Baseline before the crouch correction
 
 One run of each of ten prompts on each of two checkpoints produced 20 source motions. Each motion went onto each of 13 files twice, with and without target Foot Lock. Both passes used the same saved motion. Each row below gives every export equal weight. The Blender counts give every frame equal weight.
 
@@ -22,7 +56,7 @@ One run of each of ten prompts on each of two checkpoints produced 20 source mot
 
 **Contact.** For each clip, we averaged horizontal speed over ankle and toe-base intervals flagged in contact at both ends by the source model. All 260 paired means fell, with a 45.5% reduction overall. This metric uses target joint coordinates. It cannot certify skin contact or that the prompt was followed. The earlier BVH study used different markers and clips.
 
-**Floor.** Blender reimported every output and evaluated the skinned mesh at every frame at 30 fps. The floor is the lowest vertex of that character in its rest pose. All five residual cases were squats on four files (Wizard, Princess, CHAR-02 and Mixamo). The deepest remaining intersection was 20.1 cm. The test includes clothing and other skinned geometry. Foot Lock only uses lower-leg and foot vertices. Check deep squats visually. Peak clearance in the locked jump clips ranged from 0.68 to 1.45 cm for SOMA RP and 6.77 to 13.76 cm for ArdyRep. These are two specific samples.
+**Floor.** Blender reimported every output and evaluated the skinned mesh at every frame at 30 fps. The floor is the lowest vertex of that character in its rest pose. All five residual cases were squats on four files (Wizard, Princess, CHAR-02 and Mixamo). The deepest remaining intersection was 20.1 cm. The test includes clothing and other skinned geometry. This baseline only used lower-leg and foot vertices. Check deep squats visually. Peak clearance in the locked jump clips ranged from 0.68 to 1.45 cm for SOMA RP and 6.77 to 13.76 cm for ArdyRep. These are two specific samples.
 
 **Timing.** We measured CPU retargeting, contact metrics and writing an embedded GLB to the local filesystem. Each character was prepared once. Each run used a new file, with cached sole geometry after the first locked clip. The timer excludes source loading, MLX inference, FBX conversion, file verification and Blender import. The first generation including pipeline construction took 4.68 s for SOMA RP and 3.20 s for ArdyRep in the same process. Subsequent nine calls per model had medians of 1.19 s and 1.19 s. MLX runs synchronize before reading elapsed times. Single-machine measurements, uncontrolled OS caches, no hardware minimum implied.
 
@@ -55,11 +89,14 @@ From the repository root, prepare the Qwen and motion weights using the [guide](
 
 ~~~sh
 python benchmarks/character_clips.py outputs/inputs
-python benchmarks/characters.py outputs/rigs outputs/inputs outputs/exports
+python benchmarks/characters.py outputs/rigs outputs/inputs outputs/exports --polish
+python benchmarks/cycles.py outputs/rigs outputs/inputs outputs/cycles.json
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
   --python scripts/check_character_blender.py -- outputs/exports
 npm install --prefix outputs/validator --ignore-scripts gltf-validator@2.0.0-dev.3.10
 NODE_PATH="$PWD/outputs/validator/node_modules" node benchmarks/validate_characters.cjs outputs/rigs outputs/exports
 ~~~
 
-The validator compares every error and warning with the input, including its message and location. The Node package is only needed for that independent check. To verify the chart from the committed results offline, run `python benchmarks/figures/characters.py --check`. The full benchmark requires access to the original files. You can run the same procedure with a single character.
+Omit `--polish` to compare raw and locked exports on the current code. The archived baseline used the earlier Foot Lock implementation. For a fresh ranking run, use `kimodo-mlx animate --character hero.glb --actions examples/game-actions.json --text-encoder qwen --steps 30 --seed 42 --best-of 4 --foot-lock --stabilize --smooth --output hero-actions.glb` and repeat with the second model and the other characters. Redirect stdout to JSON to retain candidate scores.
+
+The validator compares every error and warning with the input, including its message and location. The Node package is only needed for that independent check. To verify the chart from the committed results offline, run `python benchmarks/figures/characters.py --check` and `python benchmarks/figures/gameplay.py --check`. The latter also recomputes all rankings. The full benchmark requires access to the original files. You can run the same procedure with a single character.

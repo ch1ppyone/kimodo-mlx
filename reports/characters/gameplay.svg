@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="798" viewBox="0 0 1160 798" role="img" aria-labelledby="title">
+<title id="title">Kimodo MLX Foot Lock and polished exports compared on matched character clips</title>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="1160.00" height="798" rx="20" fill="#f1f4fa"/>
+<text x="36" y="40" font-size="15" fill="#7056c9" font-weight="700" text-anchor="start">KIMODO MLX   /   CHARACTER EXPORT</text>
+<text x="36" y="86" font-size="36" fill="#152039" font-weight="700" text-anchor="start">Foot Lock and motion polish</text>
+<text x="1124" y="80" font-size="18" fill="#475873" font-weight="600" text-anchor="end">260 paired clips   /   31,200 frames per pass</text>
+<text x="36" y="119" font-size="18" fill="#475873" font-weight="400" text-anchor="start">13 characters   ×   10 actions   ×   2 checkpoints</text>
+<rect x="32" y="146" width="568.00" height="428" rx="14" fill="white"/>
+<text x="54" y="180" font-size="22" fill="#152039" font-weight="700" text-anchor="start">Foot motion during contact</text>
+<text x="54" y="204" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Mean horizontal speed per clip, cm/s</text>
+<text x="484" y="233" font-size="15" fill="#7056c9" font-weight="700" text-anchor="end">Foot Lock</text>
+<text x="576" y="233" font-size="15" fill="#00846e" font-weight="700" text-anchor="end">Polished</text>
+<text x="54" y="257" font-size="16" fill="#152039" font-weight="700" text-anchor="start">Overall</text>
+<rect x="145" y="244" width="139.09" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="257" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">2.74</text>
+<rect x="145" y="253" width="137.65" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="257" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">2.71</text>
+<text x="54" y="287" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Back</text>
+<rect x="145" y="274" width="250.00" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="287" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">4.93</text>
+<rect x="145" y="283" width="248.43" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="287" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">4.90</text>
+<text x="54" y="317" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Dance</text>
+<rect x="145" y="304" width="224.07" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="317" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">4.42</text>
+<rect x="145" y="313" width="220.57" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="317" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">4.35</text>
+<text x="54" y="347" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Jump</text>
+<rect x="145" y="334" width="52.05" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="347" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">1.03</text>
+<rect x="145" y="343" width="50.90" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="347" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">1.00</text>
+<text x="54" y="377" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Reach</text>
+<rect x="145" y="364" width="32.21" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="377" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">0.64</text>
+<rect x="145" y="373" width="31.67" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="377" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">0.62</text>
+<text x="54" y="407" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Run</text>
+<rect x="145" y="394" width="186.46" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="407" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">3.68</text>
+<rect x="145" y="403" width="183.05" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="407" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">3.61</text>
+<text x="54" y="437" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Squat</text>
+<rect x="145" y="424" width="55.78" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="437" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">1.10</text>
+<rect x="145" y="433" width="55.94" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="437" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">1.10</text>
+<text x="54" y="467" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Stop</text>
+<rect x="145" y="454" width="94.32" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="467" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">1.86</text>
+<rect x="145" y="463" width="92.09" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="467" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">1.82</text>
+<text x="54" y="497" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Turn</text>
+<rect x="145" y="484" width="237.49" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="497" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">4.68</text>
+<rect x="145" y="493" width="237.30" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="497" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">4.68</text>
+<text x="54" y="527" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Walk</text>
+<rect x="145" y="514" width="239.45" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="527" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">4.72</text>
+<rect x="145" y="523" width="239.67" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="527" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">4.73</text>
+<text x="54" y="557" font-size="16" fill="#152039" font-weight="400" text-anchor="start">Wave</text>
+<rect x="145" y="544" width="19.07" height="6" rx="3" fill="#7056c9"/>
+<text x="484" y="557" font-size="16" fill="#7056c9" font-weight="600" text-anchor="end">0.38</text>
+<rect x="145" y="553" width="16.84" height="6" rx="3" fill="#00846e"/>
+<text x="576" y="557" font-size="16" fill="#00846e" font-weight="600" text-anchor="end">0.33</text>
+<rect x="620" y="146" width="508.00" height="204" rx="14" fill="white"/>
+<text x="642" y="180" font-size="22" fill="#152039" font-weight="700" text-anchor="start">Mesh below the floor</text>
+<text x="642" y="205" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Frames more than 1 cm below the rest minimum in Blender</text>
+<text x="642" y="244" font-size="16" fill="#7056c9" font-weight="600" text-anchor="start">Foot Lock</text>
+<rect x="770" y="232" width="244.00" height="11" rx="4" fill="#f1f4fa"/>
+<rect x="770" y="232" width="244.00" height="11" rx="4" fill="#7056c9"/>
+<text x="1105" y="246" font-size="21" fill="#7056c9" font-weight="700" text-anchor="end">256</text>
+<text x="642" y="280" font-size="16" fill="#00846e" font-weight="600" text-anchor="start">Polished</text>
+<rect x="770" y="268" width="244.00" height="11" rx="4" fill="#f1f4fa"/>
+<rect x="770" y="268" width="0.00" height="11" rx="4" fill="#00846e"/>
+<text x="1105" y="282" font-size="21" fill="#00846e" font-weight="700" text-anchor="end">0</text>
+<text x="642" y="325" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Deepest crossing below rest height, cm     20.10 → 0.04</text>
+<rect x="620" y="370" width="508.00" height="204" rx="14" fill="white"/>
+<text x="642" y="404" font-size="22" fill="#152039" font-weight="700" text-anchor="start">Arm–torso overlap proxy</text>
+<text x="642" y="429" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Arm samples inside the torso proxy during motion polish</text>
+<text x="642" y="468" font-size="16" fill="#7056c9" font-weight="600" text-anchor="start">Before guard</text>
+<rect x="770" y="456" width="244.00" height="11" rx="4" fill="#f1f4fa"/>
+<rect x="770" y="456" width="244.00" height="11" rx="4" fill="#7056c9"/>
+<text x="1105" y="470" font-size="21" fill="#7056c9" font-weight="700" text-anchor="end">2,876</text>
+<text x="642" y="504" font-size="16" fill="#00846e" font-weight="600" text-anchor="start">After guard</text>
+<rect x="770" y="492" width="244.00" height="11" rx="4" fill="#f1f4fa"/>
+<rect x="770" y="492" width="0.00" height="11" rx="4" fill="#00846e"/>
+<text x="1105" y="506" font-size="21" fill="#00846e" font-weight="700" text-anchor="end">0</text>
+<text x="642" y="549" font-size="15" fill="#475873" font-weight="400" text-anchor="start">Each arm counts once per frame (62,400 side-frames).</text>
+<rect x="32" y="596" width="1096.00" height="170" rx="14" fill="white"/>
+<text x="55" y="630" font-size="22" fill="#152039" font-weight="700" text-anchor="start">Selecting one of four seeds</text>
+<text x="55" y="656" font-size="16" fill="#475873" font-weight="400" text-anchor="start">Separate sample of 56 groups across four files. Lower drift can also favor slower motion.</text>
+<text x="55" y="690" font-size="16" fill="#152039" font-weight="600" text-anchor="start">Mean drift, cm/s</text>
+<text x="55" y="717" font-size="15" fill="#7056c9" font-weight="600" text-anchor="start">Seed 42</text>
+<rect x="139" y="707" width="160.00" height="8" rx="4" fill="#7056c9"/>
+<text x="360" y="717" font-size="16" fill="#7056c9" font-weight="700" text-anchor="end">3.16</text>
+<text x="55" y="741" font-size="15" fill="#00846e" font-weight="600" text-anchor="start">Best of 4</text>
+<rect x="139" y="731" width="127.64" height="8" rx="4" fill="#00846e"/>
+<text x="360" y="741" font-size="16" fill="#00846e" font-weight="700" text-anchor="end">2.52</text>
+<text x="412" y="690" font-size="16" fill="#152039" font-weight="600" text-anchor="start">Angular change, °/frame²</text>
+<text x="412" y="717" font-size="15" fill="#7056c9" font-weight="600" text-anchor="start">Seed 42</text>
+<rect x="496" y="707" width="160.00" height="8" rx="4" fill="#7056c9"/>
+<text x="717" y="717" font-size="16" fill="#7056c9" font-weight="700" text-anchor="end">1.04</text>
+<text x="412" y="741" font-size="15" fill="#00846e" font-weight="600" text-anchor="start">Best of 4</text>
+<rect x="496" y="731" width="139.88" height="8" rx="4" fill="#00846e"/>
+<text x="717" y="741" font-size="16" fill="#00846e" font-weight="700" text-anchor="end">0.91</text>
+<text x="769" y="690" font-size="16" fill="#152039" font-weight="600" text-anchor="start">Angular speed, °/frame</text>
+<text x="769" y="717" font-size="15" fill="#7056c9" font-weight="600" text-anchor="start">Seed 42</text>
+<rect x="853" y="707" width="160.00" height="8" rx="4" fill="#7056c9"/>
+<text x="1074" y="717" font-size="16" fill="#7056c9" font-weight="700" text-anchor="end">2.33</text>
+<text x="769" y="741" font-size="15" fill="#00846e" font-weight="600" text-anchor="start">Best of 4</text>
+<rect x="853" y="731" width="145.96" height="8" rx="4" fill="#00846e"/>
+<text x="1074" y="741" font-size="16" fill="#00846e" font-weight="700" text-anchor="end">2.13</text>
+</g>
+</svg>

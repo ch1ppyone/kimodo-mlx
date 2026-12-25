@@ -47,9 +47,16 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen \
 
 Mixamo bone names are recognized automatically. For a Mixamo FBX With Skin, supply the Blender executable with `--blender`. You can reuse a previous generation with `--clip walk.npz` instead of a prompt. See the [character guide](docs/USAGE.md#animate-a-character) for bone maps, Python usage and supported rigs.
 
-**520 exports checked in Blender.** Across 13 files and 20 source motions, target Foot Lock reduced mean contact speed from **5.03 to 2.74 cm/s**. Eight files share one skeleton. Squats can still put geometry below the floor. [Measurements, data and limitations](reports/characters/README.md)
+**Build a game-ready set of actions.** The [example pack](examples/game-actions.json) loops Idle, Walk and Run in place and keeps Jump, Squat, Punch and Dance at full length. The command ranks four takes per action and embeds the seven winners in one GLB.
 
-![Contact speed, mesh clearance and export timings on Apple Silicon](reports/characters/comparison.svg)
+~~~sh
+kimodo-mlx animate --character hero.glb --text-encoder qwen --steps 30 \
+  --actions examples/game-actions.json --best-of 4 --foot-lock --stabilize --smooth --output hero-actions.glb
+~~~
+
+**780 Blender imports across three passes.** On 13 files and 20 motions, mean foot speed during predicted contact was 5.03 cm/s raw, 2.74 with the earlier Foot Lock pass and 2.71 with the updated corrections. Frames more than 1 cm below the floor fell from 256 to **0 of 31,200** in the last two passes. Eight files share a skeleton. [Measurements, data and limitations](reports/characters/README.md)
+
+![Contact drift, mesh clearance and selection across four seeds](reports/characters/gameplay.svg)
 
 ## Optional Qwen encoder
 

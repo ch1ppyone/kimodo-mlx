@@ -1,0 +1,2658 @@
+[
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Idle",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.3888848848703737,
+        "angular_speed_deg_frame": 0.07555104639560789,
+        "angular_change_deg_frame2": 0.030252116836885667,
+        "slide_cm_s": 0.3283806511952422,
+        "contact_pairs": 264,
+        "seam_velocity_cm_s": 6.505213034913027e-16,
+        "seam_angular_deg_s": 1.3601466660352969e-10,
+        "frames": 67
+      },
+      {
+        "seed": 43,
+        "score": 0.4341258684184932,
+        "angular_speed_deg_frame": 0.0648605080293848,
+        "angular_change_deg_frame2": 0.028332534285146368,
+        "slide_cm_s": 0.377460799844359,
+        "contact_pairs": 248,
+        "seam_velocity_cm_s": 3.3307584081835746e-13,
+        "seam_angular_deg_s": 3.808177676804973e-10,
+        "frames": 63
+      },
+      {
+        "seed": 44,
+        "score": 0.29248261953390375,
+        "angular_speed_deg_frame": 0.05163167516800125,
+        "angular_change_deg_frame2": 0.02381111535711369,
+        "slide_cm_s": 0.24486038881787697,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 3.331380618483781e-13,
+        "seam_angular_deg_s": 1.7660784761206938e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.4004192757570575,
+        "angular_speed_deg_frame": 0.0548653958838671,
+        "angular_change_deg_frame2": 0.02610643068668177,
+        "slide_cm_s": 0.3482064143810282,
+        "contact_pairs": 260,
+        "seam_velocity_cm_s": 3.330675448233461e-13,
+        "seam_angular_deg_s": 2.632477312172975e-10,
+        "frames": 66
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Walk",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 5.998013797393144,
+        "angular_speed_deg_frame": 3.2260998341789247,
+        "angular_change_deg_frame2": 1.374624887210383,
+        "slide_cm_s": 3.248764022969557,
+        "contact_pairs": 73,
+        "seam_velocity_cm_s": 5.17440534553158e-13,
+        "seam_angular_deg_s": 2.769337925336483e-10,
+        "frames": 62
+      },
+      {
+        "seed": 43,
+        "score": 7.05875325259273,
+        "angular_speed_deg_frame": 3.5760435251340548,
+        "angular_change_deg_frame2": 1.4435737359648033,
+        "slide_cm_s": 4.1716057806593785,
+        "contact_pairs": 83,
+        "seam_velocity_cm_s": 2.41509396019632e-12,
+        "seam_angular_deg_s": 3.5032120308157406e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 8.56517791534423,
+        "angular_speed_deg_frame": 3.6659419855962376,
+        "angular_change_deg_frame2": 1.8469156732486265,
+        "slide_cm_s": 4.871346568845702,
+        "contact_pairs": 20,
+        "seam_velocity_cm_s": 1.2182777098315982e-12,
+        "seam_angular_deg_s": 1.15259387918227e-10,
+        "frames": 23
+      },
+      {
+        "seed": 45,
+        "score": 7.656909244853582,
+        "angular_speed_deg_frame": 3.6362177419024615,
+        "angular_change_deg_frame2": 1.7233439041197767,
+        "slide_cm_s": 4.210221436612194,
+        "contact_pairs": 25,
+        "seam_velocity_cm_s": 1.3323138880397958e-12,
+        "seam_angular_deg_s": 1.700789934787833e-10,
+        "frames": 27
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Run",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 15.799995622844154,
+        "angular_speed_deg_frame": 5.634176441723618,
+        "angular_change_deg_frame2": 3.2979650230460162,
+        "slide_cm_s": 9.204065576748032,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 2.747810747162972e-12,
+        "seam_angular_deg_s": 3.814203593694465e-10,
+        "frames": 18
+      },
+      {
+        "seed": 43,
+        "score": 21.969739928854345,
+        "angular_speed_deg_frame": 5.60826900026665,
+        "angular_change_deg_frame2": 3.1089836474210863,
+        "slide_cm_s": 15.75177263400918,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 4.579691003481724e-13,
+        "seam_angular_deg_s": 2.9453558780594494e-10,
+        "frames": 19
+      },
+      {
+        "seed": 44,
+        "score": 10.644205509106255,
+        "angular_speed_deg_frame": 5.169705854306697,
+        "angular_change_deg_frame2": 2.5521222154909187,
+        "slide_cm_s": 5.539961078115956,
+        "contact_pairs": 4,
+        "seam_velocity_cm_s": 3.791964262067234e-13,
+        "seam_angular_deg_s": 8.422217934724977e-10,
+        "frames": 23
+      },
+      {
+        "seed": 45,
+        "score": 11.879601320097617,
+        "angular_speed_deg_frame": 4.849465637294227,
+        "angular_change_deg_frame2": 2.708201546031659,
+        "slide_cm_s": 6.463198228032055,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 1.7427542209431184e-12,
+        "seam_angular_deg_s": 2.0704461662528272e-10,
+        "frames": 19
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Jump",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.4158568796642288,
+        "angular_speed_deg_frame": 1.0641524191693104,
+        "angular_change_deg_frame2": 0.46977019699446226,
+        "slide_cm_s": 0.4763164856753044,
+        "contact_pairs": 405,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.6481317942536107,
+        "angular_speed_deg_frame": 1.0298016135635708,
+        "angular_change_deg_frame2": 0.4314995790686774,
+        "slide_cm_s": 0.7851326361162559,
+        "contact_pairs": 410,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.964194231323347,
+        "angular_speed_deg_frame": 1.486001032743231,
+        "angular_change_deg_frame2": 0.6345560513574036,
+        "slide_cm_s": 0.6950821286085398,
+        "contact_pairs": 397,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.398015560985793,
+        "angular_speed_deg_frame": 0.9655408552145648,
+        "angular_change_deg_frame2": 0.40884379916026903,
+        "slide_cm_s": 0.580327962665255,
+        "contact_pairs": 407,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Squat",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.0899057677614556,
+        "angular_speed_deg_frame": 1.0753810162861024,
+        "angular_change_deg_frame2": 0.2121617710692556,
+        "slide_cm_s": 0.6655822256229444,
+        "contact_pairs": 465,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 0.9827405828324682,
+        "angular_speed_deg_frame": 1.0173432863669933,
+        "angular_change_deg_frame2": 0.1766899744653341,
+        "slide_cm_s": 0.6293606339018,
+        "contact_pairs": 456,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 0.7793641683474325,
+        "angular_speed_deg_frame": 0.970422638989235,
+        "angular_change_deg_frame2": 0.15338265599304168,
+        "slide_cm_s": 0.47259885636134913,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 0.8083895010595723,
+        "angular_speed_deg_frame": 0.7026010251138458,
+        "angular_change_deg_frame2": 0.13324008673975624,
+        "slide_cm_s": 0.5419093275800598,
+        "contact_pairs": 464,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Punch",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.9922665315680845,
+        "angular_speed_deg_frame": 1.6822929842155903,
+        "angular_change_deg_frame2": 0.5153686908636419,
+        "slide_cm_s": 0.9615291498408007,
+        "contact_pairs": 437,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 2.3994768518678002,
+        "angular_speed_deg_frame": 1.986437064631123,
+        "angular_change_deg_frame2": 0.7232184557171348,
+        "slide_cm_s": 0.9530399404335305,
+        "contact_pairs": 433,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.8591136656026501,
+        "angular_speed_deg_frame": 1.7622902260745184,
+        "angular_change_deg_frame2": 0.6830945878549178,
+        "slide_cm_s": 0.4929244898928145,
+        "contact_pairs": 440,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 3.0658172714139003,
+        "angular_speed_deg_frame": 2.4132548867952823,
+        "angular_change_deg_frame2": 0.9610319692091424,
+        "slide_cm_s": 1.1437533329956155,
+        "contact_pairs": 392,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 4.611717230137888,
+        "angular_speed_deg_frame": 2.739120737930941,
+        "angular_change_deg_frame2": 1.1187082128154087,
+        "slide_cm_s": 2.374300804507071,
+        "contact_pairs": 295,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 6.581576684764205,
+        "angular_speed_deg_frame": 4.443199578753515,
+        "angular_change_deg_frame2": 1.6230963573959203,
+        "slide_cm_s": 3.335383969972365,
+        "contact_pairs": 299,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 6.096965552888349,
+        "angular_speed_deg_frame": 3.396641956460464,
+        "angular_change_deg_frame2": 1.779177536921076,
+        "slide_cm_s": 2.5386104790461967,
+        "contact_pairs": 225,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 4.422940389176558,
+        "angular_speed_deg_frame": 3.21735560205615,
+        "angular_change_deg_frame2": 1.1131092042219473,
+        "slide_cm_s": 2.1967219807326632,
+        "contact_pairs": 326,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "action": "Idle",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.18231847413133834,
+        "angular_speed_deg_frame": 0.05271446266452066,
+        "angular_change_deg_frame2": 0.025083894947095512,
+        "slide_cm_s": 0.1321506842328891,
+        "contact_pairs": 380,
+        "seam_velocity_cm_s": 3.331075624877762e-13,
+        "seam_angular_deg_s": 4.224931728663711e-10,
+        "frames": 96
+      },
+      {
+        "seed": 43,
+        "score": 0.4159425967727711,
+        "angular_speed_deg_frame": 0.07898649629922148,
+        "angular_change_deg_frame2": 0.03228766047522175,
+        "slide_cm_s": 0.35136727581899735,
+        "contact_pairs": 268,
+        "seam_velocity_cm_s": 3.331075624877762e-13,
+        "seam_angular_deg_s": 3.296962616023444e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 0.2188859504352566,
+        "angular_speed_deg_frame": 0.10392990287773284,
+        "angular_change_deg_frame2": 0.037886537912268856,
+        "slide_cm_s": 0.1431128746079132,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 3.330694484766953e-13,
+        "seam_angular_deg_s": 2.772401952132226e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.31684754926452824,
+        "angular_speed_deg_frame": 0.1039670258692725,
+        "angular_change_deg_frame2": 0.035466618999646454,
+        "slide_cm_s": 0.245914311263635,
+        "contact_pairs": 316,
+        "seam_velocity_cm_s": 3.3308723555793347e-13,
+        "seam_angular_deg_s": 1.5670283483555401e-10,
+        "frames": 80
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "action": "Walk",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 9.372312485766589,
+        "angular_speed_deg_frame": 4.26510810527444,
+        "angular_change_deg_frame2": 1.8598629455564344,
+        "slide_cm_s": 5.652586594648571,
+        "contact_pairs": 19,
+        "seam_velocity_cm_s": 2.3772682920573316e-12,
+        "seam_angular_deg_s": 4.912183836428458e-10,
+        "frames": 27
+      },
+      {
+        "seed": 43,
+        "score": 6.032437448769192,
+        "angular_speed_deg_frame": 3.1620164830204605,
+        "angular_change_deg_frame2": 1.2208519897296974,
+        "slide_cm_s": 3.5907334693074864,
+        "contact_pairs": 41,
+        "seam_velocity_cm_s": 3.360603099725814e-13,
+        "seam_angular_deg_s": 2.2770549985673348e-10,
+        "frames": 36
+      },
+      {
+        "seed": 44,
+        "score": 5.541876685463051,
+        "angular_speed_deg_frame": 3.264928108565253,
+        "angular_change_deg_frame2": 1.3578029269808911,
+        "slide_cm_s": 2.8262708314985665,
+        "contact_pairs": 38,
+        "seam_velocity_cm_s": 1.053282954122512e-12,
+        "seam_angular_deg_s": 2.597488717441287e-10,
+        "frames": 33
+      },
+      {
+        "seed": 45,
+        "score": 7.986049492265777,
+        "angular_speed_deg_frame": 4.487186789542878,
+        "angular_change_deg_frame2": 1.8780213784114381,
+        "slide_cm_s": 4.230006735440607,
+        "contact_pairs": 42,
+        "seam_velocity_cm_s": 1.6983146601011028e-12,
+        "seam_angular_deg_s": 2.1240682874056798e-10,
+        "frames": 52
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "action": "Run",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 9.64500077298169,
+        "angular_speed_deg_frame": 5.5088947973448,
+        "angular_change_deg_frame2": 2.7392771899634454,
+        "slide_cm_s": 4.166446393052279,
+        "contact_pairs": 6,
+        "seam_velocity_cm_s": 3.340818006757902e-13,
+        "seam_angular_deg_s": 2.48695327117003e-10,
+        "frames": 24
+      },
+      {
+        "seed": 43,
+        "score": 13.309940978394105,
+        "angular_speed_deg_frame": 5.425755142250679,
+        "angular_change_deg_frame2": 2.8227888716851806,
+        "slide_cm_s": 7.664363235020493,
+        "contact_pairs": 6,
+        "seam_velocity_cm_s": 3.0808688933348094e-12,
+        "seam_angular_deg_s": 2.9425917396843456e-10,
+        "frames": 21
+      },
+      {
+        "seed": 44,
+        "score": 11.010593900509415,
+        "angular_speed_deg_frame": 5.526688599486296,
+        "angular_change_deg_frame2": 2.6708601114005286,
+        "slide_cm_s": 5.668873677705423,
+        "contact_pairs": 5,
+        "seam_velocity_cm_s": 1.1724310046608235e-12,
+        "seam_angular_deg_s": 2.81721118413984e-10,
+        "frames": 21
+      },
+      {
+        "seed": 45,
+        "score": 36.29014304572662,
+        "angular_speed_deg_frame": 4.708335371893785,
+        "angular_change_deg_frame2": 3.151904946611045,
+        "slide_cm_s": 29.98633315250059,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 3.952515192400535e-13,
+        "seam_angular_deg_s": 3.906592489568373e-10,
+        "frames": 14
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "action": "Jump",
+    "selected_seed": 43,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.598689185619858,
+        "angular_speed_deg_frame": 0.9523469040667248,
+        "angular_change_deg_frame2": 0.4108672003189583,
+        "slide_cm_s": 0.7769547849819415,
+        "contact_pairs": 408,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.255405284968122,
+        "angular_speed_deg_frame": 0.8412045086127079,
+        "angular_change_deg_frame2": 0.36589709286677746,
+        "slide_cm_s": 0.5236110992345673,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.491027674122046,
+        "angular_speed_deg_frame": 1.0046635430480955,
+        "angular_change_deg_frame2": 0.44211926279436536,
+        "slide_cm_s": 0.6067891485333152,
+        "contact_pairs": 404,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.2694362031183462,
+        "angular_speed_deg_frame": 0.8027904557873707,
+        "angular_change_deg_frame2": 0.3463492481252725,
+        "slide_cm_s": 0.5767377068678011,
+        "contact_pairs": 414,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "action": "Squat",
+    "selected_seed": 43,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.9370787660006836,
+        "angular_speed_deg_frame": 1.004329153794275,
+        "angular_change_deg_frame2": 0.18491053166783203,
+        "slide_cm_s": 0.5672577026650195,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 0.8941366712422225,
+        "angular_speed_deg_frame": 0.9483575358224037,
+        "angular_change_deg_frame2": 0.17492068759135054,
+        "slide_cm_s": 0.5442952960595214,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 0.9534198916982572,
+        "angular_speed_deg_frame": 1.1223836734071528,
+        "angular_change_deg_frame2": 0.20451303896115997,
+        "slide_cm_s": 0.5443938137759373,
+        "contact_pairs": 474,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.0017021315582568,
+        "angular_speed_deg_frame": 1.0375641527034296,
+        "angular_change_deg_frame2": 0.21534156981722527,
+        "slide_cm_s": 0.5710189919238062,
+        "contact_pairs": 445,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "action": "Punch",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 3.6042658429930894,
+        "angular_speed_deg_frame": 2.2910152298301556,
+        "angular_change_deg_frame2": 0.9218838435711353,
+        "slide_cm_s": 1.760498155850819,
+        "contact_pairs": 390,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 3.0442449240178084,
+        "angular_speed_deg_frame": 2.7242616687118995,
+        "angular_change_deg_frame2": 1.0519113810275107,
+        "slide_cm_s": 0.940422161962787,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.8850443084728665,
+        "angular_speed_deg_frame": 2.2196789690383656,
+        "angular_change_deg_frame2": 0.8478765001637399,
+        "slide_cm_s": 1.1892913081453866,
+        "contact_pairs": 423,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 2.222520384364185,
+        "angular_speed_deg_frame": 1.6388916622675722,
+        "angular_change_deg_frame2": 0.7032767500248378,
+        "slide_cm_s": 0.8159668843145098,
+        "contact_pairs": 406,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "test53",
+    "model": "soma-rp-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 4.187163178699761,
+        "angular_speed_deg_frame": 2.705463199157337,
+        "angular_change_deg_frame2": 1.085669103653245,
+        "slide_cm_s": 2.015824971393271,
+        "contact_pairs": 278,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 4.377322780276435,
+        "angular_speed_deg_frame": 2.9346367330603718,
+        "angular_change_deg_frame2": 1.1394932201035126,
+        "slide_cm_s": 2.09833634006941,
+        "contact_pairs": 293,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 6.33627031060259,
+        "angular_speed_deg_frame": 3.5076126852233496,
+        "angular_change_deg_frame2": 1.741170828039357,
+        "slide_cm_s": 2.853928654523876,
+        "contact_pairs": 224,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 3.045030631393367,
+        "angular_speed_deg_frame": 2.1379455798561655,
+        "angular_change_deg_frame2": 0.8863909773181172,
+        "slide_cm_s": 1.2722486767571326,
+        "contact_pairs": 377,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Idle",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.33150053747477576,
+        "angular_speed_deg_frame": 0.07645053116022411,
+        "angular_change_deg_frame2": 0.030618594776351545,
+        "slide_cm_s": 0.27026334792071416,
+        "contact_pairs": 264,
+        "seam_velocity_cm_s": 5.08365102943317e-15,
+        "seam_angular_deg_s": 1.3580335695464055e-10,
+        "frames": 67
+      },
+      {
+        "seed": 43,
+        "score": 0.3515024296967949,
+        "angular_speed_deg_frame": 0.0661141183563793,
+        "angular_change_deg_frame2": 0.028854777401818403,
+        "slide_cm_s": 0.2937928748893843,
+        "contact_pairs": 248,
+        "seam_velocity_cm_s": 3.3306778900650607e-13,
+        "seam_angular_deg_s": 3.740457776588341e-10,
+        "frames": 63
+      },
+      {
+        "seed": 44,
+        "score": 0.25600203557332246,
+        "angular_speed_deg_frame": 0.052255848054964305,
+        "angular_change_deg_frame2": 0.024116010934183304,
+        "slide_cm_s": 0.20777001370312015,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 6.661390756230157e-13,
+        "seam_angular_deg_s": 1.76907490166285e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.32737429878215796,
+        "angular_speed_deg_frame": 0.05528033168839304,
+        "angular_change_deg_frame2": 0.02648844783292929,
+        "slide_cm_s": 0.27439740311359145,
+        "contact_pairs": 260,
+        "seam_velocity_cm_s": 2.6071624582349824e-15,
+        "seam_angular_deg_s": 2.707701947266943e-10,
+        "frames": 66
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Walk",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 8.765906837175406,
+        "angular_speed_deg_frame": 3.2270244671266535,
+        "angular_change_deg_frame2": 1.3956102665453047,
+        "slide_cm_s": 5.974686304081957,
+        "contact_pairs": 73,
+        "seam_velocity_cm_s": 6.454663393389068e-13,
+        "seam_angular_deg_s": 2.77365865425294e-10,
+        "frames": 62
+      },
+      {
+        "seed": 43,
+        "score": 10.088365649467011,
+        "angular_speed_deg_frame": 3.5777765442774205,
+        "angular_change_deg_frame2": 1.4704499747183948,
+        "slide_cm_s": 7.147465700026591,
+        "contact_pairs": 83,
+        "seam_velocity_cm_s": 1.252985182811756e-12,
+        "seam_angular_deg_s": 3.5057683125929324e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 11.028889064964728,
+        "angular_speed_deg_frame": 3.5434032773722652,
+        "angular_change_deg_frame2": 1.7381439018622318,
+        "slide_cm_s": 7.5526012612378,
+        "contact_pairs": 24,
+        "seam_velocity_cm_s": 7.28583859910259e-13,
+        "seam_angular_deg_s": 2.3911115594786434e-10,
+        "frames": 26
+      },
+      {
+        "seed": 45,
+        "score": 12.2809986108491,
+        "angular_speed_deg_frame": 3.638860620324145,
+        "angular_change_deg_frame2": 1.7580664827866033,
+        "slide_cm_s": 8.76486564527416,
+        "contact_pairs": 25,
+        "seam_velocity_cm_s": 3.9347627920796635e-13,
+        "seam_angular_deg_s": 1.6949796692412038e-10,
+        "frames": 27
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Run",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 13.752517478321442,
+        "angular_speed_deg_frame": 5.752019624145289,
+        "angular_change_deg_frame2": 3.329967626763523,
+        "slide_cm_s": 7.092582224790732,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 3.38916490913616e-13,
+        "seam_angular_deg_s": 3.631491862664393e-10,
+        "frames": 18
+      },
+      {
+        "seed": 43,
+        "score": 21.613744655390484,
+        "angular_speed_deg_frame": 5.6060672285853705,
+        "angular_change_deg_frame2": 3.132692138952384,
+        "slide_cm_s": 15.34836037748208,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 3.72961513072553e-13,
+        "seam_angular_deg_s": 3.5970786890368916e-10,
+        "frames": 19
+      },
+      {
+        "seed": 44,
+        "score": 11.2704780132497,
+        "angular_speed_deg_frame": 5.171289685178627,
+        "angular_change_deg_frame2": 2.5758180513503786,
+        "slide_cm_s": 6.118841910545099,
+        "contact_pairs": 4,
+        "seam_velocity_cm_s": 1.4947794817466916e-12,
+        "seam_angular_deg_s": 3.695042195488768e-10,
+        "frames": 23
+      },
+      {
+        "seed": 45,
+        "score": 18.09636695542564,
+        "angular_speed_deg_frame": 4.837931091692179,
+        "angular_change_deg_frame2": 2.715867739360918,
+        "slide_cm_s": 12.664631476701638,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 9.57853686722081e-13,
+        "seam_angular_deg_s": 2.070173868451801e-10,
+        "frames": 19
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Jump",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.5757877130977285,
+        "angular_speed_deg_frame": 1.0639608686317754,
+        "angular_change_deg_frame2": 0.47034108823715265,
+        "slide_cm_s": 0.6351055366234233,
+        "contact_pairs": 405,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.6812797082276523,
+        "angular_speed_deg_frame": 1.0304915085348887,
+        "angular_change_deg_frame2": 0.43206469187914465,
+        "slide_cm_s": 0.817150324469363,
+        "contact_pairs": 410,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.176319319791442,
+        "angular_speed_deg_frame": 1.4853660035090284,
+        "angular_change_deg_frame2": 0.6369104940994031,
+        "slide_cm_s": 0.9024983315926359,
+        "contact_pairs": 397,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.413619041331447,
+        "angular_speed_deg_frame": 0.9651588189562582,
+        "angular_change_deg_frame2": 0.4090293477252752,
+        "slide_cm_s": 0.5955603458808966,
+        "contact_pairs": 407,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Squat",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.8162309591602268,
+        "angular_speed_deg_frame": 1.0886617990186442,
+        "angular_change_deg_frame2": 0.22777289599240053,
+        "slide_cm_s": 1.3606851671754259,
+        "contact_pairs": 465,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 2.3427115044280313,
+        "angular_speed_deg_frame": 1.0419014733044099,
+        "angular_change_deg_frame2": 0.2149741560862095,
+        "slide_cm_s": 1.9127631922556125,
+        "contact_pairs": 456,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.0180030554685258,
+        "angular_speed_deg_frame": 0.9794341115153189,
+        "angular_change_deg_frame2": 0.15624845090775932,
+        "slide_cm_s": 0.7055061536530072,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.756446498486529,
+        "angular_speed_deg_frame": 0.7166378683480937,
+        "angular_change_deg_frame2": 0.14831564302900108,
+        "slide_cm_s": 1.4598152124285269,
+        "contact_pairs": 464,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Punch",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 4.930214611219859,
+        "angular_speed_deg_frame": 1.7270671664685517,
+        "angular_change_deg_frame2": 0.5392090962862596,
+        "slide_cm_s": 3.85179641864734,
+        "contact_pairs": 437,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 5.457298446024672,
+        "angular_speed_deg_frame": 2.0273717358623147,
+        "angular_change_deg_frame2": 0.7509733636271919,
+        "slide_cm_s": 3.955351718770288,
+        "contact_pairs": 433,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 4.80193876815884,
+        "angular_speed_deg_frame": 1.7929462697538305,
+        "angular_change_deg_frame2": 0.7106263119149031,
+        "slide_cm_s": 3.380686144329034,
+        "contact_pairs": 440,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 6.457376278880121,
+        "angular_speed_deg_frame": 2.460756856156858,
+        "angular_change_deg_frame2": 1.000667072511512,
+        "slide_cm_s": 4.456042133857096,
+        "contact_pairs": 392,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 6.431053923828869,
+        "angular_speed_deg_frame": 2.751027952546569,
+        "angular_change_deg_frame2": 1.1306864841735944,
+        "slide_cm_s": 4.16968095548168,
+        "contact_pairs": 295,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 7.7234944594233195,
+        "angular_speed_deg_frame": 4.458381457036034,
+        "angular_change_deg_frame2": 1.6540327444893754,
+        "slide_cm_s": 4.415428970444569,
+        "contact_pairs": 299,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 8.839913673765588,
+        "angular_speed_deg_frame": 3.4024260708260607,
+        "angular_change_deg_frame2": 1.7935785936822808,
+        "slide_cm_s": 5.252756486401027,
+        "contact_pairs": 225,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 6.022477085092902,
+        "angular_speed_deg_frame": 3.2500878835237144,
+        "angular_change_deg_frame2": 1.1501016758449594,
+        "slide_cm_s": 3.7222737334029827,
+        "contact_pairs": 326,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "action": "Idle",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.1817531181362096,
+        "angular_speed_deg_frame": 0.053161168085858385,
+        "angular_change_deg_frame2": 0.025519264986774873,
+        "slide_cm_s": 0.13071458815839376,
+        "contact_pairs": 380,
+        "seam_velocity_cm_s": 3.332294980281256e-13,
+        "seam_angular_deg_s": 4.232772443338855e-10,
+        "frames": 96
+      },
+      {
+        "seed": 43,
+        "score": 0.34239866888832515,
+        "angular_speed_deg_frame": 0.07989351749415163,
+        "angular_change_deg_frame2": 0.03264935668169133,
+        "slide_cm_s": 0.2770999555215923,
+        "contact_pairs": 268,
+        "seam_velocity_cm_s": 3.332294980281256e-13,
+        "seam_angular_deg_s": 3.316891502125129e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 0.21411827191743615,
+        "angular_speed_deg_frame": 0.10502460755633408,
+        "angular_change_deg_frame2": 0.038484790325255515,
+        "slide_cm_s": 0.1371486912641188,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 3.330770716278224e-13,
+        "seam_angular_deg_s": 2.773007744478039e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.28087478318707815,
+        "angular_speed_deg_frame": 0.10472541691339038,
+        "angular_change_deg_frame2": 0.03574691216806978,
+        "slide_cm_s": 0.20938095884934196,
+        "contact_pairs": 316,
+        "seam_velocity_cm_s": 3.3306690738754696e-13,
+        "seam_angular_deg_s": 1.5633143955722278e-10,
+        "frames": 80
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "action": "Walk",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 9.359361952371325,
+        "angular_speed_deg_frame": 4.2670498814010225,
+        "angular_change_deg_frame2": 1.870002967079143,
+        "slide_cm_s": 5.619356018208095,
+        "contact_pairs": 19,
+        "seam_velocity_cm_s": 2.050205380839964e-13,
+        "seam_angular_deg_s": 4.922898552493094e-10,
+        "frames": 27
+      },
+      {
+        "seed": 43,
+        "score": 9.327722592341225,
+        "angular_speed_deg_frame": 3.1643484017512975,
+        "angular_change_deg_frame2": 1.2499411395512237,
+        "slide_cm_s": 6.827840313236406,
+        "contact_pairs": 41,
+        "seam_velocity_cm_s": 8.743006318923108e-13,
+        "seam_angular_deg_s": 2.2831516168959914e-10,
+        "frames": 36
+      },
+      {
+        "seed": 44,
+        "score": 6.782937498799666,
+        "angular_speed_deg_frame": 3.2815538245770504,
+        "angular_change_deg_frame2": 1.3982012914138964,
+        "slide_cm_s": 3.986534915969158,
+        "contact_pairs": 38,
+        "seam_velocity_cm_s": 1.207464041878668e-12,
+        "seam_angular_deg_s": 2.5942820225607706e-10,
+        "frames": 33
+      },
+      {
+        "seed": 45,
+        "score": 15.584243564700067,
+        "angular_speed_deg_frame": 4.488923562582174,
+        "angular_change_deg_frame2": 1.9177797292093073,
+        "slide_cm_s": 11.748684106279201,
+        "contact_pairs": 42,
+        "seam_velocity_cm_s": 1.3947618619664643e-12,
+        "seam_angular_deg_s": 2.11142603541714e-10,
+        "frames": 52
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "action": "Run",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 11.940148246370764,
+        "angular_speed_deg_frame": 5.900150688858407,
+        "angular_change_deg_frame2": 3.024324044744482,
+        "slide_cm_s": 5.891500156877736,
+        "contact_pairs": 4,
+        "seam_velocity_cm_s": 1.145875134111846e-12,
+        "seam_angular_deg_s": 3.94907793015153e-10,
+        "frames": 22
+      },
+      {
+        "seed": 43,
+        "score": 15.762477534651726,
+        "angular_speed_deg_frame": 5.431422786796944,
+        "angular_change_deg_frame2": 2.83177551108762,
+        "slide_cm_s": 10.098926512473414,
+        "contact_pairs": 6,
+        "seam_velocity_cm_s": 1.3066613865455455e-12,
+        "seam_angular_deg_s": 2.942641770937525e-10,
+        "frames": 21
+      },
+      {
+        "seed": 44,
+        "score": 11.854110752736839,
+        "angular_speed_deg_frame": 5.486017730980072,
+        "angular_change_deg_frame2": 2.6946683798084043,
+        "slide_cm_s": 6.4647739931164825,
+        "contact_pairs": 5,
+        "seam_velocity_cm_s": 7.080337991962107e-13,
+        "seam_angular_deg_s": 3.475720296315262e-10,
+        "frames": 21
+      },
+      {
+        "seed": 45,
+        "score": 31.623488896387965,
+        "angular_speed_deg_frame": 4.696584572550091,
+        "angular_change_deg_frame2": 3.141201876743078,
+        "slide_cm_s": 25.341085142897864,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 1.8823348469927837e-13,
+        "seam_angular_deg_s": 3.9298350077761275e-10,
+        "frames": 14
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "action": "Jump",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.567589034812293,
+        "angular_speed_deg_frame": 0.9521249216990371,
+        "angular_change_deg_frame2": 0.41148960356425734,
+        "slide_cm_s": 0.7446098276837781,
+        "contact_pairs": 408,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.3445483115049077,
+        "angular_speed_deg_frame": 0.8424600911292468,
+        "angular_change_deg_frame2": 0.36682980729153286,
+        "slide_cm_s": 0.6108886969218419,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.536291088737085,
+        "angular_speed_deg_frame": 1.0057828851714434,
+        "angular_change_deg_frame2": 0.4426095956306821,
+        "slide_cm_s": 0.6510718974757209,
+        "contact_pairs": 404,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.3084455024035722,
+        "angular_speed_deg_frame": 0.8061582021119971,
+        "angular_change_deg_frame2": 0.3495183815271567,
+        "slide_cm_s": 0.6094087393492588,
+        "contact_pairs": 414,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "action": "Squat",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.0863016242072452,
+        "angular_speed_deg_frame": 1.0029727003724196,
+        "angular_change_deg_frame2": 0.18641771673193358,
+        "slide_cm_s": 0.713466190743378,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.3105116374839714,
+        "angular_speed_deg_frame": 0.9530498802067949,
+        "angular_change_deg_frame2": 0.17610185578996956,
+        "slide_cm_s": 0.9583079259040324,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.9972818269697767,
+        "angular_speed_deg_frame": 1.1546423386164697,
+        "angular_change_deg_frame2": 0.2722035150472009,
+        "slide_cm_s": 2.452874796875375,
+        "contact_pairs": 474,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 2.076888668643709,
+        "angular_speed_deg_frame": 1.0548605344432167,
+        "angular_change_deg_frame2": 0.264426421883058,
+        "slide_cm_s": 1.5480358248775932,
+        "contact_pairs": 445,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "action": "Punch",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 6.226773680275011,
+        "angular_speed_deg_frame": 2.354236474977386,
+        "angular_change_deg_frame2": 0.9693812510377889,
+        "slide_cm_s": 4.288011178199433,
+        "contact_pairs": 390,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 8.291020431664382,
+        "angular_speed_deg_frame": 2.822375933745408,
+        "angular_change_deg_frame2": 1.1137186788470126,
+        "slide_cm_s": 6.063583073970357,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 6.626158255115628,
+        "angular_speed_deg_frame": 2.269644282725339,
+        "angular_change_deg_frame2": 0.8959269984087613,
+        "slide_cm_s": 4.834304258298106,
+        "contact_pairs": 423,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 4.491169762338965,
+        "angular_speed_deg_frame": 1.6630973005789382,
+        "angular_change_deg_frame2": 0.724355478355837,
+        "slide_cm_s": 3.04245880562729,
+        "contact_pairs": 406,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "07_astronaut",
+    "model": "soma-rp-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 5.436920520383994,
+        "angular_speed_deg_frame": 2.712794940295964,
+        "angular_change_deg_frame2": 1.0927153058542045,
+        "slide_cm_s": 3.2514899086755853,
+        "contact_pairs": 278,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 6.11678181117961,
+        "angular_speed_deg_frame": 2.953242467614635,
+        "angular_change_deg_frame2": 1.1531238172881904,
+        "slide_cm_s": 3.810534176603229,
+        "contact_pairs": 293,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 8.873668738371508,
+        "angular_speed_deg_frame": 3.503970650173186,
+        "angular_change_deg_frame2": 1.7523592199979798,
+        "slide_cm_s": 5.368950298375549,
+        "contact_pairs": 224,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 3.328068725776191,
+        "angular_speed_deg_frame": 2.143897619704807,
+        "angular_change_deg_frame2": 0.8909358636888645,
+        "slide_cm_s": 1.546196998398462,
+        "contact_pairs": 377,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Idle",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.48055214506355537,
+        "angular_speed_deg_frame": 0.07564811488888036,
+        "angular_change_deg_frame2": 0.030305508206358862,
+        "slide_cm_s": 0.4199411286494788,
+        "contact_pairs": 264,
+        "seam_velocity_cm_s": 4.0657581468206416e-17,
+        "seam_angular_deg_s": 1.3588587994727952e-10,
+        "frames": 67
+      },
+      {
+        "seed": 43,
+        "score": 0.5353147309472794,
+        "angular_speed_deg_frame": 0.06491510336749322,
+        "angular_change_deg_frame2": 0.028371639265367832,
+        "slide_cm_s": 0.47857145241280613,
+        "contact_pairs": 248,
+        "seam_velocity_cm_s": 5.8577427647723575e-15,
+        "seam_angular_deg_s": 3.737041131471807e-10,
+        "frames": 63
+      },
+      {
+        "seed": 44,
+        "score": 0.36752461302921224,
+        "angular_speed_deg_frame": 0.051677647675548145,
+        "angular_change_deg_frame2": 0.023854770676538063,
+        "slide_cm_s": 0.3198150716743045,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 6.662354509751292e-13,
+        "seam_angular_deg_s": 1.7649844114429032e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.4944390158029129,
+        "angular_speed_deg_frame": 0.05481588960528278,
+        "angular_change_deg_frame2": 0.02614521832837405,
+        "slide_cm_s": 0.4421485791435252,
+        "contact_pairs": 260,
+        "seam_velocity_cm_s": 5.2098847630687455e-15,
+        "seam_angular_deg_s": 2.639106202568311e-10,
+        "frames": 66
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Walk",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 8.853650535396802,
+        "angular_speed_deg_frame": 3.2264069530168658,
+        "angular_change_deg_frame2": 1.3846962300972454,
+        "slide_cm_s": 6.0842580751992985,
+        "contact_pairs": 73,
+        "seam_velocity_cm_s": 2.4050254318630663e-12,
+        "seam_angular_deg_s": 2.771313541967209e-10,
+        "frames": 62
+      },
+      {
+        "seed": 43,
+        "score": 8.925415287800243,
+        "angular_speed_deg_frame": 3.579333007716733,
+        "angular_change_deg_frame2": 1.4661388639518453,
+        "slide_cm_s": 5.993137559892969,
+        "contact_pairs": 83,
+        "seam_velocity_cm_s": 7.659734318226236e-13,
+        "seam_angular_deg_s": 3.5057845455347585e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 11.421139051131439,
+        "angular_speed_deg_frame": 3.5429522922015524,
+        "angular_change_deg_frame2": 1.7308669248521318,
+        "slide_cm_s": 7.959405201424594,
+        "contact_pairs": 24,
+        "seam_velocity_cm_s": 1.949232004961505e-12,
+        "seam_angular_deg_s": 2.385606758361674e-10,
+        "frames": 26
+      },
+      {
+        "seed": 45,
+        "score": 10.903439158790244,
+        "angular_speed_deg_frame": 3.639092616346664,
+        "angular_change_deg_frame2": 1.7471293093872953,
+        "slide_cm_s": 7.409180540013897,
+        "contact_pairs": 25,
+        "seam_velocity_cm_s": 3.977021456854385e-13,
+        "seam_angular_deg_s": 1.7171242477246871e-10,
+        "frames": 27
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Run",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 23.95677147281699,
+        "angular_speed_deg_frame": 5.634156405905427,
+        "angular_change_deg_frame2": 3.2975827755925446,
+        "slide_cm_s": 17.361605921628104,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 8.917491093561516e-14,
+        "seam_angular_deg_s": 3.7838574720308476e-10,
+        "frames": 18
+      },
+      {
+        "seed": 43,
+        "score": 35.04495916812733,
+        "angular_speed_deg_frame": 5.607823076679939,
+        "angular_change_deg_frame2": 3.134075967870819,
+        "slide_cm_s": 28.77680723238182,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 2.85085838835166e-12,
+        "seam_angular_deg_s": 3.587412865419446e-10,
+        "frames": 19
+      },
+      {
+        "seed": 44,
+        "score": 18.264416827214443,
+        "angular_speed_deg_frame": 5.168155273529256,
+        "angular_change_deg_frame2": 2.5590768719228127,
+        "slide_cm_s": 13.146263083360083,
+        "contact_pairs": 4,
+        "seam_velocity_cm_s": 3.23357101671746e-12,
+        "seam_angular_deg_s": 8.412661145036577e-10,
+        "frames": 23
+      },
+      {
+        "seed": 45,
+        "score": 17.95694719256349,
+        "angular_speed_deg_frame": 4.837017701205062,
+        "angular_change_deg_frame2": 2.7018951218292426,
+        "slide_cm_s": 12.55315694890291,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 2.886579864025407e-13,
+        "seam_angular_deg_s": 2.067623564561451e-10,
+        "frames": 19
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Jump",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.8386788972448664,
+        "angular_speed_deg_frame": 1.0650904552821159,
+        "angular_change_deg_frame2": 0.47050381982662015,
+        "slide_cm_s": 0.8976712575916261,
+        "contact_pairs": 405,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 2.3139153670528514,
+        "angular_speed_deg_frame": 1.0319568661301561,
+        "angular_change_deg_frame2": 0.43234582118445375,
+        "slide_cm_s": 1.449223724683944,
+        "contact_pairs": 410,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.5977016308807332,
+        "angular_speed_deg_frame": 1.4882278488009975,
+        "angular_change_deg_frame2": 0.6376767893331539,
+        "slide_cm_s": 1.3223480522144258,
+        "contact_pairs": 397,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.94832092693775,
+        "angular_speed_deg_frame": 0.9671718058731341,
+        "angular_change_deg_frame2": 0.4095601575239937,
+        "slide_cm_s": 1.1292006118897624,
+        "contact_pairs": 407,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Squat",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.7013888981331542,
+        "angular_speed_deg_frame": 1.0772932092482295,
+        "angular_change_deg_frame2": 0.2149835991897519,
+        "slide_cm_s": 1.2714216997536503,
+        "contact_pairs": 465,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.432525455308252,
+        "angular_speed_deg_frame": 1.0195638344475852,
+        "angular_change_deg_frame2": 0.1774920594335698,
+        "slide_cm_s": 1.0775413364411124,
+        "contact_pairs": 456,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.1801698997913384,
+        "angular_speed_deg_frame": 0.9738071887355711,
+        "angular_change_deg_frame2": 0.15490307055656538,
+        "slide_cm_s": 0.8703637586782076,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.3007952720951819,
+        "angular_speed_deg_frame": 0.7036862737910184,
+        "angular_change_deg_frame2": 0.13373034588560884,
+        "slide_cm_s": 1.0333345803239642,
+        "contact_pairs": 464,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Punch",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 2.446947358341084,
+        "angular_speed_deg_frame": 1.6781964389374064,
+        "angular_change_deg_frame2": 0.5128308083425819,
+        "slide_cm_s": 1.4212857416559204,
+        "contact_pairs": 437,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 2.9437218216401604,
+        "angular_speed_deg_frame": 1.987909895871176,
+        "angular_change_deg_frame2": 0.7239500743326815,
+        "slide_cm_s": 1.4958216729747975,
+        "contact_pairs": 433,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.193013714391855,
+        "angular_speed_deg_frame": 1.7665002884034577,
+        "angular_change_deg_frame2": 0.684072534105224,
+        "slide_cm_s": 0.8248686461814073,
+        "contact_pairs": 440,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 3.847237551613476,
+        "angular_speed_deg_frame": 2.394168242945032,
+        "angular_change_deg_frame2": 0.957368435178178,
+        "slide_cm_s": 1.93250068125712,
+        "contact_pairs": 392,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 6.607697823170197,
+        "angular_speed_deg_frame": 2.7416443396295276,
+        "angular_change_deg_frame2": 1.1198687833525025,
+        "slide_cm_s": 4.367960256465191,
+        "contact_pairs": 295,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 8.98911441579739,
+        "angular_speed_deg_frame": 4.44642553706408,
+        "angular_change_deg_frame2": 1.6279661851182416,
+        "slide_cm_s": 5.733182045560906,
+        "contact_pairs": 299,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 8.437765762522842,
+        "angular_speed_deg_frame": 3.398646129123722,
+        "angular_change_deg_frame2": 1.7818781682296325,
+        "slide_cm_s": 4.874009426063577,
+        "contact_pairs": 225,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 6.340284158963448,
+        "angular_speed_deg_frame": 3.2209951128646153,
+        "angular_change_deg_frame2": 1.1149710297357922,
+        "slide_cm_s": 4.110342099491864,
+        "contact_pairs": 326,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "action": "Idle",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.23832110115950164,
+        "angular_speed_deg_frame": 0.05280732004699109,
+        "angular_change_deg_frame2": 0.02517754424599614,
+        "slide_cm_s": 0.18796601266320506,
+        "contact_pairs": 380,
+        "seam_velocity_cm_s": 6.664589960562512e-13,
+        "seam_angular_deg_s": 4.237655743640526e-10,
+        "frames": 96
+      },
+      {
+        "seed": 43,
+        "score": 0.5121622964872935,
+        "angular_speed_deg_frame": 0.07902892959796479,
+        "angular_change_deg_frame2": 0.03234715939510198,
+        "slide_cm_s": 0.447467977693721,
+        "contact_pairs": 268,
+        "seam_velocity_cm_s": 6.661338147750939e-13,
+        "seam_angular_deg_s": 3.30195913567871e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 0.27998134817528436,
+        "angular_speed_deg_frame": 0.10356244904976764,
+        "angular_change_deg_frame2": 0.03819983038997634,
+        "slide_cm_s": 0.20358168739256044,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 1.734723475976807e-16,
+        "seam_angular_deg_s": 2.771204964685815e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.3961266643552507,
+        "angular_speed_deg_frame": 0.10402383214945173,
+        "angular_change_deg_frame2": 0.03550294730578803,
+        "slide_cm_s": 0.3251207697421064,
+        "contact_pairs": 316,
+        "seam_velocity_cm_s": 1.0728672184036494e-14,
+        "seam_angular_deg_s": 1.5670986951150586e-10,
+        "frames": 80
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "action": "Walk",
+    "selected_seed": 43,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 11.190593128668981,
+        "angular_speed_deg_frame": 4.265069249308075,
+        "angular_change_deg_frame2": 1.8627622507480055,
+        "slide_cm_s": 7.465068627168003,
+        "contact_pairs": 19,
+        "seam_velocity_cm_s": 5.282681600680761e-13,
+        "seam_angular_deg_s": 4.913625424989371e-10,
+        "frames": 27
+      },
+      {
+        "seed": 43,
+        "score": 6.83617372276483,
+        "angular_speed_deg_frame": 3.1638720096353015,
+        "angular_change_deg_frame2": 1.2375073232970493,
+        "slide_cm_s": 4.3611590761683665,
+        "contact_pairs": 41,
+        "seam_velocity_cm_s": 8.104628079763643e-13,
+        "seam_angular_deg_s": 2.2831516168959914e-10,
+        "frames": 36
+      },
+      {
+        "seed": 44,
+        "score": 7.020402967698125,
+        "angular_speed_deg_frame": 3.26660792715253,
+        "angular_change_deg_frame2": 1.381781848981374,
+        "slide_cm_s": 4.256839269732748,
+        "contact_pairs": 38,
+        "seam_velocity_cm_s": 3.445522423406552e-13,
+        "seam_angular_deg_s": 2.594158459005989e-10,
+        "frames": 33
+      },
+      {
+        "seed": 45,
+        "score": 12.104580221971167,
+        "angular_speed_deg_frame": 4.4886528513891495,
+        "angular_change_deg_frame2": 1.9014807899548087,
+        "slide_cm_s": 8.301618642059319,
+        "contact_pairs": 42,
+        "seam_velocity_cm_s": 1.0532500405730103e-12,
+        "seam_angular_deg_s": 2.1253514264198472e-10,
+        "frames": 52
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "action": "Run",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 13.73225086587188,
+        "angular_speed_deg_frame": 5.704887690544986,
+        "angular_change_deg_frame2": 2.893813296907515,
+        "slide_cm_s": 7.944624272052987,
+        "contact_pairs": 6,
+        "seam_velocity_cm_s": 1.7222580688152956e-12,
+        "seam_angular_deg_s": 3.6891193585181825e-10,
+        "frames": 23
+      },
+      {
+        "seed": 43,
+        "score": 14.979170466425751,
+        "angular_speed_deg_frame": 5.427778146199823,
+        "angular_change_deg_frame2": 2.8239056173762167,
+        "slide_cm_s": 9.33135923167017,
+        "contact_pairs": 6,
+        "seam_velocity_cm_s": 2.272745299024158e-12,
+        "seam_angular_deg_s": 2.9204336120987224e-10,
+        "frames": 21
+      },
+      {
+        "seed": 44,
+        "score": 16.453026421316554,
+        "angular_speed_deg_frame": 5.526132601000534,
+        "angular_change_deg_frame2": 2.671404469048946,
+        "slide_cm_s": 11.110217483215768,
+        "contact_pairs": 5,
+        "seam_velocity_cm_s": 6.758012454059341e-13,
+        "seam_angular_deg_s": 2.8280674476639453e-10,
+        "frames": 21
+      },
+      {
+        "seed": 45,
+        "score": 45.57638376437447,
+        "angular_speed_deg_frame": 4.715985059661762,
+        "angular_change_deg_frame2": 3.1488991312285686,
+        "slide_cm_s": 39.27858550191326,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 3.331075624877762e-13,
+        "seam_angular_deg_s": 4.0366454357659304e-10,
+        "frames": 14
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "action": "Jump",
+    "selected_seed": 43,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 2.3058183155054315,
+        "angular_speed_deg_frame": 0.9538732285721879,
+        "angular_change_deg_frame2": 0.4119589238677028,
+        "slide_cm_s": 1.4819004677700258,
+        "contact_pairs": 408,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.7742860950730672,
+        "angular_speed_deg_frame": 0.8437580036710107,
+        "angular_change_deg_frame2": 0.367113094399017,
+        "slide_cm_s": 1.0400599062750333,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.032347900786501,
+        "angular_speed_deg_frame": 1.0065674820817074,
+        "angular_change_deg_frame2": 0.4428914870737808,
+        "slide_cm_s": 1.1465649266389397,
+        "contact_pairs": 404,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.8564184983084426,
+        "angular_speed_deg_frame": 0.8060074932303183,
+        "angular_change_deg_frame2": 0.34778376017155727,
+        "slide_cm_s": 1.160850977965328,
+        "contact_pairs": 414,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "action": "Squat",
+    "selected_seed": 43,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.3615384296890145,
+        "angular_speed_deg_frame": 1.0057360308326009,
+        "angular_change_deg_frame2": 0.1849230162617231,
+        "slide_cm_s": 0.9916923971655682,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.3477924127616299,
+        "angular_speed_deg_frame": 0.9491921791263814,
+        "angular_change_deg_frame2": 0.1746840669527981,
+        "slide_cm_s": 0.9984242788560338,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.4250499866065536,
+        "angular_speed_deg_frame": 1.1257632329330012,
+        "angular_change_deg_frame2": 0.20521508358790255,
+        "slide_cm_s": 1.0146198194307485,
+        "contact_pairs": 474,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.548879329888393,
+        "angular_speed_deg_frame": 1.0430975781678444,
+        "angular_change_deg_frame2": 0.2170456052378244,
+        "slide_cm_s": 1.114788119412744,
+        "contact_pairs": 445,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "action": "Punch",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 4.725730177243238,
+        "angular_speed_deg_frame": 2.289649855700038,
+        "angular_change_deg_frame2": 0.9210269245090685,
+        "slide_cm_s": 2.8836763282251012,
+        "contact_pairs": 390,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 3.360080103853801,
+        "angular_speed_deg_frame": 2.7205447680148196,
+        "angular_change_deg_frame2": 1.0505515520079654,
+        "slide_cm_s": 1.2589769998378706,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 3.181888592271372,
+        "angular_speed_deg_frame": 2.217277078907675,
+        "angular_change_deg_frame2": 0.8431700708589253,
+        "slide_cm_s": 1.495548450553522,
+        "contact_pairs": 423,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 2.5951734552265338,
+        "angular_speed_deg_frame": 1.6406268166041977,
+        "angular_change_deg_frame2": 0.7032228214872555,
+        "slide_cm_s": 1.188727812252023,
+        "contact_pairs": 406,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "mixamo",
+    "model": "soma-rp-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 6.022693523864001,
+        "angular_speed_deg_frame": 2.706980568232056,
+        "angular_change_deg_frame2": 1.0869654345006106,
+        "slide_cm_s": 3.8487626548627802,
+        "contact_pairs": 278,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 6.017554765188736,
+        "angular_speed_deg_frame": 2.9377472128684032,
+        "angular_change_deg_frame2": 1.1419095380904156,
+        "slide_cm_s": 3.733735689007905,
+        "contact_pairs": 293,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 8.814435556043804,
+        "angular_speed_deg_frame": 3.505792854053119,
+        "angular_change_deg_frame2": 1.7406169736774268,
+        "slide_cm_s": 5.33320160868895,
+        "contact_pairs": 224,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 4.10518467639922,
+        "angular_speed_deg_frame": 2.147238119730625,
+        "angular_change_deg_frame2": 0.8906757143587986,
+        "slide_cm_s": 2.323833247681623,
+        "contact_pairs": 377,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Idle",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.33150053747477576,
+        "angular_speed_deg_frame": 0.07645053116022411,
+        "angular_change_deg_frame2": 0.030618594776351545,
+        "slide_cm_s": 0.27026334792071416,
+        "contact_pairs": 264,
+        "seam_velocity_cm_s": 5.08365102943317e-15,
+        "seam_angular_deg_s": 1.3580335695464055e-10,
+        "frames": 67
+      },
+      {
+        "seed": 43,
+        "score": 0.3515024296967949,
+        "angular_speed_deg_frame": 0.0661141183563793,
+        "angular_change_deg_frame2": 0.028854777401818403,
+        "slide_cm_s": 0.2937928748893843,
+        "contact_pairs": 248,
+        "seam_velocity_cm_s": 3.3306778900650607e-13,
+        "seam_angular_deg_s": 3.740457776588341e-10,
+        "frames": 63
+      },
+      {
+        "seed": 44,
+        "score": 0.25600203557332246,
+        "angular_speed_deg_frame": 0.052255848054964305,
+        "angular_change_deg_frame2": 0.024116010934183304,
+        "slide_cm_s": 0.20777001370312015,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 6.661390756230157e-13,
+        "seam_angular_deg_s": 1.76907490166285e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.32737429878215796,
+        "angular_speed_deg_frame": 0.05528033168839304,
+        "angular_change_deg_frame2": 0.02648844783292929,
+        "slide_cm_s": 0.27439740311359145,
+        "contact_pairs": 260,
+        "seam_velocity_cm_s": 2.6071624582349824e-15,
+        "seam_angular_deg_s": 2.707701947266943e-10,
+        "frames": 66
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Walk",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 8.765906837175406,
+        "angular_speed_deg_frame": 3.2270244671266535,
+        "angular_change_deg_frame2": 1.3956102665453047,
+        "slide_cm_s": 5.974686304081957,
+        "contact_pairs": 73,
+        "seam_velocity_cm_s": 6.454663393389068e-13,
+        "seam_angular_deg_s": 2.77365865425294e-10,
+        "frames": 62
+      },
+      {
+        "seed": 43,
+        "score": 10.088365649467011,
+        "angular_speed_deg_frame": 3.5777765442774205,
+        "angular_change_deg_frame2": 1.4704499747183948,
+        "slide_cm_s": 7.147465700026591,
+        "contact_pairs": 83,
+        "seam_velocity_cm_s": 1.252985182811756e-12,
+        "seam_angular_deg_s": 3.5057683125929324e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 11.028889064964728,
+        "angular_speed_deg_frame": 3.5434032773722652,
+        "angular_change_deg_frame2": 1.7381439018622318,
+        "slide_cm_s": 7.5526012612378,
+        "contact_pairs": 24,
+        "seam_velocity_cm_s": 7.28583859910259e-13,
+        "seam_angular_deg_s": 2.3911115594786434e-10,
+        "frames": 26
+      },
+      {
+        "seed": 45,
+        "score": 12.2809986108491,
+        "angular_speed_deg_frame": 3.638860620324145,
+        "angular_change_deg_frame2": 1.7580664827866033,
+        "slide_cm_s": 8.76486564527416,
+        "contact_pairs": 25,
+        "seam_velocity_cm_s": 3.9347627920796635e-13,
+        "seam_angular_deg_s": 1.6949796692412038e-10,
+        "frames": 27
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Run",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 13.752517478321442,
+        "angular_speed_deg_frame": 5.752019624145289,
+        "angular_change_deg_frame2": 3.329967626763523,
+        "slide_cm_s": 7.092582224790732,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 3.38916490913616e-13,
+        "seam_angular_deg_s": 3.631491862664393e-10,
+        "frames": 18
+      },
+      {
+        "seed": 43,
+        "score": 21.613744655390484,
+        "angular_speed_deg_frame": 5.6060672285853705,
+        "angular_change_deg_frame2": 3.132692138952384,
+        "slide_cm_s": 15.34836037748208,
+        "contact_pairs": 2,
+        "seam_velocity_cm_s": 3.72961513072553e-13,
+        "seam_angular_deg_s": 3.5970786890368916e-10,
+        "frames": 19
+      },
+      {
+        "seed": 44,
+        "score": 11.2704780132497,
+        "angular_speed_deg_frame": 5.171289685178627,
+        "angular_change_deg_frame2": 2.5758180513503786,
+        "slide_cm_s": 6.118841910545099,
+        "contact_pairs": 4,
+        "seam_velocity_cm_s": 1.4947794817466916e-12,
+        "seam_angular_deg_s": 3.695042195488768e-10,
+        "frames": 23
+      },
+      {
+        "seed": 45,
+        "score": 18.09636695542564,
+        "angular_speed_deg_frame": 4.837931091692179,
+        "angular_change_deg_frame2": 2.715867739360918,
+        "slide_cm_s": 12.664631476701638,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 9.57853686722081e-13,
+        "seam_angular_deg_s": 2.070173868451801e-10,
+        "frames": 19
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Jump",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.5757877130977285,
+        "angular_speed_deg_frame": 1.0639608686317754,
+        "angular_change_deg_frame2": 0.47034108823715265,
+        "slide_cm_s": 0.6351055366234233,
+        "contact_pairs": 405,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.6812797082276523,
+        "angular_speed_deg_frame": 1.0304915085348887,
+        "angular_change_deg_frame2": 0.43206469187914465,
+        "slide_cm_s": 0.817150324469363,
+        "contact_pairs": 410,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.176319319791442,
+        "angular_speed_deg_frame": 1.4853660035090284,
+        "angular_change_deg_frame2": 0.6369104940994031,
+        "slide_cm_s": 0.9024983315926359,
+        "contact_pairs": 397,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.413619041331447,
+        "angular_speed_deg_frame": 0.9651588189562582,
+        "angular_change_deg_frame2": 0.4090293477252752,
+        "slide_cm_s": 0.5955603458808966,
+        "contact_pairs": 407,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Squat",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.8162309591602268,
+        "angular_speed_deg_frame": 1.0886617990186442,
+        "angular_change_deg_frame2": 0.22777289599240053,
+        "slide_cm_s": 1.3606851671754259,
+        "contact_pairs": 465,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 2.3427115044280313,
+        "angular_speed_deg_frame": 1.0419014733044099,
+        "angular_change_deg_frame2": 0.2149741560862095,
+        "slide_cm_s": 1.9127631922556125,
+        "contact_pairs": 456,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.0180030554685258,
+        "angular_speed_deg_frame": 0.9794341115153189,
+        "angular_change_deg_frame2": 0.15624845090775932,
+        "slide_cm_s": 0.7055061536530072,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.756446498486529,
+        "angular_speed_deg_frame": 0.7166378683480937,
+        "angular_change_deg_frame2": 0.14831564302900108,
+        "slide_cm_s": 1.4598152124285269,
+        "contact_pairs": 464,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Punch",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 4.930214611219859,
+        "angular_speed_deg_frame": 1.7270671664685517,
+        "angular_change_deg_frame2": 0.5392090962862596,
+        "slide_cm_s": 3.85179641864734,
+        "contact_pairs": 437,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 5.457298446024672,
+        "angular_speed_deg_frame": 2.0273717358623147,
+        "angular_change_deg_frame2": 0.7509733636271919,
+        "slide_cm_s": 3.955351718770288,
+        "contact_pairs": 433,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 4.80193876815884,
+        "angular_speed_deg_frame": 1.7929462697538305,
+        "angular_change_deg_frame2": 0.7106263119149031,
+        "slide_cm_s": 3.380686144329034,
+        "contact_pairs": 440,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 6.457376278880121,
+        "angular_speed_deg_frame": 2.460756856156858,
+        "angular_change_deg_frame2": 1.000667072511512,
+        "slide_cm_s": 4.456042133857096,
+        "contact_pairs": 392,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-ardyrep-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 6.431053923828869,
+        "angular_speed_deg_frame": 2.751027952546569,
+        "angular_change_deg_frame2": 1.1306864841735944,
+        "slide_cm_s": 4.16968095548168,
+        "contact_pairs": 295,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 7.7234944594233195,
+        "angular_speed_deg_frame": 4.458381457036034,
+        "angular_change_deg_frame2": 1.6540327444893754,
+        "slide_cm_s": 4.415428970444569,
+        "contact_pairs": 299,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 8.839913673765588,
+        "angular_speed_deg_frame": 3.4024260708260607,
+        "angular_change_deg_frame2": 1.7935785936822808,
+        "slide_cm_s": 5.252756486401027,
+        "contact_pairs": 225,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 6.022477085092902,
+        "angular_speed_deg_frame": 3.2500878835237144,
+        "angular_change_deg_frame2": 1.1501016758449594,
+        "slide_cm_s": 3.7222737334029827,
+        "contact_pairs": 326,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "action": "Idle",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 0.1817531181362096,
+        "angular_speed_deg_frame": 0.053161168085858385,
+        "angular_change_deg_frame2": 0.025519264986774873,
+        "slide_cm_s": 0.13071458815839376,
+        "contact_pairs": 380,
+        "seam_velocity_cm_s": 3.332294980281256e-13,
+        "seam_angular_deg_s": 4.232772443338855e-10,
+        "frames": 96
+      },
+      {
+        "seed": 43,
+        "score": 0.34239866888832515,
+        "angular_speed_deg_frame": 0.07989351749415163,
+        "angular_change_deg_frame2": 0.03264935668169133,
+        "slide_cm_s": 0.2770999555215923,
+        "contact_pairs": 268,
+        "seam_velocity_cm_s": 3.332294980281256e-13,
+        "seam_angular_deg_s": 3.316891502125129e-10,
+        "frames": 68
+      },
+      {
+        "seed": 44,
+        "score": 0.21411827191743615,
+        "angular_speed_deg_frame": 0.10502460755633408,
+        "angular_change_deg_frame2": 0.038484790325255515,
+        "slide_cm_s": 0.1371486912641188,
+        "contact_pairs": 300,
+        "seam_velocity_cm_s": 3.330770716278224e-13,
+        "seam_angular_deg_s": 2.773007744478039e-10,
+        "frames": 76
+      },
+      {
+        "seed": 45,
+        "score": 0.28087478318707815,
+        "angular_speed_deg_frame": 0.10472541691339038,
+        "angular_change_deg_frame2": 0.03574691216806978,
+        "slide_cm_s": 0.20938095884934196,
+        "contact_pairs": 316,
+        "seam_velocity_cm_s": 3.3306690738754696e-13,
+        "seam_angular_deg_s": 1.5633143955722278e-10,
+        "frames": 80
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "action": "Walk",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 9.359361952371325,
+        "angular_speed_deg_frame": 4.2670498814010225,
+        "angular_change_deg_frame2": 1.870002967079143,
+        "slide_cm_s": 5.619356018208095,
+        "contact_pairs": 19,
+        "seam_velocity_cm_s": 2.050205380839964e-13,
+        "seam_angular_deg_s": 4.922898552493094e-10,
+        "frames": 27
+      },
+      {
+        "seed": 43,
+        "score": 9.327722592341225,
+        "angular_speed_deg_frame": 3.1643484017512975,
+        "angular_change_deg_frame2": 1.2499411395512237,
+        "slide_cm_s": 6.827840313236406,
+        "contact_pairs": 41,
+        "seam_velocity_cm_s": 8.743006318923108e-13,
+        "seam_angular_deg_s": 2.2831516168959914e-10,
+        "frames": 36
+      },
+      {
+        "seed": 44,
+        "score": 6.782937498799666,
+        "angular_speed_deg_frame": 3.2815538245770504,
+        "angular_change_deg_frame2": 1.3982012914138964,
+        "slide_cm_s": 3.986534915969158,
+        "contact_pairs": 38,
+        "seam_velocity_cm_s": 1.207464041878668e-12,
+        "seam_angular_deg_s": 2.5942820225607706e-10,
+        "frames": 33
+      },
+      {
+        "seed": 45,
+        "score": 15.584243564700067,
+        "angular_speed_deg_frame": 4.488923562582174,
+        "angular_change_deg_frame2": 1.9177797292093073,
+        "slide_cm_s": 11.748684106279201,
+        "contact_pairs": 42,
+        "seam_velocity_cm_s": 1.3947618619664643e-12,
+        "seam_angular_deg_s": 2.11142603541714e-10,
+        "frames": 52
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "action": "Run",
+    "selected_seed": 44,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 11.940148246370764,
+        "angular_speed_deg_frame": 5.900150688858407,
+        "angular_change_deg_frame2": 3.024324044744482,
+        "slide_cm_s": 5.891500156877736,
+        "contact_pairs": 4,
+        "seam_velocity_cm_s": 1.145875134111846e-12,
+        "seam_angular_deg_s": 3.94907793015153e-10,
+        "frames": 22
+      },
+      {
+        "seed": 43,
+        "score": 15.762477534651726,
+        "angular_speed_deg_frame": 5.431422786796944,
+        "angular_change_deg_frame2": 2.83177551108762,
+        "slide_cm_s": 10.098926512473414,
+        "contact_pairs": 6,
+        "seam_velocity_cm_s": 1.3066613865455455e-12,
+        "seam_angular_deg_s": 2.942641770937525e-10,
+        "frames": 21
+      },
+      {
+        "seed": 44,
+        "score": 11.854110752736839,
+        "angular_speed_deg_frame": 5.486017730980072,
+        "angular_change_deg_frame2": 2.6946683798084043,
+        "slide_cm_s": 6.4647739931164825,
+        "contact_pairs": 5,
+        "seam_velocity_cm_s": 7.080337991962107e-13,
+        "seam_angular_deg_s": 3.475720296315262e-10,
+        "frames": 21
+      },
+      {
+        "seed": 45,
+        "score": 31.623488896387965,
+        "angular_speed_deg_frame": 4.696584572550091,
+        "angular_change_deg_frame2": 3.141201876743078,
+        "slide_cm_s": 25.341085142897864,
+        "contact_pairs": 3,
+        "seam_velocity_cm_s": 1.8823348469927837e-13,
+        "seam_angular_deg_s": 3.9298350077761275e-10,
+        "frames": 14
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "action": "Jump",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.567589034812293,
+        "angular_speed_deg_frame": 0.9521249216990371,
+        "angular_change_deg_frame2": 0.41148960356425734,
+        "slide_cm_s": 0.7446098276837781,
+        "contact_pairs": 408,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.3445483115049077,
+        "angular_speed_deg_frame": 0.8424600911292468,
+        "angular_change_deg_frame2": 0.36682980729153286,
+        "slide_cm_s": 0.6108886969218419,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 1.536291088737085,
+        "angular_speed_deg_frame": 1.0057828851714434,
+        "angular_change_deg_frame2": 0.4426095956306821,
+        "slide_cm_s": 0.6510718974757209,
+        "contact_pairs": 404,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 1.3084455024035722,
+        "angular_speed_deg_frame": 0.8061582021119971,
+        "angular_change_deg_frame2": 0.3495183815271567,
+        "slide_cm_s": 0.6094087393492588,
+        "contact_pairs": 414,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "action": "Squat",
+    "selected_seed": 42,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 1.0863016242072452,
+        "angular_speed_deg_frame": 1.0029727003724196,
+        "angular_change_deg_frame2": 0.18641771673193358,
+        "slide_cm_s": 0.713466190743378,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 1.3105116374839714,
+        "angular_speed_deg_frame": 0.9530498802067949,
+        "angular_change_deg_frame2": 0.17610185578996956,
+        "slide_cm_s": 0.9583079259040324,
+        "contact_pairs": 476,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 2.9972818269697767,
+        "angular_speed_deg_frame": 1.1546423386164697,
+        "angular_change_deg_frame2": 0.2722035150472009,
+        "slide_cm_s": 2.452874796875375,
+        "contact_pairs": 474,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 2.076888668643709,
+        "angular_speed_deg_frame": 1.0548605344432167,
+        "angular_change_deg_frame2": 0.264426421883058,
+        "slide_cm_s": 1.5480358248775932,
+        "contact_pairs": 445,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "action": "Punch",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 6.226773680275011,
+        "angular_speed_deg_frame": 2.354236474977386,
+        "angular_change_deg_frame2": 0.9693812510377889,
+        "slide_cm_s": 4.288011178199433,
+        "contact_pairs": 390,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 8.291020431664382,
+        "angular_speed_deg_frame": 2.822375933745408,
+        "angular_change_deg_frame2": 1.1137186788470126,
+        "slide_cm_s": 6.063583073970357,
+        "contact_pairs": 414,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 6.626158255115628,
+        "angular_speed_deg_frame": 2.269644282725339,
+        "angular_change_deg_frame2": 0.8959269984087613,
+        "slide_cm_s": 4.834304258298106,
+        "contact_pairs": 423,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 4.491169762338965,
+        "angular_speed_deg_frame": 1.6630973005789382,
+        "angular_change_deg_frame2": 0.724355478355837,
+        "slide_cm_s": 3.04245880562729,
+        "contact_pairs": 406,
+        "frames": 120
+      }
+    ]
+  },
+  {
+    "asset": "08_robot",
+    "model": "soma-rp-v1.2",
+    "action": "Dance",
+    "selected_seed": 45,
+    "candidates": [
+      {
+        "seed": 42,
+        "score": 5.436920520383994,
+        "angular_speed_deg_frame": 2.712794940295964,
+        "angular_change_deg_frame2": 1.0927153058542045,
+        "slide_cm_s": 3.2514899086755853,
+        "contact_pairs": 278,
+        "frames": 120
+      },
+      {
+        "seed": 43,
+        "score": 6.11678181117961,
+        "angular_speed_deg_frame": 2.953242467614635,
+        "angular_change_deg_frame2": 1.1531238172881904,
+        "slide_cm_s": 3.810534176603229,
+        "contact_pairs": 293,
+        "frames": 120
+      },
+      {
+        "seed": 44,
+        "score": 8.873668738371508,
+        "angular_speed_deg_frame": 3.503970650173186,
+        "angular_change_deg_frame2": 1.7523592199979798,
+        "slide_cm_s": 5.368950298375549,
+        "contact_pairs": 224,
+        "frames": 120
+      },
+      {
+        "seed": 45,
+        "score": 3.328068725776191,
+        "angular_speed_deg_frame": 2.143897619704807,
+        "angular_change_deg_frame2": 0.8909358636888645,
+        "slide_cm_s": 1.546196998398462,
+        "contact_pairs": 377,
+        "frames": 120
+      }
+    ]
+  }
+]

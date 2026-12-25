@@ -127,6 +127,25 @@ def parser():
             g = a.add_mutually_exclusive_group(required=True)
             g.add_argument("--prompt", help="One English motion description")
             g.add_argument("--clip", type=Path, help="Reuse a Kimodo MLX SOMA77 NPZ without inference")
+            g.add_argument("--actions", type=Path, help="JSON list of named prompt or NPZ actions")
+            a.add_argument(
+                "--stabilize", action="store_true", help="Limit limb flips and torso intersections"
+            )
+            a.add_argument(
+                "--smooth",
+                type=float,
+                nargs="?",
+                const=0.7,
+                default=0.0,
+                help="Adaptive smoothing strength 0..1 (default when set: 0.7)",
+            )
+            a.add_argument("--loop", action="store_true", help="Trim a repeating phase and close its seam")
+            movement = a.add_mutually_exclusive_group()
+            movement.add_argument("--in-place", action="store_true", help="Subtract net horizontal travel")
+            movement.add_argument(
+                "--root-motion", dest="in_place", action="store_false", help="Keep travel on hips (default)"
+            )
+            a.add_argument("--best-of", type=int, default=1, help="Rank N consecutive seeds per prompt")
             a.add_argument("--duration", type=float, default=5)
             a.add_argument("--heading", type=float, default=0, help="radians")
             a.add_argument("--constraints", type=Path)
@@ -165,15 +184,13 @@ def _animate(a):
     import subprocess
     from tempfile import TemporaryDirectory
 
-    import numpy as np
-
+    from .actions import export, plan
     from .retarget import Retarget
     from .skeleton import Soma
 
-    if a.prompt is not None and not a.prompt.strip():
-        raise ValueError("Provide a nonempty prompt")
-    if a.clip and (
-        a.clip.suffix.lower() != ".npz"
+    jobs = plan(a)
+    if all(isinstance(source, Path) for _, source in jobs.values()) and (
+        a.best_of != 1
         or a.correct
         or a.constraints
         or a.heading
@@ -188,8 +205,6 @@ def _animate(a):
         or a.motion_bits
     ):
         raise ValueError("--clip requires a Kimodo MLX NPZ without generation options")
-    if not a.name.strip():
-        raise ValueError("Provide an animation name")
     mapping = json.loads(a.bone_map.read_text()) if a.bone_map else None
     if a.output.suffix.lower() != ".glb" or a.output.exists() or a.output.is_symlink():
         raise ValueError("Choose a new .glb output path")
@@ -221,34 +236,14 @@ def _animate(a):
             target = Retarget(glb, rig, bone_map=mapping)
     else:
         target = Retarget(a.character, rig, bone_map=mapping)
-    if a.clip:
-        from zipfile import is_zipfile
 
-        if not is_zipfile(a.clip):
-            raise ValueError("Expected a Kimodo MLX NPZ archive")
-        with np.load(a.clip, allow_pickle=False) as clip:
-            result = target.bake(clip, a.output, name=a.name, foot_lock=a.foot_lock)
-    else:
+    def load_pipeline():
         from .pipeline import Pipeline
 
-        constraints = json.loads(a.constraints.read_text()) if a.constraints else []
-        pipe = Pipeline(a.model, a.models_dir, a.precision, a.encoder, **model_options(a))
-        clip = pipe.generate(
-            a.prompt,
-            duration=a.duration,
-            steps=a.steps,
-            seed=a.seed,
-            heading=a.heading,
-            constraints=constraints,
-            correct=a.correct,
-        )
-        result = target.bake(clip, a.output, name=a.name, foot_lock=a.foot_lock)
-        result["generation"] = pipe.last
-    print(
-        json.dumps(
-            {"output": str(a.output), "animation": a.name, "foot_lock": a.foot_lock, **result}, indent=2
-        )
-    )
+        return Pipeline(a.model, a.models_dir, a.precision, a.encoder, **model_options(a))
+
+    result = export(target, jobs, a, load_pipeline)
+    print(json.dumps({"output": str(a.output), **result}, indent=2))
 
 
 def run(a):

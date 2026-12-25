@@ -15,7 +15,7 @@ kimodo-mlx download --text-encoder qwen
 kimodo-mlx animate --character hero.glb --text-encoder qwen --prompt "A person waves." --foot-lock --output wave.glb
 ~~~
 
-The new clip plays first and prior GLB animations stay intact. Use a fresh output path. For Mixamo FBX With Skin, supply `--blender /path/to/blender`. [Character guide](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [520 measured exports](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
+Use `--stabilize --smooth` for motion cleanup or `--loop --in-place` for a repeating gait. Add `--best-of 4` to rank four generations by physical measurements. Use `--actions` with the [example JSON](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/examples/game-actions.json) to export seven actions in a single GLB. The new clips appear first and prior GLB animations stay intact. Use a fresh output path. For Mixamo FBX With Skin, supply `--blender /path/to/blender`. [Character guide](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [780 measured exports](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
 
 ## First clip
 

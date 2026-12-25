@@ -24,7 +24,7 @@ This independent MLX port generates human motion from English prompts using [NVI
 
 ## Kimodo MLX 0.3.0 · GLB and Mixamo
 
-Generate motion on an existing rigged GLB. Use a Mixamo FBX With Skin through a local Blender executable. [Character guide](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [Charts and results](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
+Generate motion on an existing rigged GLB. Use a Mixamo FBX With Skin through a local Blender executable. Export [named game actions](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/examples/game-actions.json), loop a gait in place or rank multiple seeds by contact drift and smoothness. [Character guide](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [Charts and results](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
 
 ## Qwen on Metal
 

@@ -7,7 +7,9 @@ kimodo-mlx download --text-encoder qwen
 kimodo-mlx animate --character hero.glb --text-encoder qwen --prompt "A person waves." --foot-lock --output wave.glb
 ~~~
 
-Optional target Foot Lock reduced average contact speed from 5.03 to 2.74 cm/s over 260 paired exports on 13 files. All 520 outputs were imported in Blender 5.3. The 256 remaining frames deeper than 1 cm below rest height were all squats. [Character setup](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [Charts and measurements](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
+Bundle named actions with `--actions`, rank consecutive seeds with `--best-of` and create loops in place or with travel on the hips. See the [example JSON](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/examples/game-actions.json).
+
+On 13 files and 20 motions, `--foot-lock --stabilize --smooth` reduced mean contact speed from 5.03 to 2.71 cm/s versus raw export. Blender 5.3 measured no frames deeper than 1 cm below rest height across 31,200 frames in the final pass. Eight files share one skeleton. [Character setup](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [Charts and measurements](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
 
 ## Install the wheel
 

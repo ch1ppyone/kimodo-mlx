@@ -42,7 +42,7 @@ def check(source, path, frames):
     return worst
 
 
-def measure(inputs, clips, destination):
+def measure(inputs, clips, destination, polish=False):
     rig = Soma("models").full
     destination.mkdir(parents=True, exist_ok=False)
     study = {"characters": {}, "runs": []}
@@ -66,10 +66,12 @@ def measure(inputs, clips, destination):
             model = path.parent.name
             with np.load(path, allow_pickle=False) as npz:
                 clip = {k: npz[k] for k in ("root_positions", "global_rot_mats", "foot_contacts")}
-            for lock in (False, True):
+            for lock in (True,) if polish else (False, True):
                 out = destination / p.stem / model / (path.stem + (".locked" if lock else "") + ".glb")
                 tic = perf_counter()
-                stats = target.bake(clip, out, foot_lock=lock)
+                stats = target.bake(
+                    clip, out, foot_lock=lock, stabilize=polish, smooth=0.7 if polish else 0
+                )
                 elapsed = perf_counter() - tic
                 error = check(src, out, stats["frames"])
                 study["runs"].append(
@@ -92,4 +94,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for arg in ("inputs", "clips", "destination"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument(
+        "--polish", action="store_true", help="Foot lock, limb stabilization and 0.7 smoothing only"
+    )
     measure(**vars(parser.parse_args()))

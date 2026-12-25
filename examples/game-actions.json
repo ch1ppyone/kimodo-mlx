@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Idle",
+    "prompt": "A person stands still with feet apart and arms relaxed, breathing gently.",
+    "duration": 4,
+    "loop": true,
+    "in_place": true
+  },
+  {
+    "name": "Walk",
+    "prompt": "A person walks straight forward at a constant pace with natural arm swings.",
+    "duration": 4,
+    "loop": true,
+    "in_place": true
+  },
+  {
+    "name": "Run",
+    "prompt": "A person runs straight ahead continuously at a steady speed.",
+    "duration": 4,
+    "loop": true,
+    "in_place": true
+  },
+  {
+    "name": "Jump",
+    "prompt": "A person jumps vertically with both feet and lands in the same spot.",
+    "duration": 4
+  },
+  {
+    "name": "Squat",
+    "prompt": "A person does a deep squat, bending the knees and then standing up.",
+    "duration": 4
+  },
+  {
+    "name": "Punch",
+    "prompt": "A boxer throws two quick punches with the left and right hands.",
+    "duration": 4
+  },
+  {
+    "name": "Dance",
+    "prompt": "A person dances rhythmically, moving their arms and stepping from side to side.",
+    "duration": 4
+  }
+]

@@ -1,12 +1,16 @@
 """Rest-relative SOMA77 motion for a skinned humanoid glTF character."""
 
 import re
+from dataclasses import dataclass
 from functools import cached_property
 
 import numpy as np
 
+from . import ground
 from .footwork import MARKERS, _offsets, _solve, _swing
 from .glb import Character
+from .quality import dynamics
+from .quality import smooth as smooth_motion
 
 SIDES = ("Left", "Right")
 LIMBS = {
@@ -97,6 +101,13 @@ def _leg_length(p, side):
     return _distance(p, side + "Leg", side + "Shin") + _distance(p, side + "Shin", side + "Foot")
 
 
+@dataclass
+class Take:
+    translation: np.ndarray
+    rotations: dict[int, np.ndarray]
+    metrics: dict
+
+
 class Retarget:
     """Calibrate once, then bake independent clips onto copies of the input GLB."""
 
@@ -142,7 +153,7 @@ class Retarget:
         self.markers = [k for k in MARKERS if k in rest]
         self.mask = [MARKERS.index(k) for k in self.markers]
 
-    def _feet(self, root, deltas):
+    def _positions(self, root, deltas):
         positions = {"Hips": root}
 
         def joint(k):
@@ -151,56 +162,16 @@ class Retarget:
                 positions[k] = joint(p) + deltas[p] @ (self.rest[k] - self.rest[p])
             return positions[k]
 
-        for k in self.markers:
+        for k in self.roles:
             joint(k)
         return positions
 
     @cached_property
-    def _soles(self):
-        # Weight the original bind-space vertices, including unmapped toe tips.
-        c = self.character
-        owners = {v: k for k, v in self.roles.items()}
-        labels = []
-        for i in c.names:
-            while i is not None and i not in owners:
-                i = c.parent.get(i)
-            labels.append(owners.get(i, ""))
-        lower = np.array([k.endswith(("Shin", "Foot", "ToeBase")) for k in labels])
-        parts = []
-        for xyz, js, ws, matrices in c.skin():
-            selected = (ws * lower[js]).sum(axis=1) > 0.99999
-            if not selected.any():
-                continue
-            js, ws = js[selected], ws[selected]
-            points = np.column_stack([xyz[selected], np.ones(len(js))])
-            rest_y = np.zeros(len(js))
-            groups = []
-            for j in np.unique(js[ws > 0]):
-                idx, slot = np.nonzero((js == j) & (ws > 0))
-                role = labels[j]
-                if not lower[j]:
-                    continue
-                rest = points[idx] @ matrices[j, :3].T
-                weight = ws[idx, slot].astype(float)
-                rest_y[idx] += rest[:, 1] * weight
-                groups.append((role, idx, (rest - self.rest[role]) * weight[:, None], weight))
-            parts.append((rest_y, groups))
-        if not parts:
-            raise ValueError("Foot Lock requires vertices weighted to the lower legs or feet")
-        return parts
+    def _skin(self):
+        return ground.Skin(self)
 
     def _clearance(self, root, deltas):
-        # Evaluate only the vertical component of linear blend skinning.
-        p = self._feet(root, deltas)
-        bottom = np.full(len(root), np.inf)
-        for rest, groups in self._soles:
-            for start in range(0, len(root), 24):
-                span = slice(start, start + 24)
-                y = np.zeros((len(root[span]), len(rest)))
-                for k, indices, v, w in groups:
-                    y[:, indices] += deltas[k][span, 1] @ v.T + p[k][span, 1, None] * w
-                bottom[span] = np.minimum(bottom[span], y.min(axis=1))
-        return bottom - min(x.min() for x, _ in self._soles)
+        return ground.clearance(self, root, deltas)
 
     def _flight(self, rot, pos):
         # A long boot tilted down can consume the whole jump on a short rig.
@@ -218,7 +189,7 @@ class Retarget:
         return np.maximum(np.min(support, axis=0) + rig.rest[:, 1].min(), 0) * self.scale
 
     def _stabilize(self, root, deltas, flags, flight):
-        p = self._feet(root, deltas)
+        p = self._positions(root, deltas)
         for side in SIDES:
             ids = [i for i, k in enumerate(self.markers) if k.startswith(side)]
             xy = np.stack([p[self.markers[i]][:, [0, 2]] for i in ids], axis=1)
@@ -231,15 +202,21 @@ class Retarget:
                     deltas[leg][t] = solved[0] @ deltas[leg][t]
                     deltas[shin][t] = solved[1] @ deltas[shin][t]
 
-        # Correct from the soles after IK. Never pull a jump down in mid-air.
-        clearance = self._clearance(root, deltas)
-        weight = np.convolve(
-            np.pad(flags.any(axis=1).astype(float), 2, mode="edge"), [0.1, 0.2, 0.4, 0.2, 0.1], "valid"
-        )
-        weight *= flags.any(axis=1)
-        root[:, 1] -= np.minimum(clearance - flight, 0) + weight * np.maximum(clearance, 0)
+        ground.adjust(self, root, deltas, flags, flight)
 
-    def bake(self, clip, output, *, name="Kimodo", foot_lock=False):
+    def bake(self, clip, output, *, name="Kimodo", **options):
+        """Write one new action. Reuse prepare and write for multiple actions."""
+        take = self.prepare(clip, **options)
+        self.write(output, {name: take})
+        return take.metrics
+
+    def write(self, output, actions):
+        """Write an ordered mapping of names to takes prepared for this character."""
+        return self.character.write(output, self.roles["Hips"], actions)
+
+    def prepare(self, clip, *, foot_lock=False, stabilize=False, smooth=0.0, loop=False, in_place=False):
+        if not np.isfinite(smooth) or not 0 <= smooth <= 1:
+            raise ValueError("Smoothing strength must be between zero and one")
         rot = np.asarray(clip["global_rot_mats"])
         pos = np.asarray(clip["root_positions"])
         if (
@@ -265,8 +242,28 @@ class Retarget:
         if flags.dtype != np.bool_ or flags.shape != (len(pos), 6):
             raise ValueError("Expected six boolean contact flags per frame")
         flags = flags[:, self.mask]
+        extra = {}
+        if smooth:
+            smooth_motion(root, deltas, smooth)
+        if stabilize:
+            from .limbs import stabilize as adjust_limbs
+
+            extra["stability"] = adjust_limbs(self, root, deltas)
         if foot_lock:
             self._stabilize(root, deltas, flags, self._flight(rot, pos) * ~flags.any(axis=1))
+        if loop or in_place:
+            from .cycles import finish
+
+            root, deltas, flags, cycle = finish(
+                root,
+                deltas,
+                flags,
+                loop=loop,
+                in_place=in_place,
+                parents=self.parent,
+                clearance=self._clearance if foot_lock else None,
+            )
+            extra.update(cycle)
         local = {}
         for role, i in self.roles.items():
             # Unmapped helper joints keep their rest transform, inheriting the
@@ -277,14 +274,19 @@ class Retarget:
         hips = self.roles["Hips"]
         inv = np.linalg.inv(c.world[c.parent.get(hips)])
         translation = root @ inv[:3, :3].T + inv[:3, 3]
-        c.write(output, name, hips, translation, local)
-        p = self._feet(root, deltas)
+        p = self._positions(root, deltas)
         markers = np.stack([p[k] for k in self.markers], axis=1)
-        slip = np.linalg.norm(np.diff(markers[:, :, [0, 2]], axis=0), axis=-1) * 3000
+        horizontal = markers[:, :, [0, 2]]
+        if in_place:
+            # Compensate for the velocity of the ground moving under the character.
+            horizontal += np.linspace([0, 0], extra["travel_xz_m"], len(root))[:, None, :]
+        slip = np.linalg.norm(np.diff(horizontal, axis=0), axis=-1) * 3000
         values = slip[flags[:-1] & flags[1:]]
         clearance = markers[:, :, 1] - [self.rest[k][1] for k in self.markers]
-        return {
-            "frames": len(pos),
+        metrics = {
+            **extra,
+            **dynamics(deltas),
+            "frames": len(root),
             "joints": len(self.roles),
             "leg_scale": self.scale,
             "contact_pairs": int(values.size),
@@ -292,3 +294,4 @@ class Retarget:
             "p95_slide_cm_s": float(np.percentile(values, 95)) if values.size else None,
             "marker_below_rest_cm": float(max(0, -clearance.min()) * 100),
         }
+        return Take(translation, local, metrics)

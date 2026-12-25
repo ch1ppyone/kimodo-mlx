@@ -280,3 +280,167 @@ def test_arm_in_a_pose_points_along_source_arm(rigged):
     q = track(Character(f.out), t.roles["LeftArm"], "rotation")[0]
     v = Rotation.from_quat(q).apply([0.2, -0.2, 0])
     np.testing.assert_allclose(v, [np.sqrt(0.08), 0, 0], atol=1e-6)
+
+
+def test_pack_npz_and_in_place_cycle(rigged, monkeypatch, capsys):
+    f = rigged
+    monkeypatch.setattr("kimodo_mlx.skeleton.Soma", lambda _: SimpleNamespace(full=f.rig))
+    path = f.out.with_suffix(".json")
+    clip = {k: np.concatenate([v] * 24) for k, v in f.clip.items()}
+    clip["root_positions"][:, 2] = np.arange(72) / 30
+    clip["foot_contacts"][:] = True
+    np.savez(path.with_suffix(".npz"), **clip)
+    pack = [
+        {"name": "InPlace", "clip": "out.npz", "in_place": True},
+        {"name": "Travel", "clip": "out.npz"},
+    ]
+    path.write_text(json.dumps(pack))
+    args = parser().parse_args(
+        [
+            "animate",
+            "--character",
+            str(f.path),
+            "--actions",
+            str(path),
+            "--output",
+            str(f.out),
+            "--loop",
+            "--root-motion",
+            "--smooth",
+            "--stabilize",
+            "--foot-lock",
+        ]
+    )
+    run(args)
+    report = json.loads(capsys.readouterr().out)["animations"]
+    assert report["InPlace"]["slide_cm_s"] == pytest.approx(report["Travel"]["slide_cm_s"])
+    assert report["InPlace"]["seam_velocity_cm_s"] < 1e-8
+    c = Character(f.out)
+    assert c.data.startswith(f.raw)
+    assert [a["name"] for a in c.doc["animations"]] == list(report) == ["InPlace", "Travel"]
+    xyz = track(c, 0, "translation")
+    np.testing.assert_array_equal(xyz[0], xyz[-1])
+    c.doc["animations"].pop(0)
+    z = track(c, 0, "translation")[:, 2]
+    assert z[-1] > z[0]
+    assert z[-1] - z[0] == pytest.approx(report["Travel"]["travel_xz_m"][1])
+
+
+def test_plan_rejects_bad_actions_before_inference(rigged):
+    f = rigged
+    path = f.out.with_suffix(".json")
+    args = parser().parse_args(
+        ["animate", "--character", str(f.path), "--actions", str(path), "--output", str(f.out)]
+    )
+    first = {"name": "Walk", "prompt": "Walk."}
+    last = {"name": "Dance", "prompt": "Dance."}
+    for bad in [[], {}, [first, first], [last, {"name": "Missing"}]] + [
+        [first, {**last, key: value}]
+        for key, value in [
+            ("loop", 1),
+            ("in_place", "true"),
+            ("seed", -1),
+            ("best_of", True),
+            ("best_of", 0),
+            ("prompt", " "),
+            ("duration", 12),
+            ("smooth", np.nan),
+            ("smooth", 1.1),
+            ("clip", "also.npz"),
+            ("typo", 1),
+        ]
+    ]:
+        path.write_text(json.dumps(bad))
+        with pytest.raises(ValueError):
+            run(args)
+        assert not f.out.exists()
+
+
+def test_best_of_multiple_prompts_loads_once(rigged):
+    from kimodo_mlx.actions import export, plan
+
+    f = rigged
+    path = f.out.with_suffix(".json")
+    path.write_text(
+        json.dumps(
+            [
+                {"name": "Walk", "prompt": "Walk.", "seed": 9},
+                {"name": "Sit", "prompt": "Sit.", "best_of": 1},
+            ]
+        )
+    )
+    args = parser().parse_args(
+        [
+            "animate",
+            "--character",
+            str(f.path),
+            "--actions",
+            str(path),
+            "--output",
+            str(f.out),
+            "--best-of",
+            "3",
+        ]
+    )
+    seen = []
+
+    def generate(prompt, *, seed, **kwargs):
+        seen.append((prompt, seed))
+        pipe.last = {"seed": seed}
+        clip = {k: v.copy() for k, v in f.clip.items()}
+        clip["foot_contacts"][:] = True
+        clip["root_positions"][:, 2] *= 0 if seed == 10 else 1
+        return clip
+
+    pipe = SimpleNamespace(generate=generate)
+    pipes = [pipe]
+    report = export(Retarget(f.path, f.rig), plan(args), args, pipes.pop)["animations"]
+    assert seen == [("Walk.", 9), ("Walk.", 10), ("Walk.", 11), ("Sit.", 42)]
+    assert report["Walk"]["selected_seed"] == report["Walk"]["generation"]["seed"] == 10
+    assert len(report["Walk"]["candidates"]) == 3
+    assert not track(Character(f.out), 0, "translation")[:, 2].any()
+
+
+def test_quality_filter_and_ranking():
+    from kimodo_mlx.quality import dynamics, rank, smooth
+
+    root = np.zeros((35, 3))
+    root[:, 1] = np.sin(np.linspace(0, np.pi, len(root)))
+    height = root[:, 1].copy()
+    angles = np.arange(len(root)) % 2 * 0.04
+    angles[15:20] += 1
+    deltas = {"Hand": Rotation.from_euler("x", angles[:, None]).as_matrix()}
+    before = dynamics(deltas)
+    smooth(root, deltas, 0.7)
+    np.testing.assert_array_equal(root[:, 1], height)
+    assert dynamics(deltas)["angular_change_deg_frame2"] < before["angular_change_deg_frame2"]
+    assert Rotation.from_matrix(deltas["Hand"][15]).magnitude() > 0.98
+    m = {**before, "slide_cm_s": 1.0, "contact_pairs": 22}
+    scores = rank(
+        [m, {**m, "slide_cm_s": None, "contact_pairs": 0}, {**m, "angular_speed_deg_frame": 0}, m]
+    )
+    assert scores[0] == scores[3] < min(scores[1:3])
+    frozen = {**m, "angular_speed_deg_frame": 0, "angular_change_deg_frame2": 0, "slide_cm_s": 0}
+    assert rank([frozen, frozen]) == [0, 0]
+    scores = rank([frozen, frozen, {**m, "angular_change_deg_frame2": 0.1}])
+    assert scores[2] < scores[0] == scores[1]
+
+
+def test_mixed_pack_checks_npz_before_starting_inference(rigged):
+    from kimodo_mlx.actions import export, plan
+
+    f = rigged
+    path = f.out.with_suffix(".json")
+    path.write_text(json.dumps([{"name": "A", "prompt": "Wave."}, {"name": "B", "clip": "out.npz"}]))
+    args = parser().parse_args(
+        ["animate", "--character", str(f.path), "--actions", str(path), "--output", str(f.out)]
+    )
+    np.savez(path.with_suffix(".npz"), invalid=1)
+    actor = Retarget(f.path, f.rig)
+    with pytest.raises(ValueError, match="NPZ for B"):
+        export(actor, plan(args), args, lambda: pytest.fail("unexpected model load"))
+    assert not f.out.exists()
+    np.savez(path.with_suffix(".npz"), **f.clip)
+    pipe = SimpleNamespace(generate=lambda *args, **kwargs: f.clip, last={})
+    export(actor, plan(args), args, lambda: pipe)
+    assert [a["name"] for a in Character(f.out).doc["animations"]] == ["A", "B"]

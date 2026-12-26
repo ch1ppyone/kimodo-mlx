@@ -70,16 +70,22 @@ Only one of the 72 files matched the fused-shoe repair. On that Tripo example, 1
 
 We fitted four actions together on seven GLBs. Two files use the same robe with different joint hierarchies. Five files cover four skinned clothing designs. We reopened all 28 clips, applied the exported morph weights before skinning and checked 16 region pairs at each of 120 keys and 119 midpoints.
 
-| Motion | Stabilized, before mesh fitting | After fitting | Remaining contacts |
-| --- | ---: | ---: | --- |
-| Run | 1,856 | 12 | Nine against the pelvis under the robe and three between the legs |
-| Walk | 1,692 | 1 | Lower leg against lower leg |
-| SOMA RP jump | 1,062 | 0 | None sampled |
-| ArdyRep jump | 1,076 | 0 | None sampled |
+| Motion | Stabilized | After mesh fitting | After stride correction |
+| --- | ---: | ---: | ---: |
+| Run | 1,856 | 12 | 0 |
+| Walk | 1,692 | 1 | 0 |
+| SOMA RP jump | 1,062 | 0 | 0 |
+| ArdyRep jump | 1,076 | 0 | 0 |
 
-Additional quarter-frame checks on every run found one brief coat contact during development. A little more clearance at the trailing edge removed it. In the final seven runs we found no clothing crossings at any of the 477 sampled poses per file. Across the five skinned outfits, counts for all pairs on the runs went from 900 to three. The robe runs went from 956 to nine. These files are a targeted regression set.
+Counts represent a region pair crossing at a sampled pose. In the run, nine samples hit the pelvis under the robe across two hierarchies. Three more were lower-leg pairs on a skinned outfit. A short change to the swing path cleared the pelvis. A constant offset widened the stance while preserving planted foot velocities. The same solver cleared the one walking sample. Two additional rigs of another design had seven lower-leg crossings each on the SOMA RP jump, reduced to zero.
 
-On the two robes the original front drop was 41 cm. The previous fixed fit left 20.9 cm during walking and failed on the run. The new shape keeps 39.9 cm at rest. The front averages 28.3 cm while walking and 28.1 cm while running. At the highest lift it briefly drops to 17.3 cm. The Khronos validator found no errors or additional warnings on the seven GLBs. The moving rim needs animated morph target support in the destination viewer.
+We reopened the 28 clips above and six additional walk and jump clips on those two rigs. Sampling the 120 keys and three interior times per interval gave 477 poses per clip, or 16,218 across nine GLBs. We found no crossings in the measured pairs. This targeted set includes repeated designs. Subframe sampling can miss brief crossings.
+
+Across 18 paired clips on the five affected rigs, six changed. Maximum ankle displacement was 17.06 mm. The largest local rotation correction was 5.35° and its largest change between keys was 2.60°. The change in mean planted sole drift was below 0.000003 cm/s. A separate floor test still found penetration up to 6.16 mm between keys, also present before the correction. The Khronos validator found no errors or additional warnings on the nine GLBs.
+
+On the two robes the original front drop was 41 cm. The previous fixed fit left 20.9 cm during walking and failed on the run. The new shape keeps 39.9 cm at rest. The front averages 28.3 cm while walking and 28.1 cm while running. At the highest lift it briefly drops to 17.3 cm. The moving rim needs animated morph target support in the destination viewer.
+
+**Unity robe check.** Unity 6000.7.1f1 imported four actions through Blender FBX on both hierarchies. We tested the first in Generic and Humanoid and the second in Generic with its original hierarchy. On each of 2,868 samples (keys and midpoints), we read the weight and compared the maximum vertex displacement from `BakeMesh` with the shape enabled and disabled. With animation compression off and linear tangents on `KimodoHem`, the maximum absolute weight error was below 0.000002 on a 0–1 scale. Maximum displacement magnitude error was below 0.0003 mm. Default interpolation with compression off had differed by up to 3.35 mm on the pilot run. This checks morph playback through FBX. The triangle and ground checks above use GLB playback.
 
 **Tripo controls.** Three verified Tripo exports shared the same 24-key walk segment, including 23 midpoints. Two additional characters came from one project with the same 70-joint rig convention. Their feet were already separate. Stabilization alone reduced their counts from 35 and 46 to zero. On the fused example stabilization reduced 47 to 28 and fitting reduced 28 to zero. The two controls also had no sampled crossings across four saved jumps (956 poses). Only one fused source has been verified. The repair still requires one primitive, so the two multi-primitive controls were also inspected one primitive at a time.
 

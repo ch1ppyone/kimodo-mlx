@@ -220,14 +220,13 @@ def _robe_shapes(xyz, part, cap, origin, length):
     return low, high, lip & front
 
 
-def _lift_curve(demand, loop):
+def _lift_curve(demand, loop, radius=9):
     """Raise both keys around a risky midpoint, easing into and out of each stride."""
     n = (len(demand) + 1) // 2
     limits = demand[:n].copy()
     limits[:-1] = np.maximum(limits[:-1], demand[n:])
     limits[1:] = np.maximum(limits[1:], demand[n:])
-    # A cosine ramp over 0.3 seconds never lowers a required peak.
-    radius = 9
+    # A cosine ramp never lowers a required peak.
     padded = np.pad(limits, radius, mode="wrap" if loop else "edge")
     window = np.lib.stride_tricks.sliding_window_view(padded, 2 * radius + 1)
     ramp = 0.5 + 0.5 * np.cos(np.arange(-radius, radius + 1) * np.pi / radius)
@@ -320,8 +319,8 @@ def _contacts(panel, other):
     return b[_pierces(x, y, i, i + 1) | _pierces(y, x, i + 1, i)]
 
 
-def _world(target, take):
-    """Replay local channels at keys and glTF rotation midpoints."""
+def _world(target, take, fractions=(0.5,)):
+    """Replay local channels at keys, then one block per subframe fraction."""
     c = target.character
     n = len(take.translation)
     world = {None: np.eye(4)}
@@ -330,16 +329,20 @@ def _world(target, take):
             continue
         parent = c.parent.get(node)
         rest = np.linalg.solve(c.world[parent], c.world[node])
-        local = np.tile(rest, (2 * n - 1, 1, 1))
+        local = np.tile(rest, (n + (n - 1) * len(fractions), 1, 1))
         if node in take.rotations:
             r = take.rotations[node]
             scale = np.linalg.norm(rest[:3, 0])
             local[:n, :3, :3] = r * scale
-            local[n:, :3, :3] = _blend(r[:-1], r[1:], 0.5) * scale
         offset = take.translation if node == target.roles["Hips"] else take.branch_translations.get(node)
         if offset is not None:
             local[:n, :3, 3] = offset
-            local[n:, :3, 3] = (offset[1:] + offset[:-1]) * 0.5
+        for i, t in enumerate(fractions):
+            block = local[n + i * (n - 1) : n + (i + 1) * (n - 1)]
+            if node in take.rotations:
+                block[:, :3, :3] = _blend(r[:-1], r[1:], t) * scale
+            if offset is not None:
+                block[:, :3, 3] = (1 - t) * offset[:-1] + t * offset[1:]
         world[node] = world[parent] @ local
     return world
 
@@ -373,6 +376,7 @@ def _copy_mesh(target, *, morph=None, **changes):
     entries = [(prim if k == "indices" else prim["attributes"], k, v) for k, v in changes.items()]
     if morph:
         prim["targets"] = [{}]
+        c.doc["meshes"][0].setdefault("extras", {})["targetNames"] = ["KimodoHem"]
         entries.extend((prim["targets"][0], k, v) for k, v in morph.items())
     for dest, name, value in entries:
         indices = name == "indices"
@@ -406,14 +410,14 @@ def _copy_mesh(target, *, morph=None, **changes):
     return fitted
 
 
-def _transforms(target, takes):
+def _transforms(target, takes, fractions=(0.5,)):
     c = target.character
     nodes = [*target.roles.values(), *target.followers]
     rest = np.stack([c.world[i][:3, :] for i in nodes])
     inverse = np.linalg.inv(rest[:, :3, :3])
     samples = [rest[:, None]]
     for take in takes.values():
-        world = _world(target, take)
+        world = _world(target, take, fractions)
         samples.append(np.stack([world[i][:, :3, :] for i in nodes]))
     mats = np.concatenate(samples, axis=1)
     mats[:, :, :, :3] = mats[:, :, :, :3] @ inverse[:, None]
@@ -672,20 +676,20 @@ def _fit(target, takes, check_bridge):
                 raise ValueError(reason)
     if not before:
         raise ValueError("No shin or foot crossing to repair")
+    fitted = None
     if long_hem and (not choices or "retained_length" in choices[0][1]):
         try:
-            fitted, info = _moving_hem(
+            fitted, details = _moving_hem(
                 target, takes, xyz, joints, part, cap, shell, other, group, leg, source, weld, length
             )
         except ValueError:
             if not choices:
                 raise
-        else:
-            return fitted, dict(
-                applied=True, part="hem", vertices=int(part.sum()), before=int(before), after=0, **info
-            )
-    new, details, _, normals = choices[0]
-    return _copy_mesh(target, POSITION=new, NORMAL=normals), {
+    if fitted is None:
+        new, details, _, normals = choices[0]
+        fitted = _copy_mesh(target, POSITION=new, NORMAL=normals)
+    fitted.hem_faces = shell, other[leg[other[:, 0]]]
+    return fitted, {
         "applied": True,
         "part": "hem",
         "vertices": int(part.sum()),

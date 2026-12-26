@@ -46,6 +46,7 @@ def test_reopen_moving_hem_with_a_single_morph_channel(rigged):
     assert report["rest_front_cm"] > report["front_cm"]["clip"]["mean"]
     t.write(rigged.out, takes)
     c = Character(rigged.out)
+    assert c.doc["meshes"][0]["extras"]["targetNames"] == ["KimodoHem"]
     prim = c.doc["meshes"][0]["primitives"][0]
     assert "targets" not in original.character.doc["meshes"][0]["primitives"][0]
     assert c.data.startswith(original.character.data)
@@ -88,3 +89,22 @@ def test_refuse_when_the_shin_passes_above_the_raised_rim(rigged):
     fitted, report = fit(original, takes)
     assert not report["applied"] and fitted is original
     assert fitted.character.morph_weights is None
+
+
+def test_clearance_replays_the_moving_panel_before_skinning(rigged):
+    from kimodo_mlx.clothing import _transforms
+    from kimodo_mlx.crossings import Surface
+
+    original, takes = robe(rigged)
+    t, report = fit(original, takes)
+    assert report["animated"]
+    c = t.character
+    shape = c.doc["meshes"][0]["primitives"][0]["targets"][0]
+    delta = c._array(shape["POSITION"], "VEC3")
+    curve = c.morph_weights["clip"]
+    weights = np.r_[curve, (curve[:-1] + curve[1:]) / 2]
+    mat = _transforms(t, takes)[:, 1:]
+    surface = Surface(t)
+    assert surface.evaluate(mat).any()
+    hip = 4 * list(t.roles).index("Hips")
+    assert not surface.evaluate(mat, morph=(delta, hip, weights)).any()

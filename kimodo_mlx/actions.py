@@ -141,6 +141,9 @@ def export(target, jobs, a, load_pipeline):
 
         target, result["clothing"] = fit(target, takes)
         if result["clothing"]["applied"]:
+            from .stride import refine
+
             result["clothing"]["action_metrics"] = "before clothing fit"
+            takes = refine(target, takes, result["clothing"])
     target.write(a.output, {name: takes[name] for name in jobs})
     return result

@@ -144,6 +144,14 @@ Use `--stabilize` to adjust the motion. To also adapt the character, add `--fit-
 kimodo-mlx animate --character hero.glb --clip jump.npz --foot-lock --stabilize --smooth --fit-clothing --output fitted.glb
 ~~~
 
+For Unity, use the same GLB input and a single action. Supply the Blender executable and a fresh FBX output path.
+
+~~~sh
+kimodo-mlx animate --character hero.glb --clip run.npz --foot-lock --stabilize --smooth --fit-clothing --blender /path/to/blender --output running.fbx
+~~~
+
+Install [KimodoHumanoid.cs](../unity/Editor/KimodoHumanoid.cs) in `Assets/Editor` before importing the FBX. Enable **Import BlendShapes**. For Humanoid, select **Assets → Kimodo → Configure Humanoid**. On a model with the generated `KimodoHem` shape this also disables animation compression for the selected FBX so the curve keeps its keys. For Generic, set **Animation → Anim. Compression → Off** manually and apply. The import script restores linear tangents only for `blendShape.KimodoHem` on uncompressed FBX clips. Other blend shapes retain their existing interpolation. Inspect the result on your destination Avatar.
+
 For `--actions`, enable stabilization on every entry. The exporter chooses one fit for the entire batch after selecting the takes. **All actions in the output share the resulting mesh.** Only the rest pose and the new actions are checked. Inspect existing animations separately. Action quality scores and intersection counts describe the motion before fitting.
 
 The exporter selects the repair from the geometry and skin weights. It tries a bounded set of changes scaled to the character's hip-to-ankle height. The `clothing.part` field identifies the selected repair.
@@ -160,6 +168,10 @@ When `clothing.animated` is true the GLB has one new morph target and a linear w
 Use an upright GLB with one skin, one mesh and one triangle primitive. The input limits are 1,800 selected keys and 128 nodes. Hem and cuff fits allow up to 10,000 vertices and 48,000 indices. The shoe bridge check allows 100,000 vertices and 360,000 indices. Existing morph targets and unsupported attributes such as tangents prevent fitting. Rigid hems and cuffs need uniform texture coordinates on the affected parts. Soft hems support varying UVs and blended skinning. The exporter skips ambiguous shapes.
 
 Check `clothing.applied` first. On rejection the export retains the original mesh and `clothing.skipped` explains why. The `before` and `after` counts cover keys and midpoints of the selected actions. For a rigid hem they count left and right shin or shoe crossings with that panel. For cuffs they count boot crossings with the torso or pelvis. For soft hems and fused shoes they count all 16 measured region pairs. These last two repairs require fewer crossings overall and no new pair at any sampled pose, including rest. Other surfaces and times can still intersect.
+
+If a fitted hem still leaves leg crossings, the exporter can adjust the stride using two-bone inverse kinematics. It tries a constant lateral offset for a narrow stance or a short adjustment during swing for a foot passing the pelvis. It keeps the pelvis path and bone lengths, limits each local rotation correction to 7° and its change between keys to 3°, and rejects changes that move a sole vertically by more than 0.1 mm at a key. The swing adjustment skips planted keys. It checks affected intervals at 25%, 50% and 75% and rejects a new measured pair at any sample.
+
+When present, `clothing.stride` lists the counts over all 16 region pairs per new action at keys and midpoints, immediately before and after stride correction. Counts can remain nonzero. A skipped check is reported as `stride_skipped`. Review the shoes, ground and any intentional contacts between samples.
 
 For soft hems, `max_edge_change` is the maximum fractional change in edge length at rest and `follows_thigh` indicates a skin weight edit. For cuffs and soft hems, `peak_shift_cm` gives the largest rest displacement. Static rigid hems report the rim rise, flare and depth changes in centimetres. A bridge repair reports triangle counts under `removed` and `added`.
 

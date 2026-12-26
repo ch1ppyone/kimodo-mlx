@@ -248,7 +248,7 @@ def test_cli_clip_no_metal(rigged, monkeypatch):
         Retarget(f.path, f.rig).bake(f.clip, f.path)
 
 
-def test_cli_clothing_fit_is_explicit_and_glb_only(rigged, monkeypatch, capsys):
+def test_cli_clothing_fit_requires_stabilization_and_a_glb_source(rigged, monkeypatch, capsys):
     f = rigged
     monkeypatch.setattr("kimodo_mlx.skeleton.Soma", lambda _: SimpleNamespace(full=f.rig))
     clip = f.out.with_suffix(".npz")
@@ -269,7 +269,7 @@ def test_cli_clothing_fit_is_explicit_and_glb_only(rigged, monkeypatch, capsys):
     with pytest.raises(ValueError, match="--stabilize"):
         run(args)
     args.stabilize = True
-    args.output = f.out.with_suffix(".fbx")
+    args.output = f.out.with_suffix(".blend")
     with pytest.raises(ValueError, match="GLB"):
         run(args)
     assert not args.output.exists() and not f.out.exists()

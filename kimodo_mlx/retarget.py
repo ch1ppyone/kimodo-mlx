@@ -117,6 +117,7 @@ class Take:
     rotations: dict[int, np.ndarray]
     metrics: dict
     branch_translations: dict[int, np.ndarray] = field(default_factory=dict)
+    contacts: np.ndarray | None = None
 
 
 class Retarget:
@@ -343,4 +344,4 @@ class Retarget:
                 self, p, deltas, flags, extra["travel_xz_m"] if in_place else [0, 0]
             )
         metrics["quality"] = assess(metrics)
-        return Take(translation(self.roles["Hips"], root), local, metrics, branches)
+        return Take(translation(self.roles["Hips"], root), local, metrics, branches, flags)

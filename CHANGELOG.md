@@ -7,6 +7,8 @@
 - Refit separate shoulder shells and steer long wrist attachments away from the head with `--stabilize`.
 - Turn bent knees and adjust the pelvis around the base of the spine to reduce residual garment and shoe crossings with `--stabilize`.
 - Add experimental `--fit-clothing` for skinned skirts and coats, long rigid robes, tall boots and a narrow class of fused shoes on a new GLB copy. Let long robes lift with each stride via a GLB morph target and let the front of a skinned coat follow a high knee. Check the fit at rest and across all newly selected actions.
+- Refine remaining lower-leg crossings on fitted outfits with two-bone IK and replay the fitted shape at subframes. Report per-action counts under `clothing.stride`.
+- Support single-action FBX output from `--fit-clothing` and preserve linear `KimodoHem` curves through the Unity import helper with animation compression off.
 - Recognize additional numbered biped hierarchies with a rear chain or neck helper.
 
 - Read Rigify deformation branches from a GLB or trusted Blender scene. Read VRM 0.x and 1.0 humanoid maps and support shared skeletons with separate skin palettes.

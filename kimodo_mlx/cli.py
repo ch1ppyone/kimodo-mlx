@@ -148,8 +148,8 @@ def parser():
             a.add_argument(
                 "--fit-clothing",
                 action="store_true",
-                help="Experimental GLB only. With --stabilize, fit hems or boots on a new copy. "
-                "May edit shape, skin weights or triangle indices. "
+                help="Experimental. Fit a GLB character with --stabilize on a new GLB or single-action FBX. "
+                "May adjust the stride, shape, skin weights or triangle indices. "
                 "Only new actions and rest are checked.",
             )
             a.add_argument(
@@ -245,8 +245,8 @@ def _animate(a):
     if suffix not in (".glb", ".fbx", ".blend") or a.output.exists() or a.output.is_symlink():
         raise ValueError("Choose a new .glb, .fbx or .blend output path")
     if a.fit_clothing:
-        if suffix != ".glb" or a.character.suffix.lower() != ".glb":
-            raise ValueError("--fit-clothing requires GLB input and a new GLB output")
+        if suffix not in (".glb", ".fbx") or a.character.suffix.lower() != ".glb":
+            raise ValueError("--fit-clothing requires GLB input and a new GLB or FBX output")
         if not all(opts["stabilize"] for opts, _ in jobs.values()):
             raise ValueError("--fit-clothing requires --stabilize for every action")
     if suffix == ".blend" and a.character.suffix.lower() != ".blend":

@@ -265,7 +265,7 @@ class Surface:
         )
         return self.evaluate(transforms, previous, changed)
 
-    def evaluate(self, transforms, previous=None, changed=None):
+    def evaluate(self, transforms, previous=None, changed=None, *, morph=None):
         """Check world transforms in skin column order, including any subframe samples."""
         hits = np.zeros(transforms.shape[1], np.uint16) if previous is None else previous.copy()
         ids = (
@@ -278,5 +278,12 @@ class Surface:
         for start in range(0, count, span):
             s = ids[start : start + span]
             xyz = self.skin @ transforms[:, s].reshape(self.skin.shape[1], -1)
-            hits[s] = self._batch(xyz.reshape(len(self.weld), -1, 3))
+            xyz = xyz.reshape(len(self.weld), -1, 3)
+            if morph is not None:
+                # The moving rim is rigidly attached to the pelvis, with an identity bind.
+                delta, hip, weights = morph
+                xyz += (
+                    np.einsum("vi,itj->vtj", delta, transforms[hip : hip + 3, s]) * weights[None, s, None]
+                )
+            hits[s] = self._batch(xyz)
         return hits

@@ -29,6 +29,10 @@ public static class KimodoHumanoid
         importer.animationType = ModelImporterAnimationType.Human;
         importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
         importer.importAnimation = true;
+        // Key reduction can lower a lifted hem into a moving shin.
+        if (model.GetComponentsInChildren<SkinnedMeshRenderer>(true).Any(r =>
+            r.sharedMesh && r.sharedMesh.GetBlendShapeIndex(KimodoHemImport.Shape) >= 0))
+            importer.animationCompression = ModelImporterAnimationCompression.Off;
         var description = importer.humanDescription;
         description.skeleton = transforms.Select(t => new SkeletonBone
         {
@@ -45,5 +49,32 @@ public static class KimodoHumanoid
         }).ToArray();
         importer.humanDescription = description;
         importer.SaveAndReimport();
+    }
+}
+
+// Keep the generated hem's linear glTF weights through the FBX import.
+sealed class KimodoHemImport : AssetPostprocessor
+{
+    internal const string Shape = "KimodoHem";
+
+    void OnPostprocessAnimation(GameObject _, AnimationClip clip)
+    {
+        if (!assetPath.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase) ||
+            !(assetImporter is ModelImporter importer) ||
+            importer.animationCompression != ModelImporterAnimationCompression.Off) return;
+
+        foreach (var binding in AnimationUtility.GetCurveBindings(clip))
+        {
+            if (binding.type != typeof(SkinnedMeshRenderer) ||
+                binding.propertyName != "blendShape." + Shape) continue;
+
+            var curve = AnimationUtility.GetEditorCurve(clip, binding);
+            for (int i = 0; i < curve.length; i++)
+            {
+                AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+                AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+            }
+            AnimationUtility.SetEditorCurve(clip, binding, curve);
+        }
     }
 }

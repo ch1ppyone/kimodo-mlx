@@ -203,6 +203,7 @@ def test_fbx_writes_only_after_blender_succeeds(rigged, monkeypatch, fail, sourc
             str(__file__),
         ]
     )
+    args.stabilize = args.fit_clothing = True
     if source:
         args.fbx_skeleton = "source"
     if fail:

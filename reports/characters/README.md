@@ -12,16 +12,29 @@ We transferred three saved SOMA RP motions to three original test characters wit
 
 All three walks preserved the original arm swing without an additional sleeve correction. These characters were designed for motion tests. They share a joint convention and do not represent the variety of imported bodies.
 
-### Broader retargeting check
+### Stabilization on saved jumps
 
-The separate collection has 72 input files across 14 joint hierarchies. It includes multiple variants of some characters. One file lacked the required arm triangles. We checked each of the other 71 files at every key, counting each arm once per frame. The first jump was used during development. The second uses a different saved motion.
+We exported each jump with `--foot-lock --stabilize --smooth 0.7` on 72 files from 14 joint hierarchies. These include variants of the same meshes. One file had no forearm or hand triangles, leaving 71 measurable files for both jumps. We reopened the GLBs and counted one crossing per arm per sample against the torso, pelvis and upper thighs combined. Each action has 120 keys at 30 Hz and 119 midpoints. The baseline uses the previous shoulder and sleeve fit.
 
-| Jump | Arm and frame pairs with a crossing | Affected files |
-| --- | ---: | ---: |
-| SOMA RP | 0 / 17,040 | 0 / 71 |
-| SOMA RP ArdyRep | 27 / 17,040 | 5 / 71 |
+| Jump | Key crossings before → after | Midpoint crossings before → after | Files with arm-body crossings after |
+| --- | ---: | ---: | ---: |
+| SOMA RP | 0 → 0 of 17,040 | 0 → 0 of 16,898 | 0 / 71 |
+| SOMA RP ArdyRep | 27 → 0 of 17,040 | 30 → 0 of 16,898 | 0 / 71 |
 
-We reopened the baked GLBs and tested edges against triangles in both directions. Each region uses faces where the mean combined skin weight exceeds 50%. We compared forearms and hands against the hips, spine, chest **and upper thighs**. Including thighs captures garments around the waist and upper legs. We skipped triangles sharing welded vertices. This test misses upper arms, tangencies, shape changes and contacts between keys. Counts from the earlier torso-only test below use a narrower region.
+**Wider coverage.** The full check uses 16 pairs of body regions. The table counts a crossing once per pair per sample. A pose can contribute to multiple pairs. The before column is measured directly before the final triangle pass, after the initial limb guards and foot locking. This differs from the previous build used for the arm comparison.
+
+| Jump | Pair crossings before | Pair crossings after | Files with residual crossings |
+| --- | ---: | ---: | ---: |
+| SOMA RP | 5,045 | 2,798 | 19 / 71 |
+| SOMA RP ArdyRep | 6,451 | 2,145 | 12 / 71 |
+
+Residuals involved lower legs, feet, clothing, arms and head-weighted geometry. A rigid hem may overlap a shin even in a neutral stance. The solver limits pose changes and reports remaining counts per pair. Median transfer and GLB write time for these 144 local exports was about 0.27 s per clip, excluding inference and the independent verification. Mesh density and the number of correction attempts affect runtime.
+
+**Motion set.** Six original 22-joint test characters shared the same 17 actions, including running, squats, punches, kicks and jumps. A separate mesh checker found zero crossings for the tested pairs on 12,240 exported keys and 12,138 midpoints. These characters share a joint convention. The result cannot predict the outcome on a different asset.
+
+**Method.** Each region includes faces whose mean combined skin weight exceeds 50%. The checker tests edges against triangle interiors in both directions, excluding shared welded vertices. It reconstructs midpoints by interpolating local bone rotations and translations before skinning. The check can miss touching, enclosed surfaces, shape keys and brief crossings between samples.
+
+### Earlier transfer and foot checks
 
 Across the 216 SOMA RP walk, jump and dance exports, the three foot metrics stayed unchanged from the previous pass. The largest measured bone-length error was below 0.006 mm. The glTF validator found no new errors or warnings. The clavicle fit can widen a neckline and requires an importer that keeps joint translation tracks. See [usage](../../docs/USAGE.md#target-foot-lock).
 

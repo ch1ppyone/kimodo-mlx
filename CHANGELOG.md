@@ -6,6 +6,7 @@
 - Recognize additional body labels on exported humanoids. See [coverage and limitations](docs/USAGE.md#other-skeletal-conventions).
 - Bake a single Unity Humanoid FBX using Blender and configure its Avatar with the optional Unity Editor script.
 - Add experimental Rigify FK/IK controls in a separate Blender file, source skeleton FBX export, PMX mesh import, SMPL body motion, numbered biped detection, an optional local ranker and an offline action editor.
+- Check skinned triangles at animation keys and interval midpoints with `--stabilize`. Refine arm swing, stance width and crouch depth. Include residual crossings and skipped checks in the JSON report.
 - Fit hanging arms to the skinned torso and thighs with `--stabilize`. On suitable rigs, adjust the clavicle attachment once per clip. Report peak wrist and attachment displacement.
 - Track the skinned support patch and sample arm clearance against the torso. Compare 660 matched exports and check another 117 on original project files.
 - Add `kimodo-mlx animate` for skinned GLB characters, Mixamo names and optional FBX With Skin import through Blender. Keep prior GLB clips and refuse to overwrite files.

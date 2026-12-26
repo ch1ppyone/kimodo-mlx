@@ -112,7 +112,7 @@ def _cost(links, reach):
     )
 
 
-def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign):
+def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign, fitted):
     upper, lower = vectors
     reach = sum(np.linalg.norm(v[0]) for v in links)
     frames = np.arange(len(upper))
@@ -169,9 +169,25 @@ def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign):
     rot = _rotation(angle)
     shift = sum((rot[:, j] @ v[..., None])[..., 0] - v for j, v in enumerate(links))
     scale = np.linalg.norm(shift, axis=1) / (0.34 * reach)
-    rot = _rotation(angle / np.maximum(1, scale)[:, None, None])
-    # Very wide garments and quick changes of direction can leave a trapped elbow.
-    _, _, depth, across = gaps(rot)
+    angle /= np.maximum(1, scale)[:, None, None]
+    rot = _rotation(angle)
+    u, v, depth, across = gaps(rot)
+    if fitted:
+        # After fitting the clavicle, release only the added sideways swing of a hanging arm.
+        down = np.minimum(
+            *[-np.sum(link * basis[:, :, 1], axis=1) / max(np.linalg.norm(link[0]), 1e-8) for link in links]
+        )
+        hanging = np.clip((down - 0.45) / 0.3, 0, 1)
+        axis = sign * basis[:, None, :, 2]
+        undo = np.clip((angle * axis).sum(2), 0, np.deg2rad([5, 8]))
+        # Each sleeve point can travel at most the sum of its two arc lengths.
+        travel = sum(np.linalg.norm(x, axis=2) * undo[:, j, None] for j, x in enumerate((u, v)))
+        free = np.clip(((-depth - 0.015) * width / np.maximum(travel, 1e-8)).min(1), 0, 1)
+        ease = -gaussian_filter1d(maximum_filter(-free, 3), 1.8, mode="nearest")
+        amount = hanging * np.minimum(free, ease)
+        rot = _rotation(-axis * undo[:, :, None] * amount[:, None, None]) @ rot
+
+    # Keep the original lift for trapped elbows, including its temporal margin.
     # Reserve part of a grid cell for the unsampled strip between sleeve vertices.
     depth = np.where(across, depth, depth + 0.03)
     if depth.max() <= 0:
@@ -261,6 +277,7 @@ def adjust(target, root, deltas, torso, width, anchors=None):
             front,
             grid,
             sign,
+            bool(anchors),
         )
         shift = sum((rot[:, j] @ v[..., None])[..., 0] - v for j, v in enumerate(links))
         peak = max(peak, float(np.linalg.norm(shift, axis=1).max()))

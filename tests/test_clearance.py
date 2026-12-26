@@ -237,3 +237,26 @@ def test_a_wide_or_shallow_shoulder_keeps_its_attachment(collared, joint):
     stats = limbs.stabilize(t, root, d, anchors)
     assert not anchors
     assert stats["sleeve_wrist_shift_cm"] > 0
+
+
+@pytest.mark.parametrize("yaw", [0, 90])
+def test_fitted_sleeve_releases_excess_swing_without_cutting_the_jacket(collared, yaw):
+    t, root, d = pose(collared, 11)
+    jacket(t, 0.26)
+    turn = Rotation.from_euler("y", yaw, degrees=True).as_matrix()
+    for rotation in d.values():
+        rotation[:] = turn
+    for k in ("LeftArm", "LeftForeArm"):
+        d[k][:] = turn @ Rotation.from_euler("z", -90, degrees=True).as_matrix()
+    torso = limbs._torso(t._positions(root, d), t.rest)
+    guarded = d.copy()
+    clearance.adjust(t, root, guarded, torso, 0.4)
+    # Keep the attachment identical to isolate the second pass on an already fitted pose.
+    clearance.adjust(t, root, d, torso, 0.4, {"LeftShoulder": t.rest["LeftShoulder"]})
+    before = t._positions(root, guarded)
+    after = t._positions(root, d)
+    for k in ("LeftForeArm", "LeftHand"):
+        assert np.all(((after[k] - before[k]) @ turn)[:, 0] < -1e-3)
+    inside = after["LeftForeArm"] + d["LeftForeArm"] @ [0, -0.04, 0]
+    assert np.all(((inside - root) @ turn)[:, 0] > 0.26)
+    np.testing.assert_array_equal(d["LeftHand"], guarded["LeftHand"])

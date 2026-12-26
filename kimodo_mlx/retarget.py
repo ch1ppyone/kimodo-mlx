@@ -292,6 +292,10 @@ class Retarget:
                 clearance=self._clearance if foot_lock else None,
             )
             extra.update(cycle)
+        if stabilize:
+            from .intersections import correct
+
+            extra["intersections"] = correct(self, root, deltas, anchors, loop=loop)
         local = {}
         for role, i in self.roles.items():
             # Unmapped helper joints keep their rest transform, inheriting the

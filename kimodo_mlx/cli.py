@@ -141,7 +141,9 @@ def parser():
             )
             g.add_argument("--actions", type=Path, help="JSON list of named prompt or NPZ actions")
             a.add_argument(
-                "--stabilize", action="store_true", help="Limit limb flips and torso intersections"
+                "--stabilize",
+                action="store_true",
+                help="Limit limb flips and refine skin crossings at keys and midpoints",
             )
             a.add_argument(
                 "--smooth",

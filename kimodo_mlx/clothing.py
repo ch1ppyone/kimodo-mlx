@@ -319,20 +319,24 @@ def _contacts(panel, other):
     return b[_pierces(x, y, i, i + 1) | _pierces(y, x, i + 1, i)]
 
 
-def _world(target, take, fractions=(0.5,)):
+def _world(target, take, fractions=(0.5,), *, nodes=None):
     """Replay local channels at keys, then one block per subframe fraction."""
     c = target.character
     n = len(take.translation)
     world = {None: np.eye(4)}
-    for node in c.world:
-        if node is None:
-            continue
+
+    def visit(node):
+        if node in world:
+            return
+        # The Unity copy may have reparented a Rigify branch after loading.
         parent = c.parent.get(node)
+        visit(parent)
         rest = np.linalg.solve(c.world[parent], c.world[node])
         local = np.tile(rest, (n + (n - 1) * len(fractions), 1, 1))
         if node in take.rotations:
             r = take.rotations[node]
-            scale = np.linalg.norm(rest[:3, 0])
+            info = c.doc["nodes"][node]
+            scale = np.linalg.norm(rest[:3, 0]) if "matrix" in info else info.get("scale", 1.0)
             local[:n, :3, :3] = r * scale
         offset = take.translation if node == target.roles["Hips"] else take.branch_translations.get(node)
         if offset is not None:
@@ -344,6 +348,9 @@ def _world(target, take, fractions=(0.5,)):
             if offset is not None:
                 block[:, :3, 3] = (1 - t) * offset[:-1] + t * offset[1:]
         world[node] = world[parent] @ local
+
+    for j in c.names if nodes is None else nodes:
+        visit(j)
     return world
 
 

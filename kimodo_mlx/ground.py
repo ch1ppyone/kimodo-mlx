@@ -223,3 +223,108 @@ def support_metrics(target, positions, deltas, flags, travel):
         "max_penetration_cm": float(-heights.min(initial=0)),
         "landings": [{"frame": int(i), "gap_cm": float(gap[i])} for i in landing],
     }
+
+
+def _sweep(target, take, steps):
+    """Sample the final local channels and bound deviation from each sampled chord."""
+    from scipy.spatial.transform import Rotation
+
+    from .clothing import _world
+
+    skin = target._skin
+    c = target.character
+    speed, acceleration = {}, {}
+    bound = np.zeros(len(take.translation) - 1)
+
+    def visit(role):
+        if role in speed:
+            return
+        i = target.roles[role]
+        parent = None if i in target.detached else target.parent[role]
+        r = take.rotations[i]
+        turn = Rotation.from_matrix(r[1:] @ r[:-1].swapaxes(1, 2)).magnitude()
+        if parent is None:
+            speed[role], acceleration[role] = turn, 0
+        else:
+            visit(parent)
+            length = np.linalg.norm(target.rest[role] - target.rest[parent])
+            speed[role] = speed[parent] + turn
+            acceleration[role] = acceleration[parent] + length * speed[parent] ** 2
+
+    visit("Hips")
+    # A rotating offset of length r contributes at most r * (sum of arc angles)^2
+    # to the second derivative. Skin weights form a convex combination.
+    for _, groups in skin.soles:
+        for role, *_, radius in groups:
+            visit(role)
+            bound = np.maximum(bound, acceleration[role] + radius * speed[role] ** 2)
+    world = _world(target, take, np.arange(1, steps) / steps, nodes=[target.roles[k] for k in speed])
+    positions, deltas = {}, {}
+    for role in speed:
+        j = target.roles[role]
+        positions[role] = world[j][:, :3, 3]
+        deltas[role] = world[j][:, :3, :3] @ np.linalg.inv(c.world[j][:3, :3])
+    y = skin.bottom(skin.soles, positions, deltas)
+    # _world returns keys first, then one contiguous block per fraction.
+    n = len(take.translation)
+    samples = np.vstack((y[: n - 1], y[n:].reshape(steps - 1, n - 1)))
+    heights = np.r_[samples.T.ravel(), y[n - 1]]
+    return heights, bound / (8 * steps**2)
+
+
+def _lift(heights, error, loop):
+    """Cover the dense samples with four linear pieces per animation interval."""
+    stride = (len(heights) - 1) // len(error) // 4
+    pad = np.repeat(error, 4 * stride)
+    pad = np.maximum(np.r_[0, pad], np.r_[pad, 0])
+    need = np.maximum(0, pad + 0.00002 - heights)
+    lift = need[::stride].copy()
+    # Protect the original support keys. Move only the neighbouring subkeys
+    # when the shoe bows below the chord inside a quarter-frame.
+    t = np.arange(1, stride) / stride
+    inside = need[:-1].reshape(-1, stride)[:, 1:]
+    short = inside - ((1 - t) * lift[:-1, None] + t * lift[1:, None])
+    left = np.arange(len(short)) % 4 != 0
+    right = np.arange(len(short)) % 4 != 3
+    gain = (np.maximum(short, 0) / ((1 - t) * left[:, None] + t * right[:, None])).max(1)
+    lift += np.maximum(np.r_[gain * left, 0], np.r_[0, gain * right])
+    if loop:
+        level = max(lift[0], lift[-1], (lift[1] + lift[-2]) / 2)
+        lift[[0, -1]] = level
+        lift[[1, -2]] += level - (lift[1] + lift[-2]) / 2
+    return lift
+
+
+def floor_tracks(target, take):
+    """Lift the whole character together, including independent Rigify roots."""
+    steps = 32
+    heights, error = _sweep(target, take, steps)
+    stats = take.metrics["soles"]["playback"] = {
+        "samples": len(heights),
+        "penetration_before_mm": float(max(0, -heights.min()) * 1000),
+    }
+    # A linear height change larger than the curvature bound cannot turn down
+    # between samples. Preserve the old clock on already clear motions.
+    low = np.minimum(heights[:-1], heights[1:])
+    margin = np.repeat(error, steps)
+    risk = np.where(abs(np.diff(heights)) >= 4 * margin, 0, margin)
+    if (low - risk).min() >= -1e-6:
+        stats.update(peak_lift_mm=0.0, penetration_after_mm=stats["penetration_before_mm"])
+        return {}
+    lift = _lift(heights, error, take.metrics.get("loop", False))
+    samples = np.arange(len(heights))
+    corrected = heights + np.interp(samples, samples[:: steps // 4], lift)
+    stats.update(
+        peak_lift_mm=float(lift.max() * 1000), penetration_after_mm=float(max(0, -corrected.min()) * 1000)
+    )
+    c = target.character
+    tracks = {}
+    hip = target.roles["Hips"]
+    for node in (hip, *target.detached, *target.followers):
+        raw = take.translation if node == hip else take.branch_translations[node]
+        parent = c.world[c.parent.get(node)]
+        up = np.linalg.solve(parent[:3, :3], [0, 1, 0])
+        t = np.arange(4)[:, None] / 4
+        keys = (raw[:-1, None] + t * (raw[1:] - raw[:-1])[:, None]).reshape(-1, 3)
+        tracks[node] = np.vstack((keys, raw[-1])) + lift[:, None] * up
+    return tracks

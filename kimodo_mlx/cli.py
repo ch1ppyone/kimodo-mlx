@@ -263,7 +263,7 @@ def _animate(a):
             "For FBX With Skin, Rigify .blend or Unity FBX output, supply --blender /path/to/blender"
         )
 
-    def blender(source, dest, *motion):
+    def blender(source, dest, *motion, subframes=False):
         script = "rigify_bake.py" if motion else "blender_character.py"
         status = subprocess.run(
             [
@@ -278,6 +278,7 @@ def _animate(a):
                 "--python",
                 str(Path(__file__).with_name(script)),
                 "--",
+                *(["120"] if subframes else []),
                 str(source.resolve(strict=True)),
                 str(dest),
                 *motion,
@@ -316,7 +317,7 @@ def _animate(a):
                 blender(a.character, dest, str(glb), a.rigify_mode or "fk")
                 result["rigify_mode"] = a.rigify_mode or "fk"
             else:
-                blender(glb, dest)
+                blender(glb, dest, subframes=next(iter(jobs.values()))[0]["foot_lock"])
                 result["fbx_skeleton"] = a.fbx_skeleton or "unity"
             a.output.parent.mkdir(parents=True, exist_ok=True)
             with dest.open("rb") as src, a.output.open("xb") as dst:

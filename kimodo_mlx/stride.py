@@ -9,11 +9,10 @@ from scipy.spatial.transform import Rotation
 from .clothing import _contacts, _lift_curve, _transforms, _world
 from .crossings import PAIRS, Surface
 from .footwork import _solve
-from .intersections import _count
+from .intersections import OPPOSITE_LEG, _count
 from .limbs import _unit
 from .retarget import SIDES, _leg_length
 
-SHINS = 1 << PAIRS.index(("Llow", "Rlow"))
 PELVIS = {side: 1 << PAIRS.index((side[0] + "low", "torso")) for side in SIDES}
 
 
@@ -55,7 +54,7 @@ def _move(t, take, world, side, shift, turn=None):
 def _options(t, take, bit, hits, soles):
     n = len(take.translation)
     world = _world(t, take, ())
-    if bit == SHINS:
+    if bit == OPPOSITE_LEG:
         # A constant offset preserves planted velocities. Either leg may be at full reach.
         left, right = (world[t.roles[s + "Leg"]][:, :3, 3] for s in SIDES)
         lateral = _unit((left - right).mean(0) * [1, 0, 1])
@@ -106,11 +105,14 @@ def _refine(t, name, take, surface, feet):
         delta = t.character._array(prim["targets"][0]["POSITION"], "VEC3")
         hip = 4 * list(t.roles).index("Hips")
 
-    def check(action, fractions, keys=True, previous=None, avoid=0):
-        mat = _transforms(t, {name: action}, fractions)[:, 1 if keys else n + 1 :]
+    # Keep keys and midpoints first for the existing action report.
+    fractions = (0.5, 0.25, 0.75, 0.125, 0.375, 0.625, 0.875)
+
+    def check(action, previous=None, avoid=0):
+        mat = _transforms(t, {name: action}, fractions)[:, 1:]
         morph = None
         if curve is not None:
-            weights = [curve] if keys else []
+            weights = [curve]
             weights.extend((1 - f) * curve[:-1] + f * curve[1:] for f in fractions)
             morph = delta, hip, np.concatenate(weights)
         if previous is None:
@@ -145,29 +147,30 @@ def _refine(t, name, take, surface, feet):
             for s, foot in feet.items()
         }
 
-    hits = check(take, (0.5,))
-    before = _count(hits)
-    for bit in (SHINS, *PELVIS.values()):
-        if not (hits[:size] & bit).any():
+    hits = check(take)
+    stats = {"before": _count(hits[:size]), "before_240hz": _count(hits)}
+    original = None
+    for bit in (OPPOSITE_LEG, *PELVIS.values()):
+        if not (hits & bit).any():
             continue
-        if len(hits) == size:
-            hits = np.r_[hits, check(take, (0.25, 0.75), False)]
+        if original is None:
             original = soles(take)
-        for trial in _options(t, take, bit, hits[:size], soles):
+        intervals = np.bitwise_or.reduce(hits[n:].reshape(len(fractions), n - 1), axis=0)
+        for trial in _options(t, take, bit, np.r_[hits[:n], intervals], soles):
             if trial is None:
                 continue
             bottom = soles(trial)
             if any(abs(bottom[s] - original[s]).max() > 1e-4 for s in SIDES):
                 continue
-            new = check(trial, (0.5, 0.25, 0.75), previous=hits, avoid=bit)
+            new = check(trial, previous=hits, avoid=bit)
             if new is not None:
                 take, hits = trial, new
                 break
-    return take, {"before": before, "after": _count(hits[:size])}
+    return take, dict(stats, after=_count(hits[:size]), after_240hz=_count(hits))
 
 
 def refine(t, takes, report):
-    if report["part"] != "hem" and not (report["part"] == "soft_hem" and report["after"]):
+    if report["part"] not in ("hem", "soft_hem"):
         return takes
     try:
         surface = Surface(t)

@@ -7,11 +7,11 @@ from pathlib import Path
 def main():
     import bpy
 
-    source, target = sys.argv[sys.argv.index("--") + 1 :]
+    *options, source, target = sys.argv[sys.argv.index("--") + 1 :]
     if Path(target).suffix.lower() == ".fbx":
         bpy.ops.wm.read_factory_settings(use_empty=True)
         scene = bpy.context.scene
-        scene.render.fps = 30
+        scene.render.fps = 120 if options == ["120"] else 30
         bpy.ops.import_scene.gltf(filepath=source)
         rigs = [o for o in scene.objects if o.type == "ARMATURE"]
         if len(rigs) != 1 or not rigs[0].animation_data or not rigs[0].animation_data.action:

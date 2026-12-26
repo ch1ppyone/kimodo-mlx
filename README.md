@@ -45,6 +45,8 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen \
   --foot-lock --name Greeting --output greeting.glb
 ~~~
 
+**Foot contact in Unity.** With `--foot-lock`, the exporter checks the moving soles between frames and can add height keys at 120 Hz. For playback on the same model use [Configure Generic](docs/USAGE.md#rigify-vrm-and-unity-humanoid). Humanoid transfer changes the pose and can bring back clipping. [See the measured results](reports/characters/README.md#floor-clearance-and-unity-playback).
+
 **Experimental character tools** include editable Rigify FK and IK, Unity Humanoid FBX export, VRM maps and partial PMX and SMPL support. See [verified inputs and known limits](docs/USAGE.md#other-skeletal-conventions). Open the [action editor](examples/action-editor.html) locally to prepare a JSON pack and CLI command.
 
 Mixamo bone names are recognized automatically. For a Mixamo FBX With Skin, supply the Blender executable with `--blender`. You can reuse a previous generation with `--clip walk.npz` instead of a prompt. See the [character guide](docs/USAGE.md#animate-a-character) for bone maps, Python usage and supported rigs.

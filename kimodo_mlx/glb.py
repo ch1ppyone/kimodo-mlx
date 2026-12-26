@@ -162,7 +162,7 @@ class Character:
         ):
             raise ValueError("Choose nonempty, unique animation names distinct from existing clips")
 
-    def write(self, output, hips, actions):
+    def write(self, output, hips, actions, floor_tracks=None):
         path = self.destination(output)
         # Work on copies of the edited collections so a character can be reused.
         doc = self.doc.copy()
@@ -189,7 +189,7 @@ class Character:
             extra.extend(values.tobytes())
             return len(doc["accessors"]) - 1
 
-        def channel(i, prop, values, kind):
+        def channel(i, prop, values, kind, clock=None):
             node = doc["nodes"][i]
             if prop != "weights" and "matrix" in node:
                 matrix = _local(node)
@@ -202,16 +202,28 @@ class Character:
                     rotation=Rotation.from_matrix(matrix[:3, :3] / scale).as_quat().tolist(),
                 )
             channels.append({"sampler": len(samplers), "target": {"node": i, "path": prop}})
-            samplers.append({"input": times, "output": accessor(values, kind), "interpolation": "LINEAR"})
+            samplers.append(
+                {
+                    "input": times if clock is None else clock,
+                    "output": accessor(values, kind),
+                    "interpolation": "LINEAR",
+                }
+            )
 
         new_animations = []
         for name, take in actions.items():
             translation, rotations = take.translation, take.rotations
             times = accessor(np.arange(len(translation)) / 30, "SCALAR")
             channels, samplers = [], []
-            channel(hips, "translation", translation, "VEC3")
-            for i, values in take.branch_translations.items():
-                channel(i, "translation", values, "VEC3")
+            lifted = (floor_tracks or {}).get(name, {})
+            if lifted:
+                count = len(lifted[hips])
+                subframes = accessor(np.linspace(0, (len(translation) - 1) / 30, count), "SCALAR")
+            for i, values in {hips: translation, **take.branch_translations}.items():
+                if i in lifted:
+                    channel(i, "translation", lifted[i], "VEC3", subframes)
+                else:
+                    channel(i, "translation", values, "VEC3")
             qs = quaternions(np.stack(list(rotations.values()), axis=1))
             for i, values in zip(rotations, qs.transpose(1, 0, 2), strict=True):
                 channel(i, "rotation", values, "VEC4")

@@ -26,14 +26,19 @@ def check(source, path, frames):
         view = output.doc["bufferViews"][item["bufferView"]]
         return np.frombuffer(
             output.data, "<f4", count=view["byteLength"] // 4, offset=view["byteOffset"]
-        ).reshape(frames, -1)
+        ).reshape(item["count"], -1)
 
     worst = 0
     assert len(a["channels"]) == len(a["samplers"])
     for channel in a["channels"]:
         sampler = a["samplers"][channel["sampler"]]
-        assert np.allclose(read(sampler["input"])[:, 0], np.arange(frames) / 30)
+        times = read(sampler["input"])[:, 0]
+        if channel["target"]["path"] == "translation" and len(times) != frames:
+            np.testing.assert_allclose(times, np.arange(4 * (frames - 1) + 1) / 120)
+        else:
+            np.testing.assert_allclose(times, np.arange(frames) / 30)
         value = read(sampler["output"])
+        assert len(value) == len(times) and sampler["interpolation"] == "LINEAR"
         assert np.isfinite(value).all()
         if channel["target"]["path"] == "rotation":
             worst = max(worst, float(abs(np.linalg.norm(value, axis=1) - 1).max()))

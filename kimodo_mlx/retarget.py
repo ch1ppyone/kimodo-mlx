@@ -118,6 +118,7 @@ class Take:
     metrics: dict
     branch_translations: dict[int, np.ndarray] = field(default_factory=dict)
     contacts: np.ndarray | None = None
+    foot_lock: bool = False
 
 
 class Retarget:
@@ -240,7 +241,13 @@ class Retarget:
 
     def write(self, output, actions):
         """Write an ordered mapping of names to takes prepared for this character."""
-        return self.character.write(output, self.roles["Hips"], actions)
+        # Sample only the selected takes, after any changes to the mesh and stride.
+        tracks = {
+            name: ground.floor_tracks(self, take)
+            for name, take in actions.items()
+            if getattr(take, "foot_lock", False)
+        }
+        return self.character.write(output, self.roles["Hips"], actions, tracks)
 
     def prepare(self, clip, *, foot_lock=False, stabilize=False, smooth=0.0, loop=False, in_place=False):
         if not np.isfinite(smooth) or not 0 <= smooth <= 1:
@@ -344,4 +351,4 @@ class Retarget:
                 self, p, deltas, flags, extra["travel_xz_m"] if in_place else [0, 0]
             )
         metrics["quality"] = assess(metrics)
-        return Take(translation(self.roles["Hips"], root), local, metrics, branches, flags)
+        return Take(translation(self.roles["Hips"], root), local, metrics, branches, flags, foot_lock)

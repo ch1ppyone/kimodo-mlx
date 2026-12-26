@@ -81,7 +81,7 @@ Counts represent a region pair crossing at a sampled pose. In the run, nine samp
 
 We reopened the 28 clips above and six additional walk and jump clips on those two rigs. Sampling the 120 keys and three interior times per interval gave 477 poses per clip, or 16,218 across nine GLBs. We found no crossings in the measured pairs. This targeted set includes repeated designs. Subframe sampling can miss brief crossings.
 
-Across 18 paired clips on the five affected rigs, six changed. Maximum ankle displacement was 17.06 mm. The largest local rotation correction was 5.35° and its largest change between keys was 2.60°. The change in mean planted sole drift was below 0.000003 cm/s. A separate floor test still found penetration up to 6.16 mm between keys, also present before the correction. The Khronos validator found no errors or additional warnings on the nine GLBs.
+Across 18 paired clips on the five affected rigs, six changed. Maximum ankle displacement was 17.06 mm. The largest local rotation correction was 5.35° and its largest change between keys was 2.60°. The change in mean planted sole drift was below 0.000003 cm/s. At this stage a floor test found penetration up to 6.16 mm between keys, also present before stride correction. See the [subframe follow-up](#floor-clearance-and-unity-playback). The Khronos validator found no errors or additional warnings on the nine GLBs.
 
 On the two robes the original front drop was 41 cm. The previous fixed fit left 20.9 cm during walking and failed on the run. The new shape keeps 39.9 cm at rest. The front averages 28.3 cm while walking and 28.1 cm while running. At the highest lift it briefly drops to 17.3 cm. The moving rim needs animated morph target support in the destination viewer.
 
@@ -92,6 +92,29 @@ On the two robes the original front drop was 41 cm. The previous fixed fit left 
 **Motion set.** Six original 22-joint test characters shared the same 17 actions, including running, squats, punches, kicks and jumps. A separate mesh checker found zero crossings for the tested pairs on 12,240 exported keys and 12,138 midpoints. These characters share a joint convention. The result cannot predict the outcome on a different asset.
 
 **Method.** Each region includes faces whose mean combined skin weight exceeds 50%. The checker tests edges against triangle interiors in both directions, excluding shared welded vertices. It reconstructs midpoints by interpolating local bone rotations and translations before skinning. The check can miss touching, enclosed surfaces, shape keys and brief crossings between samples.
+
+### Floor clearance and Unity playback
+
+We reused the 34 actions across nine GLBs above, including variants of the same designs. We measured the lowest skinned sole vertex relative to each rig's standing floor. A separate GLB reader interpolated local rotations and translations at 128 subdivisions per original 30 Hz interval. That denser grid exposed a 6.57 mm dip during a walk. The earlier quarter-frame check had measured 6.16 mm.
+
+| GLB playback, 517,922 poses per pass | Previous | With subframe foot lock |
+| --- | ---: | ---: |
+| Deepest penetration | 6.567 mm | 0 mm |
+| Clips with penetration over 1 mm | 23 | 0 |
+| Intervals with penetration over 1 mm | 494 | 0 |
+| Samples with penetration over 1 mm | 37,537 | 0 |
+| Mean drift across 4,777 planted intervals | 1.03353 cm/s | 1.03353 cm/s |
+
+The smallest measured clearance was 0.020 mm rounded. The maximum height change at a planted key was 0.075 mm. The correction adds vertical translation keys at 120 Hz where needed. A separate triangle test checked 16 region pairs at 240 Hz. It caught brief crossings missed at quarter frames. After refining the stride, none were found in 32,402 GLB poses. Khronos validation matched the nine input files with zero errors and 15 existing warnings.
+
+We also sampled the imported clips inside Unity 6000.7.1f1 with `AnimationClip.SampleAnimation`, baked the skinned mesh with `SkinnedMeshRenderer.BakeMesh` and tested the same 16 region pairs in world space. The 240 Hz check includes the midpoints of the 120 Hz FBX bake.
+
+| Unity import | Clips | Poses | Poses with crossings | Poses below floor | Deepest penetration |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Generic, source hierarchy, nine rigs | 11 | 10,483 | 0 | 0 | 0 mm |
+| Humanoid, one robe run | 1 | 953 | 11 | 38 | 0.809 mm |
+
+In the Generic pilot, cubic interpolation still produced a 0.64 mm dip on the robe run at 120 Hz. The [Generic import setup](../../docs/USAGE.md) applies linear position and rotation tangents and disables compression. Its minimum measured clearance was 0.0197 mm across the 11 clips. Humanoid converts the motion to muscles and remains experimental. The robe run had shin–torso crossings. These sampled checks cover the tested meshes and clips only. Other Avatars, transitions, game IK and times between samples need separate validation.
 
 ### Contact, posture and strike checks
 

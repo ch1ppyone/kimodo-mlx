@@ -154,7 +154,13 @@ def test_unity_reconnects_rigify_without_moving_the_bind_pose(deform):
     detach(f)
     original = f.path.read_bytes()
     target = Retarget(f.path, f.rig)
+    # Detached source branches may have appeared before their new parent in the skin.
+    target.character.world = dict(reversed(list(target.character.world.items())))
     unity.prepare(target)
+    from kimodo_mlx.clothing import _world
+
+    world = _world(target, target.prepare(f.clip), (), nodes=[8])
+    np.testing.assert_allclose(world[8][0, :3, 3], target.rest["LeftLeg"])
     target.bake(f.clip, f.out)
     out = Character(f.out)
     assert f.path.read_bytes() == original
@@ -182,6 +188,7 @@ def test_fbx_writes_only_after_blender_succeeds(rigged, monkeypatch, fail, sourc
     monkeypatch.setattr("kimodo_mlx.skeleton.Soma", lambda _: SimpleNamespace(full=f.rig))
 
     def convert(cmd, **kwargs):
+        assert cmd[-3] == ("120" if source else "--")
         temp = Character(cmd[-2])
         assert temp.names[5] == (Character(f.path).names[5] if source else "LeftUpperArm")
         assert len(temp.doc["animations"]) == 1
@@ -204,6 +211,7 @@ def test_fbx_writes_only_after_blender_succeeds(rigged, monkeypatch, fail, sourc
         ]
     )
     args.stabilize = args.fit_clothing = True
+    args.foot_lock = source
     if source:
         args.fbx_skeleton = "source"
     if fail:
@@ -309,3 +317,40 @@ def test_control_flags_require_matching_formats(rigged, flag, value, suffix):
     )
     with pytest.raises(ValueError, match="requires"):
         run(args)
+
+
+@pytest.mark.parametrize("detached", [True, False])
+def test_floor_along_a_rotating_leg_between_keys(deform, detached):
+    f = deform
+    if detached:
+        for i in [8, 15]:
+            f.doc["nodes"][0]["children"].remove(i)
+            f.doc["nodes"][-2]["children"].append(i)
+            f.doc["nodes"][i]["translation"] = (f.rig.rest[i] + [0, 1, 0]).tolist()
+    store(f.path, f.doc, f.raw)
+    t = Retarget(f.path, f.rig)
+    # Both ends of the arc clear the floor. The shoe falls almost 1 cm midway.
+    angle = 0.15
+    turns = Rotation.from_euler("z", [[-angle], [angle], [-angle]]).as_matrix()
+    f.clip["root_positions"][:, 1] = 0.90
+    for role in ("LeftLeg", "LeftShin"):
+        f.clip["global_rot_mats"][:, t.indices[role]] = turns
+    take = t.prepare(f.clip, foot_lock=True)
+    before = take.translation.copy()
+    t.write(f.out, {"arc": take})
+    np.testing.assert_array_equal(take.translation, before)
+    playback = take.metrics["soles"]["playback"]
+    assert 9 < playback["penetration_before_mm"] < 10
+    assert playback["penetration_after_mm"] == 0
+    c = Character(f.out)
+    hip = track(c, 0, "translation")
+    assert len(hip) == 9 and len(track(c, 8, "rotation")) == 3
+    np.testing.assert_allclose(hip[::4], before, atol=0.00005)
+    np.testing.assert_allclose(hip[:, 2], np.linspace(0, 0.2, 9), atol=1e-6)
+    if detached:
+        np.testing.assert_allclose(track(c, 8, "translation")[:, 1], hip[:, 1] - 0.1, atol=1e-6)
+    time = np.linspace(0, 1, 257)
+    y = np.interp(time, np.linspace(0, 1, 5), hip[:5, 1])
+    floor = y - 0.15 - 0.85 * np.cos(angle * (2 * time - 1))
+    # The excess should stay within the sag from a tangent across one subinterval.
+    assert 0 <= floor.min() and floor.max() < 0.85 * (2 * angle / 4) ** 2 / 2

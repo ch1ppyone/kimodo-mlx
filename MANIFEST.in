@@ -4,3 +4,4 @@ include CHANGELOG.md CITATION.cff uv.lock
 include examples/game-actions.json examples/action-editor.html
 include scripts/sole_probe.py
 include unity/Editor/KimodoHumanoid.cs
+include unity/Editor/KimodoGeneric.cs

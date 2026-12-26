@@ -38,7 +38,7 @@ def test_separate_feet_without_changing_travel_or_planted_velocities(rigged):
     t, take = shoes(rigged)
     report = {"part": "soft_hem", "after": 5}
     output = refine(t, {"any": take}, report)["any"]
-    assert report["stride"]["any"] == {"before": 5, "after": 0}
+    assert report["stride"]["any"] == {"before": 5, "after": 0, "before_240hz": 17, "after_240hz": 0}
     assert output is not take and output.translation is take.translation
     for side in SIDES:
         j = t.roles[side + "Foot"]
@@ -66,7 +66,7 @@ def test_no_local_swing_correction_on_planted_keys(rigged):
     assert not np.array_equal(trial.rotations[t.roles["LeftLeg"]], take.rotations[t.roles["LeftLeg"]])
 
 
-def test_reject_new_pair_only_visible_at_a_quarter_frame(rigged, monkeypatch):
+def test_reject_new_pair_only_visible_at_an_eighth_frame(rigged, monkeypatch):
     from kimodo_mlx.crossings import Surface
 
     t, take = shoes(rigged)
@@ -75,7 +75,7 @@ def test_reject_new_pair_only_visible_at_a_quarter_frame(rigged, monkeypatch):
 
     def obstruct(surface, mat, **kwargs):
         hits = evaluate(surface, mat, **kwargs)
-        if len(hits) == 9:
+        if len(hits) == 17 and not hits.any():
             attempted.append(True)
             hits[-1] |= 1
         return hits
@@ -83,4 +83,9 @@ def test_reject_new_pair_only_visible_at_a_quarter_frame(rigged, monkeypatch):
     monkeypatch.setattr(Surface, "evaluate", obstruct)
     report = {"part": "soft_hem", "after": 5}
     assert refine(t, {"any": take}, report)["any"] is take
-    assert attempted and report["stride"]["any"] == {"before": 5, "after": 5}
+    assert attempted and report["stride"]["any"] == {
+        "before": 5,
+        "after": 5,
+        "before_240hz": 17,
+        "after_240hz": 17,
+    }

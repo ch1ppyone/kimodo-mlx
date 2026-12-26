@@ -158,3 +158,13 @@ def test_deep_crouch_shares_support_height_between_planted_shoes(crouch):
     shoes = ground.support_metrics(target, p, deltas, flags, [0, 0])
     assert shoes["max_hover_cm"] < 0.01
     assert shoes["max_penetration_cm"] < 0.01
+
+
+def test_floor_lift_covers_narrow_dip_and_joins_loop_velocity():
+    heights = np.zeros(65)
+    heights[2] = -0.001
+    heights[59] = -0.002
+    lift = ground._lift(heights, np.zeros(2), True)
+    assert np.min(np.interp(np.arange(65), np.arange(0, 65, 8), lift) + heights) >= 0
+    assert lift[0] == lift[-1]
+    assert lift[1] - lift[0] == pytest.approx(lift[-1] - lift[-2])

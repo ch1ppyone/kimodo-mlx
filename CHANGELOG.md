@@ -2,6 +2,8 @@
 
 ## 0.3.0 · Animate your character
 
+- Keep shoes clear between keys with mesh-based vertical corrections on 120 Hz GLB translation tracks and higher-rate FBX baking under `--foot-lock`. Check fitted strides at eighth-frame intervals.
+- Add **Configure Generic** for Unity. It preserves linear transforms on explicitly labelled FBXs. Keep Humanoid transfer experimental.
 - Report final sole drift, support gaps, landings and unmeasured checks per action. Default take selection uses comparable sole and crossing data.
 - Fit planted shoes in deep crouches. Allow extra boot clearance within limits on knee bend and planted foot motion.
 - Refit separate shoulder shells and steer long wrist attachments away from the head with `--stabilize`.

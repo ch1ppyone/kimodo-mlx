@@ -13,21 +13,29 @@ from kimodo_mlx.retarget import Retarget
 from kimodo_mlx.skeleton import Soma
 
 
-def check(output, action, stats):
+def check(output, action, stats, hip):
     samplers = action["samplers"]
-    clock = output.doc["accessors"][samplers[0]["input"]]
-    view = output.doc["bufferViews"][clock["bufferView"]]
-    times = np.frombuffer(output.data, "<f4", count=clock["count"], offset=view["byteOffset"]).astype(float)
-    np.testing.assert_allclose(times, np.arange(stats["frames"]) / 30)
-    dt = np.diff(times)[[0, -1], None]
     speed, angular = None, []
     for channel in action["channels"]:
         sampler = samplers[channel["sampler"]]
-        assert sampler["input"] == samplers[0]["input"] and sampler["interpolation"] == "LINEAR"
+        assert sampler["interpolation"] == "LINEAR"
+        clock = output.doc["accessors"][sampler["input"]]
+        view = output.doc["bufferViews"][clock["bufferView"]]
+        times = np.frombuffer(output.data, "<f4", count=clock["count"], offset=view["byteOffset"]).astype(
+            float
+        )
+        frames = stats["frames"]
+        if channel["target"]["path"] == "translation" and len(times) != frames:
+            np.testing.assert_allclose(times, np.arange(4 * (frames - 1) + 1) / 120)
+        else:
+            np.testing.assert_allclose(times, np.arange(frames) / 30)
+        dt = np.diff(times)[[0, -1], None]
         idx = sampler["output"]
         if channel["target"]["path"] == "translation":
             xyz = output._array(idx, "VEC3").astype(float)
-            parent = output.parent.get(channel["target"]["node"])
+            if channel["target"]["node"] != hip:
+                continue
+            parent = output.parent.get(hip)
             basis = output.world[parent][:3, :3]
             if stats["in_place"]:
                 np.testing.assert_array_equal(xyz[0], xyz[-1])
@@ -79,7 +87,7 @@ def measure(inputs, clips, output_json):
                         "duration_s": stats["duration_s"],
                         "travel_xz_m": stats["travel_xz_m"],
                         "slide_cm_s": stats["slide_cm_s"],
-                        **check(output, action, stats),
+                        **check(output, action, stats, target.roles["Hips"]),
                     }
                 )
         print(source.stem, len(runs), flush=True)

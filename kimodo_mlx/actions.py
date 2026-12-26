@@ -135,7 +135,12 @@ def export(target, jobs, a, load_pipeline):
             takes[name] = candidates[winner]
             details["generation"] = generations[winner]
         reports[name] = {**details, **takes[name].metrics}
+    result = {"animations": reports} if a.actions else {"animation": a.name, **reports[a.name]}
+    if a.fit_clothing:
+        from .clothing import fit
+
+        target, result["clothing"] = fit(target, takes)
+        if result["clothing"]["applied"]:
+            result["clothing"]["action_metrics"] = "before clothing fit"
     target.write(a.output, {name: takes[name] for name in jobs})
-    if a.actions:
-        return {"animations": reports}
-    return {"animation": a.name, **reports[a.name]}
+    return result

@@ -118,13 +118,15 @@ Use `--bone-map roles.json` for nonstandard names. Keys are SOMA roles and value
 
 Use `--stabilize` for elbow and knee flips and for arms clipping through clothing. It first checks a rounded body volume and a convex approximation of the moving skin. When the character has usable skinned triangles, it samples the torso and upper thighs, including hems that follow the legs. It fits the front and sides of the body at each key and adjusts the upper arm and forearm separately.
 
-When clearance repeatedly forces a hanging arm outward, the exporter can move the inner end of a clavicle along an arc around the chest. It keeps this attachment fixed in the torso frame for the entire take, restores the original arm swing where possible and checks the sleeve again. This preserves bone lengths and wrist orientation in world space. A rig with missing, shallow or widely spaced clavicles keeps its attachment. Rigs without suitable surface data use the initial guards.
+When clearance repeatedly forces a hanging arm outward, the exporter can move the inner end of a clavicle along an arc around the chest. It keeps this attachment fixed in the torso frame for the entire take, restores the original arm swing where possible and checks the sleeve again. This preserves bone lengths and wrist orientation in world space. If the clavicle fit is unavailable and both relaxed arms have been pushed almost horizontal for most of the take, the exporter can reposition separate rigid shoulder shells. It estimates the overlap at each socket and caps the shift per side at 40% of shoulder width. It skips this fallback for triangles or blended weights connecting arm and torso. Rigs without suitable surface data use the initial guards.
 
 The attachment uses a translation track in the new animation. Keep these tracks when importing. Retargeters that discard translations below the root may lose the fit. Check the neckline, transitions between actions and any intentional contacts with the body or a prop. The correction may widen a collar. Omit `--stabilize` to skip this pass.
 
-The `arm_hits` and `skin_hits` counters describe the initial guards. When available, `stability.sleeve_wrist_shift_cm` measures peak wrist displacement from the profile fit, including any clavicle adjustment, before foot locking or loop closure. `stability.shoulder_shift_cm` reports the largest clavicle attachment shift when one was applied.
+The `arm_hits` and `skin_hits` counters describe the initial guards. When available, `stability.sleeve_wrist_shift_cm` measures peak wrist displacement from the profile fit, including any clavicle adjustment, before foot locking or loop closure. `stability.shoulder_shift_cm` reports the largest shoulder attachment shift when one was applied.
 
-After foot locking and any loop blend, `--stabilize` checks the deformed triangles at each key and the midpoint of each interval. Up to 16 pairs cover the forearms and hands against the body, thighs, head and opposite arm, plus the lower legs and feet against each other, the opposite thigh, torso and arms. The solver can turn the upper arms and forearms, widen the stance or change squat depth. It smooths small adjustments over time and keeps a candidate only if it reduces the total number of pair crossings. Check the effect on intentional contact and the reach of a strike.
+After foot locking and any loop blend, `--stabilize` checks the deformed triangles at each key and the midpoint of each interval. Up to 16 pairs cover the forearms and hands against the body, thighs, head and opposite arm, plus the lower legs and feet against each other, the opposite thigh, torso and arms. The solver can turn the upper arms and forearms, widen the stance or change squat depth. It smooths small adjustments over time and keeps a candidate only if it reduces the total number of pair crossings. A long projection weighted to a wrist can act as a lever. For contact with the head, the exporter first tries a smoothed wrist turn of up to 24° before moving the whole arm. Review the grip and any intentional contacts, especially on weapons and two-handed props.
+
+Oversized boots may require extra space. The additional stance candidates use leg length and hip spacing. They keep each planted foot offset constant, preserve its orientation and reject a change in knee bend above 10° or a change in that correction above 4° per key. A tight hem can also trigger a small pelvis adjustment. This cannot repair shoe vertices weighted to the wrong leg. Check the effect on the reach of a strike.
 
 Every action and candidate includes a `quality` summary. Its status is `review` for flagged issues, `limited` if measurements are missing and no issues were found, or `ok` for no flags in the sampled checks. See `issues` and `unmeasured` even when an action wins. These editing thresholds flag residual mesh crossings, mean slide above 5 cm/s, contact hover or absolute landing offset above 1 cm, and sole penetration over 0.5 cm. Slide uses soles when available and joint markers otherwise. The thresholds are heuristics. They do not measure anatomy, prompt fidelity or artistic quality.
 
@@ -133,6 +135,20 @@ With `--foot-lock`, `soles` measures the final skinned shoe patch within 5 mm of
 The JSON field `intersections` reports the number of measurable pairs, crossing counts at keys and midpoints before and after this pass, and remaining counts by pair. Each pair counts once per sample. For example, `Lfore-body` means the left forearm or hand crossed the trunk, pelvis or upper thighs. `Rlow-torso` includes the right shin and shoe against the trunk or pelvis. Stance change is per foot. Corrections can move the wrists with the forearms. Dense meshes and long actions cost extra CPU time for every candidate in `--best-of`.
 
 If the pass cannot run, `intersections.skipped` explains why. Earlier guards still apply. The test can miss touching or fully enclosed surfaces, contacts between samples, accessories and shape-key deformation. It may also flag clothing already intersecting in the rest pose. Inspect your final asset, especially after import into another tool.
+
+#### Rigid hem fitting
+
+`--stabilize` changes the animation and leaves the input mesh intact. If a separate closed skirt or coat already cuts through the shins at rest, try an experimental fit on a new GLB copy.
+
+~~~sh
+kimodo-mlx animate --character hero.glb --clip jump.npz --foot-lock --stabilize --smooth --fit-clothing --output fitted.glb
+~~~
+
+This option reshapes the underside and rim, then recomputes normals. The new shape is shared by **all actions in the output**, including existing animations. Only the rest pose and newly selected actions are checked. Inspect existing animations separately. For `--actions`, every entry must enable stabilization. The fit runs once after candidate selection. Action quality scores and intersection counts describe the pose before fitting.
+
+The input must be an upright GLB with one skin, one mesh and one triangle primitive. This first version handles small rigid parts with a symmetric, bevelled, closed hem attached to the hips and a uniform colour. It skips blended skinning, detailed textures on the hem, morph targets and batches above 1,800 selected keys. It does not simulate fabric. When the fit fails a check, the export retains the original geometry and `clothing.skipped` explains why.
+
+`clothing.applied` indicates whether the export uses the new shape. On success, `before` and `after` count left and right shin or shoe crossings with that panel over the new keys and midpoints. Other pairs can still cross. `lift_cm` measures the rise of the upper rim and `flare_cm` the outward change on each side.
 
 `--smooth` applies a three-frame filter before these corrections. It uses 0.7 when given without a number, takes values from 0 to 1 and defaults to off. Fast rotations receive less smoothing. The filter leaves vertical hip motion unchanged.
 

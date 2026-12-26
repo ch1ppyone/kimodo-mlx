@@ -12,6 +12,7 @@ from .retarget import SIDES, _leg_length
 
 # Bit ranges in crossings.PAIRS.
 BODY = 0b11
+HEAD = 0b11 << 2
 ARMS = (1 << 7) - 1
 OPPOSITE_LEG = 0b111 << 7
 THIGH = 0b11 << 8
@@ -27,7 +28,7 @@ def _flags(samples):
     return flags
 
 
-def _arms(t, points, deltas, flags):
+def _arms(t, points, deltas, flags, held=None):
     changed = np.zeros(len(flags), bool)
     chest = deltas.get("Chest", deltas["Hips"]) @ t.basis
     forward = chest[:, :, 2]
@@ -57,6 +58,13 @@ def _arms(t, points, deltas, flags):
             if not hit.any():
                 continue
             gain = maximum_filter1d(hit.astype(float), 7)
+            if bit == 2 + i and held and wrist in held:
+                # Turn a held tip away from the head before moving the entire arm.
+                axis = _unit(np.cross(deltas[wrist] @ held[wrist], hand - points["Head"]))
+                turn = gaussian_filter1d(axis * np.deg2rad(4) * gain[:, None], 2.4, axis=0, mode="nearest")
+                changed |= np.any(turn != 0, axis=1)
+                deltas[wrist] = Rotation.from_rotvec(turn).as_matrix() @ deltas[wrist]
+                continue
             # Project the desired displacement onto the two joint rotation axes.
             jac = np.cross(np.stack([elbow - shoulder, point - elbow], axis=1), normal[:, None, :])
             total += (
@@ -107,6 +115,20 @@ def _legs(points, root, deltas, width, lift, length, loop):
     for sign, side in zip((1, -1), SIDES, strict=True):
         leg, shin, foot = (side + k for k in ("Leg", "Shin", "Foot"))
         shift = sign * width * lateral - up
+        if width > 0.09 * length:
+            # Oversized boots may need more room. Don't trade an overlap for
+            # a slipping planted foot, a locked knee or a sharp change of bend.
+            a = np.linalg.norm(points[shin] - points[leg], axis=1)
+            b = np.linalg.norm(points[foot] - points[shin], axis=1)
+            v = points[foot] - points[leg]
+            reach = np.linalg.norm([v, v + shift], axis=2)
+            if (reach[1] > a + b - 1e-6).any():
+                return False
+            cosine = (reach**2 - a**2 - b**2) / (2 * a * b)
+            before, after = np.arccos(np.clip(cosine, -1, 1))
+            change = np.rad2deg(after - before)
+            if (abs(change) > 10).any() or (abs(np.diff(change)) > 4).any():
+                return False
         thigh = deltas[leg].copy()
         calf = deltas[shin].copy()
         for i in np.flatnonzero(np.linalg.norm(shift, axis=1) > 1e-8):
@@ -134,6 +156,10 @@ def _stances(t, points, length, flags):
     options = [(0.008, 0.055), (0.022, 0.095), (0.035, 0.145), (0.045, 0.19)]
     if spread:
         options.extend(((0.065, 0.19), (0.09, 0.19)))
+        # Bound the extra room per boot by half the character's hip spacing.
+        width = min(0.115, 0.5 * np.linalg.norm(t.rest["LeftLeg"] - t.rest["RightLeg"]) / length)
+        if width > 0.09:
+            options.append((width, 0.19))
     for w, h in options:
         if spread or depth.max() * length * h > 1e-6:
             yield w * length if spread else 0, h * length * depth, None
@@ -154,6 +180,9 @@ def _stances(t, points, length, flags):
         if spread:
             for w in (0.045, 0.065):
                 yield w * length, rise.copy(), None
+            if crouch and width > 0.09:
+                # Try lifting a hem with less spread than the widest boot step.
+                yield min(width, 0.095) * length, rise.copy(), None
         else:
             yield 0.0, rise.copy(), None
             yield -0.025 * length, rise, np.deg2rad(7) * active
@@ -187,7 +216,10 @@ def _correct(t, root, deltas, anchors, surface, loop):
                 candidate = {k: v.copy() for k, v in candidate.items()}
                 _join(candidate, t.parent)
             trial = surface.check(t, origin, candidate, anchors)
-            if _count(trial) >= _count(best) or (step < 0 and (trial & OPPOSITE_LEG).any()):
+            # Sleeves can brush a wider stance. Only leg hits are a lower
+            # bound until we've tried moving the hands out of the way.
+            fixed = trial & (OPPOSITE_LEG | TORSO)
+            if _count(fixed) >= _count(best) or (step < 0 and (trial & OPPOSITE_LEG).any()):
                 continue
             if not loop and (trial & ~first & (BODY | ARM_LEG)).any():
                 for _ in range(3):
@@ -204,11 +236,17 @@ def _correct(t, root, deltas, anchors, surface, loop):
                     break
     candidate = deltas.copy()
     samples = best
-    for iteration in range(8):
+    # A wrist turn must leave the usual arm budget for persistent head crossings.
+    wrist_steps = 6 if surface.held else 0
+    for iteration in range(8 + wrist_steps):
+        if iteration >= 8 and not (samples & HEAD).any():
+            break
         if not (samples & ARMS).any() and (iteration >= 3 or not (samples & ARM_LEG).any()):
             break
         points = t._positions(root, candidate, anchors)
-        changed = _arms(t, points, candidate, _flags(samples))
+        changed = _arms(
+            t, points, candidate, _flags(samples), surface.held if iteration < wrist_steps else None
+        )
         if loop:
             candidate = {k: v.copy() for k, v in candidate.items()}
             _join(candidate, t.parent)

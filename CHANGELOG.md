@@ -3,7 +3,9 @@
 ## 0.3.0 · Animate your character
 
 - Report final sole drift, support gaps, landings and unmeasured checks per action. Default take selection uses comparable sole and crossing data.
-- Fit planted shoes in deep crouches and adjust knee direction or stance for some boots and hems.
+- Fit planted shoes in deep crouches. Allow extra boot clearance within limits on knee bend and planted foot motion.
+- Refit separate shoulder shells and steer long wrist attachments away from the head with `--stabilize`.
+- Add experimental `--fit-clothing` for closed rigid hems on a new GLB copy. Check candidate geometry against all newly selected actions.
 - Recognize additional numbered biped hierarchies with a rear chain or neck helper.
 
 - Read Rigify deformation branches from a GLB or trusted Blender scene. Read VRM 0.x and 1.0 humanoid maps and support shared skeletons with separate skin palettes.

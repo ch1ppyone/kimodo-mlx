@@ -316,6 +316,13 @@ def _settle(target, root, deltas, source, points, basis, width):
         for key in (arm, elbow):
             undo = Rotation.from_matrix(source[key] @ deltas[key].swapaxes(1, 2)).as_rotvec()
             deltas[key] = Rotation.from_rotvec(undo * hanging[:, None]).as_matrix() @ deltas[key]
+    if not anchors:
+        anchors = clearance.rigid_shoulders(target, points, guarded, basis, width)
+        if anchors:
+            # Refit the original swing to the new sockets.
+            for side in ("Left", "Right"):
+                for key in ("Arm", "ForeArm"):
+                    deltas[side + key] = source[side + key]
     return anchors
 
 

@@ -246,7 +246,7 @@ class Character:
         if "EXT_meshopt_compression" in view.get("extensions", {}) or view["buffer"] != 0:
             raise ValueError("Foot Lock needs a plain embedded buffer")
         dtype = np.dtype({5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]])
-        width = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "MAT4": 16}[kind]
+        width = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}[kind]
         count = a["count"]
         stride = view.get("byteStride", width * dtype.itemsize)
         offset = a.get("byteOffset", 0)

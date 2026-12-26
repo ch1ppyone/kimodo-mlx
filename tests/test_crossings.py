@@ -105,3 +105,39 @@ def test_single_region_cannot_be_reported_as_clear(rigged):
     t, _, _ = pose(rigged, 2)
     with pytest.raises(ValueError, match="No measurable pairs"):
         Surface(t)
+
+
+def test_long_wrist_attachment_clears_head_without_raising_elbow(rigged):
+    from kimodo_mlx.intersections import correct
+
+    t, root, d = pose(rigged, 6)
+    point = t.rest["LeftHand"] + [0, 0, 0.75]
+    t.character.skin = lambda *, triangles: [
+        patch(t, PANEL + point, "Head"),
+        patch(t, TIP + point, "LeftHand"),
+    ]
+    before = {k: m.copy() for k, m in d.items()}
+    stats = correct(t, root, d, {})
+    assert (stats["keys_before"], stats["midpoints_before"]) == (6, 5)
+    assert not stats["remaining"]
+    for k in d:
+        if k != "LeftHand":
+            np.testing.assert_array_equal(d[k], before[k])
+    assert 0 < Rotation.from_matrix(d["LeftHand"]).magnitude().max() <= np.deg2rad(24)
+
+
+def test_deep_attachment_crossing_can_use_the_full_arm_after_a_wrist_turn(rigged):
+    from kimodo_mlx.intersections import correct
+
+    t, root, d = pose(rigged, 3)
+    point = t.rest["LeftHand"] + [0, 0, 0.75]
+    tip = TIP * [1, 1, 3]
+    t.character.skin = lambda *, triangles: [
+        patch(t, PANEL * 18 + point, "Head"),
+        patch(t, np.vstack([tip, tip + [0.02, 0, 0]]) + point, "LeftHand"),
+    ]
+    stats = correct(t, root, d, {})
+    assert (stats["keys_before"], stats["midpoints_before"]) == (3, 2)
+    assert not stats["remaining"]
+    assert not np.allclose(d["LeftArm"], np.eye(3))
+    assert not np.allclose(d["LeftHand"], d["LeftForeArm"])

@@ -4,6 +4,8 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d, maximum_filter
 from scipy.spatial.transform import Rotation
 
+from .crossings import _skin
+
 _REGIONS = (
     ("Hips", "Spine1", "Spine2", "Chest", "LeftLeg", "RightLeg"),
     ("LeftForeArm", "LeftHand"),
@@ -208,6 +210,54 @@ def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign, fitt
     return rot
 
 
+def rigid_shoulders(target, source, guarded, basis, width):
+    """Fit separate shoulder shells when both hanging arms are forced almost horizontal."""
+    mounts = {}
+    for sign, side in ((1, "Left"), (-1, "Right")):
+        arm, elbow = side + "Arm", side + "ForeArm"
+        mount = side + "Shoulder" if target.parent[arm] == side + "Shoulder" else arm
+        if target.parent[mount] not in ("Chest", "Spine2", "Spine1"):
+            return {}
+        upper = source[elbow] - source[arm]
+        length = np.linalg.norm(upper[0])
+        down = -np.sum(upper * basis[:, :, 1], axis=1)
+        out = sign * np.sum((guarded[elbow] - guarded[arm]) * basis[:, :, 0], axis=1)
+        if np.mean((down > 0.8 * length) & (out > 0.8 * length)) < 0.8:
+            return {}
+        mounts[side] = mount
+
+    try:
+        skin, bind, faces, parts = _skin(target)
+    except (ValueError, KeyError, TypeError, IndexError):
+        return {}
+    torso = np.unique(faces[parts["torso"]])
+    step = 0.4 * width
+    for sign, side in ((1, "Left"), (-1, "Right")):
+        upper = np.unique(faces[parts[side[0] + "upper"]])
+        # A constant branch translation must not stretch a connected sleeve.
+        branch = (mounts[side], side + "Arm", side + "ForeArm", side + "Hand")
+        # The last column of each homogeneous transform carries its weight.
+        weights = skin[:, 3::4] @ np.isin([*target.roles, *target.followers.values()], branch)
+        if (abs(weights - np.rint(weights)) > 1e-5).any() or (np.ptp(weights[faces], axis=1) > 1e-5).any():
+            return {}
+        x, y, z = ((bind - target.rest[side + "Arm"]) @ target.basis).T
+        x = sign * x
+        band = (abs(y) < 0.17 * width) & (abs(z) < 0.22 * width)
+        body = x[torso][band[torso] & (x[torso] > -0.5 * width)]
+        cap = x[upper][band[upper]]
+        if len(body) < 3 or len(cap) < 3:
+            return {}
+        # Keep part of the buried cap inside the socket, on both sides.
+        edge, inset = np.percentile(body, 95), np.percentile(cap, 5)
+        if edge <= 0 or inset >= 0:
+            return {}
+        step = min(step, 0.9 * (edge - inset))
+    return {
+        mount: target.rest[mount] + (step if side == "Left" else -step) * target.basis[:, 0]
+        for side, mount in mounts.items()
+    }
+
+
 def adjust(target, root, deltas, torso, width, anchors=None):
     if not hasattr(target, "_sleeves"):
         try:
@@ -244,7 +294,7 @@ def adjust(target, root, deltas, torso, width, anchors=None):
     front = profile(trunk[:, :, ::-1], 1)
     peak = 0.0
     for i, side in enumerate(("Left", "Right"), 1):
-        if anchors and side + "Shoulder" not in anchors:
+        if anchors and side + "Shoulder" not in anchors and side + "Arm" not in anchors:
             continue
         active = part == i
         if not active.any():

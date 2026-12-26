@@ -146,6 +146,12 @@ def parser():
                 help="Limit limb flips and refine skin crossings at keys and midpoints",
             )
             a.add_argument(
+                "--fit-clothing",
+                action="store_true",
+                help="Experimental GLB only. With --stabilize, reshape a rigid closed hem in the output "
+                "for all actions. Only new actions and rest are checked.",
+            )
+            a.add_argument(
                 "--smooth",
                 type=float,
                 nargs="?",
@@ -237,6 +243,11 @@ def _animate(a):
     suffix = a.output.suffix.lower()
     if suffix not in (".glb", ".fbx", ".blend") or a.output.exists() or a.output.is_symlink():
         raise ValueError("Choose a new .glb, .fbx or .blend output path")
+    if a.fit_clothing:
+        if suffix != ".glb" or a.character.suffix.lower() != ".glb":
+            raise ValueError("--fit-clothing requires GLB input and a new GLB output")
+        if not all(opts["stabilize"] for opts, _ in jobs.values()):
+            raise ValueError("--fit-clothing requires --stabilize for every action")
     if suffix == ".blend" and a.character.suffix.lower() != ".blend":
         raise ValueError("Editable output requires a generated Rigify .blend as input")
     if a.fbx_skeleton and suffix != ".fbx":

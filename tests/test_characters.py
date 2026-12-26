@@ -248,6 +248,38 @@ def test_cli_clip_no_metal(rigged, monkeypatch):
         Retarget(f.path, f.rig).bake(f.clip, f.path)
 
 
+def test_cli_clothing_fit_is_explicit_and_glb_only(rigged, monkeypatch, capsys):
+    f = rigged
+    monkeypatch.setattr("kimodo_mlx.skeleton.Soma", lambda _: SimpleNamespace(full=f.rig))
+    clip = f.out.with_suffix(".npz")
+    np.savez(clip, **f.clip)
+    source = f.path.read_bytes()
+    args = parser().parse_args(
+        [
+            "animate",
+            "--character",
+            str(f.path),
+            "--clip",
+            str(clip),
+            "--output",
+            str(f.out),
+            "--fit-clothing",
+        ]
+    )
+    with pytest.raises(ValueError, match="--stabilize"):
+        run(args)
+    args.stabilize = True
+    args.output = f.out.with_suffix(".fbx")
+    with pytest.raises(ValueError, match="GLB"):
+        run(args)
+    assert not args.output.exists() and not f.out.exists()
+    args.output = f.out
+    run(args)
+    info = json.loads(capsys.readouterr().out)
+    assert not info["clothing"]["applied"] and info["clothing"]["skipped"]
+    assert Character(f.out).data.startswith(f.raw) and f.path.read_bytes() == source
+
+
 def test_airborne_clearance_on_long_shoes(rigged):
     f = rigged
     # Toe-down pitch eats the jump on a longer shoe without mesh-aware lift.

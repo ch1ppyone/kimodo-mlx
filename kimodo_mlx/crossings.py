@@ -163,6 +163,21 @@ class Surface:
 
     def __init__(self, t):
         self.skin, bind, faces, parts = _skin(t)
+        # A long tool driven by a wrist has much more leverage than a bare hand.
+        self.held = {}
+        for side in ("Left", "Right"):
+            arm, fore, wrist = (side + k for k in ("Arm", "ForeArm", "Hand"))
+            column = 4 * list(t.roles).index(wrist) + 3
+            offset = bind[self.skin[:, column].toarray().ravel() > 0.8] - t.rest[wrist]
+            if len(offset) < 3:
+                continue
+            distance = np.linalg.norm(offset, axis=1)
+            tip = offset[distance >= distance.max() * 0.9]
+            length = np.linalg.norm(t.rest[fore] - t.rest[arm]) + np.linalg.norm(
+                t.rest[wrist] - t.rest[fore]
+            )
+            if len(tip) >= 3 and np.linalg.norm(tip.mean(0)) > 0.75 * length:
+                self.held[wrist] = tip.mean(0)
         self.weld = np.unique(bind.round(6), axis=0, return_inverse=True)[1].ravel()
         roots = {}
         blocks = []

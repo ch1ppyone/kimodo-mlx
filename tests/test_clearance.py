@@ -260,3 +260,60 @@ def test_fitted_sleeve_releases_excess_swing_without_cutting_the_jacket(collared
     inside = after["LeftForeArm"] + d["LeftForeArm"] @ [0, -0.04, 0]
     assert np.all(((inside - root) @ turn)[:, 0] > 0.26)
     np.testing.assert_array_equal(d["LeftHand"], guarded["LeftHand"])
+
+
+def shells(t, connected=False):
+    """Broad torso with separate upper-arm caps buried inside two sockets."""
+    from test_crossings import patch
+
+    jacket(t, 0.39)
+    ((xyz, joints, weights, bind, faces),) = t.character.skin(triangles=True)
+    torso = xyz[:-3].copy()
+    torso[torso[:, 1] > 1.36, 0] *= 0.26 / 0.39
+    mesh = [(torso, joints[:-3], weights[:-3], bind, faces[:-1])]
+    for side, sign in (("Left", 1), ("Right", -1)):
+        cap = t.rest[side + "Arm"] + np.array(
+            [[-0.1 * sign, -0.02, -0.02], [-0.1 * sign, -0.02, 0.02], [-0.1 * sign, 0.02, 0]]
+        )
+        sleeve = t.rest[side + "ForeArm"] + np.array(
+            [[0, -0.10, 0], [0.03 * sign, -0.10, -0.01], [0.03 * sign, -0.10, 0.01]]
+        )
+        mesh.append(patch(t, cap, side + "Arm"))
+        mesh.append(patch(t, sleeve, side + "ForeArm"))
+    if connected:
+        _, js, ws, *_ = mesh[1]
+        js[0, 1] = list(t.skin_roles).index("Chest")
+        ws[0, :2] = [0.9, 0.1]
+    t.character.skin = lambda *, triangles=False: [p if triangles else p[:-1] for p in mesh]
+
+
+@pytest.mark.parametrize("connected,angle", [(False, 90), (True, 90), (False, 0)])
+def test_only_separate_shells_fit_when_both_arms_hang(rigged, connected, angle):
+    t, _, _ = pose(rigged, 3)
+    shells(t, connected)
+    for side, sign in (("Left", 1), ("Right", -1)):
+        for bone in ("Arm", "ForeArm"):
+            rigged.clip["global_rot_mats"][:, t.indices[side + bone]] = Rotation.from_euler(
+                "z", -sign * angle, degrees=True
+            ).as_matrix()
+    plain = t.prepare(rigged.clip)
+    take = t.prepare(rigged.clip, stabilize=True)
+    assert not plain.branch_translations
+    if connected or not angle:
+        assert not take.branch_translations
+        return
+    assert set(take.branch_translations) == {t.roles["LeftArm"], t.roles["RightArm"]}
+    assert take.metrics["stability"]["shoulder_shift_cm"] == pytest.approx(14.4)
+    t.write(rigged.out, {"Test": take})
+    char = Character(rigged.out)
+    for side, sign in (("Left", 1), ("Right", -1)):
+        arm = t.roles[side + "Arm"]
+        shift = track(char, arm, "translation")
+        assert np.all(shift == shift[0])
+        np.testing.assert_allclose(shift[0], [sign * 0.344, 0.15, 0], atol=1e-6)
+        upper = sign * take.rotations[arm][:, :, 0]
+        assert np.all(-upper[:, 1] > np.abs(upper[:, 0]))
+        np.testing.assert_allclose(
+            take.rotations[t.roles[side + "Foot"]], plain.rotations[t.roles[side + "Foot"]]
+        )
+    assert take.metrics["intersections"]["remaining"] == {}

@@ -30,7 +30,22 @@ We exported each jump with `--foot-lock --stabilize --smooth 0.7` on 72 files fr
 
 With the same 142 measurable jumps, the previous 0.3.0 candidate had 3,599 residual pair crossings. The new one had 3,415. A separate checker reopened the exports and found no sampled crossings involving arms. The remaining pairs involved lower legs or shoes against the torso or pelvis (3,348), the opposite thigh (53) or each other (14). These counts include rigid clothing. One sample can count toward several pairs.
 
-**Rigid hem experiment.** The table above uses animation changes only. With the additional [clothing option](../../docs/USAGE.md#rigid-hem-fitting), one of 72 input files passed the geometry and motion checks for a two-action export. On that file, lower leg or shoe crossings with the panel fell from 261 and 274 to zero. Seven crossings between lower legs remained on the first jump. Both the fitted file and a rejected fit retained the ten original actions and passed glTF validation. The fit changes the silhouette. Existing actions were retained without a clearance check.
+**Initial rigid hem experiment.** The table above uses animation changes only. With the additional [clothing option](../../docs/USAGE.md#rigid-hem-fitting), one of 72 input files passed the geometry and motion checks for a two-action export. On that file, lower leg or shoe crossings with the panel fell from 261 and 274 to zero. Seven crossings between lower legs remained on the first jump. Both the fitted file and a rejected fit retained the ten original actions and passed glTF validation. The fit changes the silhouette. Existing actions were retained without a clearance check.
+
+### Follow-up on clothing and shoes
+
+We repeated the two-jump fit on the same 72 inputs using saved motions. We regenerated clips with residual crossings and reused earlier clean exports. One file could not be measured. On 65 files neither jump had remaining lower-leg or shoe crossings with the trunk after stabilization. Of the six files that still did, **four** accepted a common hem for both jumps, up from one in the initial experiment. These four are two character designs with two joint hierarchies each. Two other files still need work.
+
+We also checked a single shape for a walk and both jumps on twelve files with separate rigid parts. All eight high-boot files (four character designs) passed, removing 568 boot crossings with the trunk. Both versions of the shorter hem passed, removing 1,993 leg crossings with that hem. Each retained seven crossings between the lower legs on one jump. The longer hem passed both jumps together but reverted to the original geometry when the walk was included.
+
+| Previously affected clips | Previous fit | New stabilization | With optional geometry fit | Clips still affected |
+| --- | ---: | ---: | ---: | ---: |
+| Walk, 24 clips | 3,753 | 3,480 | 1,986 | 12 |
+| SOMA RP jump, 8 clips | 1,702 | 1,596 | 120 | 6 |
+| ArdyRep jump, 9 clips | 1,713 | 1,623 | 120 | 4 |
+| Total, 41 clips | 7,168 | 6,699 | 2,226 | 22 |
+
+The table counts region pairs on reopened GLBs at keys and midpoints. It covers the 41 previously affected clips across 25 files. Jumps use the two-action export. Walks use the three-action fit where available. Each motion is counted once. Of those 41 clips, 27 improved and 19 reached zero sampled crossings. The Khronos validator found no errors or additional warnings on 47 exports including separate and combined actions. Some boots changed by as much as 8.04 cm at the cuff. A clean sampled count does not guarantee a good silhouette, clearance between samples or correct behavior in pre-existing actions. Check [fitting limits](../../docs/USAGE.md#rigid-hem-fitting).
 
 **Motion set.** Six original 22-joint test characters shared the same 17 actions, including running, squats, punches, kicks and jumps. A separate mesh checker found zero crossings for the tested pairs on 12,240 exported keys and 12,138 midpoints. These characters share a joint convention. The result cannot predict the outcome on a different asset.
 

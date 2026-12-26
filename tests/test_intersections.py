@@ -6,7 +6,7 @@ from scipy.spatial.transform import Rotation
 from test_crossings import PANEL, TIP, patch
 from test_limbs import pose
 
-from kimodo_mlx.intersections import correct
+from kimodo_mlx.intersections import _hem, correct
 from kimodo_mlx.retarget import Retarget
 
 pytest_plugins = ("test_characters",)
@@ -140,6 +140,74 @@ def test_wider_step_rejects_a_large_change_of_knee_angle(rigged):
     assert not _legs(points, root, d, 0.095, np.zeros(6), 0.85, False)
 
 
+@pytest.mark.parametrize("loop", [False, True])
+def test_knee_clears_the_opposite_thigh_with_a_straight_support_leg(rigged, loop):
+    from kimodo_mlx.footwork import _swing
+
+    t, root, d = pose(rigged, 8)
+    bend = Rotation.from_euler("x", 0.85).as_matrix()
+    d["LeftShin"][:] = bend
+    # With no usable hinge plane on the right, a wider stance is unavailable.
+    d["RightShin"][:] = _swing(
+        t.rest["RightFoot"] - t.rest["RightShin"], t.rest["RightShin"] - t.rest["RightLeg"]
+    )
+    before = t._positions(root, d)
+    knee = before["LeftShin"][0]
+    skin_parts(
+        t,
+        patch(t, knee + PANEL[:, [2, 1, 0]], "RightLeg"),
+        patch(t, knee + TIP[:, [2, 1, 0]] @ bend * 0.5, "LeftShin"),
+    )
+    report = correct(t, root, d, {}, loop=loop)
+    assert report["keys_before"] == 8 and report["midpoints_before"] == 7
+    assert report["keys_after"] == report["midpoints_after"] == 0
+    assert report["stance_cm"] == 0
+    after = t._positions(root, d)
+    assert (after["LeftShin"][:, 0] > before["LeftShin"][:, 0]).all()
+    for k in ("LeftFoot", "RightShin", "RightFoot"):
+        np.testing.assert_allclose(after[k], before[k], atol=1e-10)
+    local = d["LeftLeg"].swapaxes(1, 2) @ d["LeftShin"]
+    np.testing.assert_allclose(local, np.tile(bend, (8, 1, 1)), atol=1e-12)
+
+
+def test_unresolved_knee_crossing_keeps_the_original_gait(rigged):
+    t, root, d = pose(rigged, 6)
+    bend = Rotation.from_euler("x", 0.85).as_matrix()
+    for side in ("Left", "Right"):
+        d[side + "Shin"][:] = bend
+    before = {k: v.copy() for k, v in d.items()}
+    knee = t.rest["LeftShin"]
+    skin_parts(
+        t,
+        patch(t, knee + PANEL[:, [2, 1, 0]] * 3, "RightLeg"),
+        patch(t, knee + TIP[:, [2, 1, 0]] @ bend * 5, "LeftShin"),
+    )
+    report = correct(t, root, d, {})
+    assert report["remaining"] == {"Llow-Rthigh": 11}
+    for k in d:
+        np.testing.assert_array_equal(d[k], before[k])
+
+
+@pytest.mark.parametrize("angle", [-0.85, 0.85])
+def test_knee_turn_follows_each_bend_plane_and_fades_around_a_hit(rigged, angle):
+    from kimodo_mlx.intersections import _knees
+
+    t, root, d = pose(rigged, 41)
+    for side in ("Left", "Right"):
+        d[side + "Shin"][:] = Rotation.from_euler("x", angle).as_matrix()
+    before = t._positions(root, d)
+    flags = np.zeros(41, np.uint16)
+    flags[20] = 1 << 7
+    changed = _knees(t, before, d, flags, False)
+    after = t._positions(root, d)
+    assert changed[20] and not changed[[0, -1]].any()
+    for side, sign in (("Left", 1), ("Right", -1)):
+        offset = (after[side + "Shin"] - before[side + "Shin"])[:, 0] * sign
+        assert 0 < offset[15] < offset[20] < 0.04
+        assert abs(np.diff(offset)).max() < 0.01
+        np.testing.assert_allclose(after[side + "Foot"], before[side + "Foot"], atol=1e-10)
+
+
 def test_combined_hem_and_boot_clearance_keeps_the_smaller_stance(rigged):
     t, root, d = pose(rigged, 7)
     for side in ("Left", "Right"):
@@ -254,3 +322,29 @@ def test_deep_lunge_does_not_raise_the_straighter_support_leg(rigged):
     assert np.max(root[:, 1] - points["RightLeg"][:, 1]) < 0.103
     for side in ("Left", "Right"):
         np.testing.assert_allclose(after[side + "Foot"], points[side + "Foot"], atol=2e-6)
+
+
+@pytest.mark.parametrize("loop", [False, True])
+def test_hem_pivot_preserves_hand_and_foot_paths(rigged, loop):
+    from kimodo_mlx.crossings import Surface
+
+    t, root, d = pose(rigged, 9)
+    bend = Rotation.from_euler("x", 0.65).as_matrix()
+    for side in ("Left", "Right"):
+        d[side + "Shin"][:] = bend
+    before = t._positions(root.copy(), d)
+    knee = t.rest["LeftShin"]
+    skin_parts(t, patch(t, knee + PANEL, "Hips"), patch(t, knee + 0.3 * TIP @ bend, "LeftShin"))
+    surface = Surface(t)
+    samples = surface.check(t, root, d, {})
+    assert samples.all()
+    after, params = _hem(t, root, d, {}, surface, samples, loop)
+    assert not after.any()
+    assert -8 <= params["hem_tilt_deg"] < 0
+    assert 0 < params["hem_root_shift_cm"] < 3
+    assert params["hem_swivel_deg"] == 0
+    posed = t._positions(root, d)
+    for k in ("LeftHand", "RightHand", "LeftFoot", "RightFoot", "Spine1"):
+        np.testing.assert_allclose(posed[k], before[k], atol=1e-8)
+    np.testing.assert_array_equal(surface.check(t, root, d, {}), after)
+    assert _hem(t, root, d, {}, None, after, loop)[1] == {}

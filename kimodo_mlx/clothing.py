@@ -1,4 +1,4 @@
-"""Opt-in fitting of a closed, rigid, palette-coloured hip panel on an export copy."""
+"""Opt-in fitting of rigid hems and boot cuffs on an export copy."""
 
 from copy import copy, deepcopy
 
@@ -8,6 +8,12 @@ from scipy.sparse.csgraph import connected_components
 
 from .crossings import _pierces
 from .cycles import _blend
+
+
+def _closed(tri):
+    directed = np.column_stack((tri.ravel(), np.roll(tri, 1, 1).ravel()))
+    edges, counts = np.unique(np.sort(directed, axis=1), axis=0, return_counts=True)
+    return (counts == 2).all() and len(np.unique(directed, axis=0)) == 2 * len(edges)
 
 
 def _panel(xyz, faces, hips, origin, length):
@@ -37,38 +43,93 @@ def _panel(xyz, faces, hips, origin, length):
         if len(cloth) > 256 or len(np.unique(weld[cap])) != 4 or cap[faces].all(1).sum() != 2:
             continue
         # The cavity needs a complete, sewn shell and a bevel around the cap.
-        directed = np.column_stack((cloth.ravel(), np.roll(cloth, 1, 1).ravel()))
-        sides, counts = np.unique(np.sort(directed, axis=1), axis=0, return_counts=True)
-        if not (counts == 2).all() or len(np.unique(directed, axis=0)) != 2 * len(sides):
+        if not _closed(cloth):
             continue
         ratio = np.abs((xyz[cap] - origin)[:, [0, 2]]) / half[[0, 2]]
         if (ratio < 0.65).any() or (ratio > 0.9).any() or np.ptp(ratio, axis=0).max() > 0.01:
             continue
         found.append((part, cap, half))
-    if len(found) != 1:
-        raise ValueError("Expected one rigid closed hip panel with a bevelled bottom")
+    if not found:
+        return None, None, None, group, weld
+    if len(found) > 1:
+        raise ValueError("Multiple possible rigid hems")
     return *found[0], group, weld
 
 
 def _reshape(xyz, part, cap, half, origin, length):
-    # Recess the underside above the thigh roots. Keep a rim between the two caps.
-    result = xyz.copy()
+    """Try a hollow underside first, then flare the hem only if the legs need room."""
     belt = part & (xyz[:, 1] >= origin[1])
     lip = part & ~belt & ~cap
-    roof = origin[1] + 0.30 * length
     top = part & (xyz[:, 1] > xyz[part, 1].max() - 1e-5 * length)
-    rise = max(0.0, roof + 0.016 * length - xyz[part, 1].max())
-    flare = 0.21 * length
-    if rise > 0.10 * length or flare > min(half[0], half[2]) * 0.3 or not lip.any():
-        raise ValueError("Required clothing deformation exceeds fit limits")
-    result[cap, 1] = roof
-    result[top, 1] += rise
-    for axis in (0, 2):
-        direction = np.sign(xyz[:, axis] - origin[axis])
-        result[cap, axis] -= direction[cap] * 0.007 * length
-        result[lip, axis] += direction[lip] * (flare if axis == 0 else flare / 3)
-    result[belt, 0] -= np.sign(xyz[belt, 0] - origin[0]) * 0.007 * length
-    return result, float(rise), float(flare)
+    if not lip.any():
+        raise ValueError("Missing bevel around the hem")
+    outer = lip & (xyz[:, 1] > xyz[lip, 1].max() - 1e-5 * length)
+    radius = np.abs(xyz[:, 0] - origin[0])
+    inner = radius[cap].max()
+    # Keep the outer edge clear of the arms without pinching the internal cavity.
+    taper = np.clip((radius - inner) / max(half[0] - inner, 1e-6 * length), 0.0, 1.0)
+    # Lateral and sagittal clearance and optional lip lift, in hip-to-ankle units.
+    for width, depth, lift, tapered, trail in (
+        (0, 0, 0, True, 0),
+        (0.13, 0, 0, True, 0),
+        (0.19, 0, 0, True, 0),
+        (0.21, 0.07, 0, True, 0),
+        (0.21, 0.07, 0, False, 0),
+        (0.27, 0.19, 0.15, True, 0),
+        (0.21, 0.14, 0.05, False, 0.12),
+    ):
+        roof = origin[1] + (0.31 if trail else 0.30) * length
+        rise = max(0.0, roof + (0.010 if lift else 0.016) * length - xyz[part, 1].max())
+        if (
+            rise > 0.10 * length
+            or width * length > 0.30 * half[0]
+            or (depth + trail / 2) * length > 0.30 * half[2]
+        ):
+            continue
+        if lift and xyz[lip, 1].max() + lift * length > origin[1] - 0.1 * length:
+            continue
+        new = xyz.copy()
+        new[cap, 1] = roof
+        new[top, 1] += rise
+        new[lip, 1] += lift * length
+        for axis, delta in ((0, width), (2, depth)):
+            direction = np.sign(xyz[:, axis] - origin[axis])
+            inset = (0.007 if axis == 0 else 0.005) if lift and not trail else -0.007
+            new[cap, axis] += direction[cap] * inset * length
+            new[top, axis] += direction[top] * max(0.0, inset) * length
+            new[lip, axis] += direction[lip] * delta * length
+            if axis == 0:
+                new[belt, 0] -= direction[belt] * (taper[belt] if tapered else 1.0) * 0.007 * length
+                if tapered:
+                    new[outer, 0] -= direction[outer] * min(width * 0.25, 0.05) * length
+        if trail:
+            # Leave room for the heel moving behind the body without widening the front.
+            rear = part & (xyz[:, 2] < origin[2])
+            new[rear, 2] -= np.where(lip[rear], trail, trail / 2) * length
+            new[outer, 0] -= np.sign(xyz[outer, 0] - origin[0]) * 0.075 * length
+        info = {
+            "lift_cm": float(100 * rise),
+            "flare_cm": float(100 * width * length),
+            "depth_cm": float(100 * depth * length),
+            "rear_depth_cm": float(100 * (depth + trail) * length),
+            "hem_lift_cm": float(100 * lift * length),
+        }
+        yield new, info
+        # A long front panel can catch on an accessory when the torso bends.
+        # Lift the front edge instead of pushing its outer rim towards the chest.
+        if lift and tapered and xyz[lip, 1].max() + (lift + 0.075) * length <= origin[1] - 0.1 * length:
+            front = xyz[:, 2] > origin[2]
+            raised = new.copy()
+            raised[front & (cap | top), 2] += 0.025 * length
+            raised[front & lip, 1] += 0.075 * length
+            raised[front & lip, 2] = xyz[front & lip, 2] + 0.035 * length
+            raised[front & outer, 2] = xyz[front & outer, 2]
+            yield (
+                raised,
+                dict(
+                    info, depth_cm=float(3.5 * length), front_lift_cm=float(100 * (lift + 0.075) * length)
+                ),
+            )
 
 
 def _contacts(panel, other):
@@ -91,8 +152,8 @@ def _contacts(panel, other):
     return b[_pierces(x, y, i, i + 1) | _pierces(y, x, i + 1, i)]
 
 
-def _poses(target, take, xyz, joints):
-    """Replay the rigid vertices at exported keys and glTF rotation midpoints, in hip space."""
+def _poses(target, take, xyz, joints, *, world_space=False):
+    """Replay keys and glTF rotation midpoints in hip space, or world space for floor checks."""
     c = target.character
     n = len(take.translation)
     world = {None: np.eye(4)}
@@ -112,7 +173,7 @@ def _poses(target, take, xyz, joints):
             local[n:, :3, 3] = (offset[1:] + offset[:-1]) * 0.5
         world[node] = world[parent] @ local
     hip = target.roles["Hips"]
-    inv = c.world[hip] @ np.linalg.inv(world[hip])
+    inv = np.eye(4) if world_space else c.world[hip] @ np.linalg.inv(world[hip])
     groups = []
     for i, node in enumerate(c.names):
         ids = np.flatnonzero(joints == i)
@@ -154,10 +215,107 @@ def _copy_mesh(target, new, normals):
 
 def fit(target, takes):
     """Return a separate export target or skip the entire fit when checks fail."""
+    remaining = [
+        getattr(t, "metrics", {}).get("intersections", {}).get("remaining") for t in takes.values()
+    ]
+    if remaining and all(
+        r is not None and not ({"Llow-torso", "Rlow-torso"} & r.keys()) for r in remaining
+    ):
+        return target, {"applied": False, "skipped": "No measured shin or shoe crossings with torso"}
     try:
         return _fit(target, takes)
     except (ValueError, KeyError, IndexError, TypeError, FloatingPointError, np.linalg.LinAlgError) as e:
         return target, {"applied": False, "skipped": str(e)}
+
+
+def _boots(target, takes, xyz, faces, joints, group, weld, length, uv, normals):
+    """Taper a separate pair of high cuffs, retaining the original soles and ankle anchors."""
+    c = target.character
+    roles = np.asarray(target.skin_roles)[joints]
+    boots = []
+    new = xyz.copy()
+    for side in ("Left", "Right"):
+        foot = side + "Foot"
+        ankle = target.rest[foot]
+        attached = joints == list(c.names).index(target.roles[foot])
+        high = attached & (xyz[:, 1] > ankle[1] + 0.20 * length)
+        ids = np.unique(group[high])
+        if len(ids) != 1:
+            raise ValueError("No matching closed hem or pair of high boots")
+        part = group == ids[0]
+        local = xyz[part] - ankle
+        lo, hi = local.min(0), local.max(0)
+        if not attached[part].all() or (lo >= 0).any() or (hi <= 0).any() or hi[1] > 0.65 * length:
+            raise ValueError("Ambiguous boot attachment")
+        inside = part[faces[:, 0]]
+        shell, other = faces[inside], faces[~inside]
+        if not 12 <= len(shell) <= 256 or not _closed(weld[shell]):
+            raise ValueError("Expected separate closed boots")
+        if uv is not None and np.ptp(uv[part], axis=0).max() != 0:
+            raise ValueError("Fitting would stretch a boot texture")
+        # Narrow the back of the cuff more than the toe box. Everything at and
+        # below the ankle is copied verbatim, including shared sole edges.
+        weight = np.clip(local[:, 1] / (0.32 * length), 0, 1)
+        delta = np.stack(
+            (
+                0.08 * weight * local[:, 0],
+                0.28 * np.maximum(local[:, 1], 0),
+                0.4 * weight * np.minimum(local[:, 2], 0),
+            ),
+            axis=1,
+        )
+        if np.linalg.norm(delta, axis=1).max() > 0.22 * length:
+            raise ValueError("Excessive boot displacement")
+        new[part] -= delta
+        boots.append((part, shell, other, side + "Shin"))
+
+    # Try a smaller taper first. Bent ankles and different builds need different clearance.
+    mild = (xyz + new) * 0.5
+    try:
+        before = _boot_clearance(target, takes, xyz, mild, joints, group, length, boots, roles)
+        new = mild
+    except ValueError:
+        before = _boot_clearance(target, takes, xyz, new, joints, group, length, boots, roles)
+    for part, shell, _, _ in boots:
+        normals = _normals(normals, part, shell, new[shell], weld)
+    return _copy_mesh(target, new, normals), {
+        "applied": True,
+        "part": "boots",
+        "vertices": int(np.any(new != xyz, axis=1).sum()),
+        "peak_shift_cm": float(100 * np.linalg.norm(new - xyz, axis=1).max()),
+        "before": before,
+        "after": 0,
+    }
+
+
+def _boot_clearance(target, takes, xyz, new, joints, group, length, boots, roles):
+    torso = np.isin(roles, ("Hips", "Spine1", "Spine2", "Chest"))
+    before = 0
+    for take in [None, *takes.values()]:
+        samples = (
+            [(xyz, new)]
+            if take is None
+            else zip(
+                _poses(target, take, xyz, joints, world_space=True),
+                _poses(target, take, new, joints, world_space=True),
+                strict=True,
+            )
+        )
+        for old, fitted in samples:
+            for part, shell, other, shin in boots:
+                if abs(old[part, 1].min() - fitted[part, 1].min()) > 1e-6 * length:
+                    raise ValueError("Boot fit changes ground clearance")
+                prev = other[_contacts(old[shell], old[other]), 0]
+                now = other[_contacts(fitted[shell], fitted[other]), 0]
+                if torso[now].any() or np.setdiff1d(group[now], group[prev]).size:
+                    raise ValueError("Boot still crosses torso or touches another component")
+                if shin not in roles[now]:
+                    raise ValueError("Boot would separate from shin")
+                if take is not None:
+                    before += int(torso[prev].any())
+    if not before:
+        raise ValueError("No boot and torso crossing to repair")
+    return before
 
 
 def _fit(target, takes):
@@ -205,14 +363,68 @@ def _fit(target, takes):
     part, cap, half, group, weld = _panel(
         xyz, faces, joints == list(c.names).index(target.roles["Hips"]), origin, length
     )
-    if "TEXCOORD_0" in attr:
-        uv = c._array(attr["TEXCOORD_0"], "VEC2")
-        if len(uv) != len(xyz) or np.ptp(uv[part], axis=0).max() != 0:
-            raise ValueError("Fitting would stretch a texture")
-    new, rise, flare = _reshape(xyz, part, cap, half, origin, length)
+    uv = c._array(attr["TEXCOORD_0"], "VEC2") if "TEXCOORD_0" in attr else None
+    if uv is not None and len(uv) != len(xyz):
+        raise ValueError("Invalid UV count")
+    source = c._array(attr["NORMAL"], "VEC3")
+    if source.shape != xyz.shape:
+        raise ValueError("Invalid source normals")
+    if part is None:
+        return _boots(target, takes, xyz, faces, joints, group, weld, length, uv, source)
+    if uv is not None and np.ptp(uv[part], axis=0).max() != 0:
+        raise ValueError("Fitting would stretch a texture")
     inside = part[faces[:, 0]]
     shell, other = faces[inside], faces[~inside]
-    panel = new[shell]
+    # Keep only candidates that survive every sample. Reuse the original contacts
+    # and skeletal transforms across the entire, bounded set of possible fits.
+    choices = []
+    reason = "Required clothing deformation exceeds fit limits"
+    for new, details in _reshape(xyz, part, cap, half, origin, length):
+        panel = new[shell]
+        try:
+            normals = _normals(source, part, shell, panel, weld)
+        except ValueError as exc:
+            reason = str(exc)
+            continue
+        choices.append((new, details, panel, normals))
+    if not choices:
+        raise ValueError(reason)
+    sides = [[s + "Shin", s + "Foot", s + "ToeBase"] for s in ("Left", "Right")]
+    leg = np.isin(roles, ["LeftLeg", "RightLeg", *sides[0], *sides[1]])
+    before = 0
+    for take in [None, *takes.values()]:
+        samples = [xyz] if take is None else _poses(target, take, xyz, joints)
+        for pos in samples:
+            outside = pos[other]
+            old = other[_contacts(xyz[shell], outside), 0]
+            if take is not None:
+                before += sum(np.isin(roles[old], side).any() for side in sides)
+            for i in reversed(range(len(choices))):
+                current = other[_contacts(choices[i][2], outside), 0]
+                if np.setdiff1d(group[current], group[old]).size:
+                    reason = "New contact with another mesh component"
+                elif leg[current].any():
+                    reason = "Incomplete leg clearance"
+                else:
+                    continue
+                choices.pop(i)
+            if not choices:
+                raise ValueError(reason)
+    if not before:
+        raise ValueError("No shin or foot crossing to repair")
+    new, details, _, normals = choices[0]
+    return _copy_mesh(target, new, normals), {
+        "applied": True,
+        "part": "hem",
+        "vertices": int(part.sum()),
+        **details,
+        "before": int(before),
+        "after": 0,
+    }
+
+
+def _normals(source, part, shell, panel, weld):
+    """Reject collapsed or crossing panels before computing area-weighted normals."""
     a, b = np.triu_indices(len(shell), 1)
     ids = weld[shell]
     if (
@@ -220,9 +432,7 @@ def _fit(target, takes):
         or _pierces(panel[b], panel[a], ids[b], ids[a]).any()
     ):
         raise ValueError("Folded panel would self-intersect")
-    normals = c._array(attr["NORMAL"], "VEC3").copy()
-    if normals.shape != xyz.shape:
-        raise ValueError("Invalid source normals")
+    normals = source.copy()
     normals[part] = 0
     cross = np.cross(panel[:, 1] - panel[:, 0], panel[:, 2] - panel[:, 0])
     if np.min(np.linalg.norm(cross, axis=1)) < 1e-9:
@@ -232,41 +442,4 @@ def _fit(target, takes):
     if (scale < 1e-9).any():
         raise ValueError("Invalid panel normals")
     normals[part] /= scale[:, None]
-    before = 0
-    for take in [None, *takes.values()]:
-        samples = [xyz] if take is None else _poses(target, take, xyz, joints)
-        for pos in samples:
-            outside = pos[other]
-            old = other[_contacts(xyz[shell], outside), 0]
-            current = other[_contacts(panel, outside), 0]
-            if np.setdiff1d(group[current], group[old]).size:
-                raise ValueError("New contact with another mesh component")
-            if np.isin(
-                roles[current],
-                [
-                    "LeftLeg",
-                    "RightLeg",
-                    "LeftShin",
-                    "RightShin",
-                    "LeftFoot",
-                    "RightFoot",
-                    "LeftToeBase",
-                    "RightToeBase",
-                ],
-            ).any():
-                raise ValueError("Incomplete leg clearance")
-            if take is not None:
-                before += sum(
-                    np.isin(roles[old], [s + "Shin", s + "Foot", s + "ToeBase"]).any()
-                    for s in ("Left", "Right")
-                )
-    if not before:
-        raise ValueError("No shin or foot crossing to repair")
-    return _copy_mesh(target, new, normals), {
-        "applied": True,
-        "vertices": int(part.sum()),
-        "lift_cm": 100 * rise,
-        "flare_cm": 100 * flare,
-        "before": int(before),
-        "after": 0,
-    }
+    return normals

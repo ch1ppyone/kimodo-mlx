@@ -188,6 +188,99 @@ def _stances(t, points, length, flags):
             yield -0.025 * length, rise, np.deg2rad(7) * active
 
 
+def _knees(t, points, deltas, flags, loop):
+    """Turn a bent knee away from its neighbour without changing the foot pose."""
+    lateral = _unit(points["LeftLeg"] - points["RightLeg"])
+    changed = np.zeros(len(flags), bool)
+    for i, side in enumerate(SIDES):
+        # A shin hitting the other thigh needs less space than two bulky boots.
+        hit = (flags & (1 << (8 + i))) != 0
+        degrees = np.where(flags & (1 << 7), 11.0, 8.0 * hit)
+        if not degrees.any():
+            continue
+        hip, knee, ankle = (points[side + k] for k in ("Leg", "Shin", "Foot"))
+        axis = _unit(ankle - hip)
+        # The signed lateral derivative selects the direction on this rig.
+        # Fade out near extension, where spinning has little leverage.
+        lever = np.sum(np.cross(axis, knee - hip) * lateral, axis=1) * (1 - 2 * i)
+        gain = np.clip(lever / (0.07 * _leg_length(t.rest, side)), -1, 1)
+        angle = gaussian_filter1d(maximum_filter1d(degrees, 9) * gain, 2.4, mode="nearest")
+        if loop:
+            angle[0] = angle[-1] = (angle[1] + angle[-2]) / 2
+        changed |= angle != 0
+        turn = Rotation.from_rotvec(axis * np.deg2rad(angle[:, None])).as_matrix()
+        for key in ("Leg", "Shin"):
+            deltas[side + key] = turn @ deltas[side + key]
+    return changed
+
+
+def _hem(t, root, deltas, anchors, surface, samples, loop):
+    """Tip a trapped hem about the spine base, anchoring hands and ankles."""
+    if not (samples & TORSO).any() or t.parent.get("Spine1") != "Hips":
+        return samples, {}
+    points = t._positions(root, deltas, anchors)
+    pivot = points["Spine1"]
+    axis = _unit(points["LeftLeg"] - points["RightLeg"])
+    hit = (_flags(samples) & TORSO) != 0
+    mode = "wrap" if loop else "nearest"
+    ease = gaussian_filter1d(maximum_filter1d(hit.astype(float), 15, mode=mode), 3, mode=mode)
+    if loop:
+        ease[0] = ease[-1] = (ease[1] + ease[-2]) / 2
+    length = min(_leg_length(t.rest, side) for side in SIDES)
+
+    def candidate(tilt, swivel):
+        turn = Rotation.from_rotvec(axis * np.deg2rad(-tilt * ease[:, None])).as_matrix()
+        origin = pivot + (turn @ (root - pivot)[..., None])[..., 0]
+        if np.linalg.norm(origin - root, axis=1).max() > 0.035 * length:
+            return None
+        trial = deltas.copy()
+        trial["Hips"] = turn @ deltas["Hips"]
+        for sign, side in zip((1, -1), SIDES, strict=True):
+            leg, shin, foot = (side + key for key in ("Leg", "Shin", "Foot"))
+            h, k, f = points[leg], points[shin], points[foot]
+            moved = pivot + (turn @ (h - pivot)[..., None])[..., 0]
+            roll = Rotation.from_rotvec(
+                _unit(f - moved) * np.deg2rad(sign * swivel * ease[:, None])
+            ).as_matrix()
+            trial[leg], trial[shin] = deltas[leg].copy(), deltas[shin].copy()
+            for i in np.flatnonzero(ease > 0):
+                result = _solve(h[i], k[i], f[i], h[i] - moved[i])
+                if result is None:
+                    return None
+                for key, correction in zip((leg, shin), result, strict=True):
+                    trial[key][i] = roll[i] @ correction @ deltas[key][i]
+        # A reach clamp or an unusual hierarchy must not drag an extremity.
+        posed = t._positions(origin, trial, anchors)
+        for side in SIDES:
+            for key in (side + "Hand", side + "Foot"):
+                if np.linalg.norm(posed[key] - points[key], axis=1).max() > 1e-6 * length:
+                    return None
+        return origin, trial
+
+    best, choice = samples, None
+    for tilt, swivel in ((8, 0), (7.5, 10)):
+        pose = candidate(tilt, swivel)
+        if pose is None:
+            continue
+        hits = surface.check(t, *pose, anchors)
+        if not (hits & ~samples).any() and _count(hits & TORSO) <= 0.8 * _count(best & TORSO):
+            best, choice = hits, (*pose, tilt, swivel)
+            if not (best & TORSO).any():
+                break
+    if choice is None:
+        return samples, {}
+    origin, trial, tilt, swivel = choice
+    shift = origin - root
+    root[:] = origin
+    deltas.update(trial)
+    return best, {
+        "hem_tilt_deg": -float(tilt * ease.max()),
+        "hem_swivel_deg": float(swivel * ease.max()),
+        "hem_root_shift_cm": float(100 * np.linalg.norm(shift, axis=1).max()),
+        "hem_height_delta_cm": float(100 * shift[np.argmax(abs(shift[:, 1])), 1]),
+    }
+
+
 def _correct(t, root, deltas, anchors, surface, loop):
     first = best = surface.check(t, root, deltas, anchors)
     flags = _flags(first)
@@ -234,6 +327,7 @@ def _correct(t, root, deltas, anchors, surface, loop):
                 width, lift, drop = float(step), max(0.0, float(rise.max())), max(0.0, float(-rise.min()))
                 if not (best & (OPPOSITE_LEG | TORSO)).any():
                     break
+    best, hem = _hem(t, root, deltas, anchors, surface, best, loop)
     candidate = deltas.copy()
     samples = best
     # A wrist turn must leave the usual arm budget for persistent head crossings.
@@ -255,8 +349,25 @@ def _correct(t, root, deltas, anchors, surface, loop):
         if _count(samples) < _count(best) and _count(samples & BODY) <= _count(best & BODY):
             deltas.update(candidate)
             best = samples
+    if (best & OPPOSITE_LEG).any():
+        candidate = deltas.copy()
+        points = t._positions(root, deltas, anchors)
+        changed = _knees(t, points, candidate, _flags(best), loop)
+        trial = surface.check(t, root, candidate, anchors, best, changed)
+        # Don't trade a small reduction in crossings for a different gait.
+        if _count(trial & OPPOSITE_LEG) <= 0.8 * _count(best & OPPOSITE_LEG):
+            for _ in range(2):
+                sleeve = trial & ~best & (BODY | ARM_LEG)
+                if loop or not sleeve.any():
+                    break
+                changed = _arms(t, t._positions(root, candidate, anchors), candidate, _flags(sleeve))
+                trial = surface.check(t, root, candidate, anchors, trial, changed)
+            if not (trial & ~best & (ARMS | ARM_LEG | TORSO)).any():
+                deltas.update(candidate)
+                best = trial
     n = len(root)
     return {
+        **hem,
         "pairs": len(surface.pairs),
         "keys_before": _count(first[:n]),
         "keys_after": _count(best[:n]),

@@ -8,5 +8,6 @@ include unity/Editor/KimodoGeneric.cs
 include unity/Editor/KimodoCalibrate.cs
 include unity/Runtime/KimodoContacts.cs
 include unity/Runtime/KimodoGround.cs
+include unity/Runtime/KimodoSteps.cs
 include unity/Runtime/KimodoSurface.cs
 include tests/unity/KimodoGroundTest.cs

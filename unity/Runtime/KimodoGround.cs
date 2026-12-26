@@ -19,6 +19,38 @@ sealed class KimodoGround
         return count != 0;
     }
 
+    // A regular flight has neighbouring horizontal treads sharing an edge.
+    public bool Flight(RaycastHit hit, out KimodoSteps.Flight flight)
+    {
+        flight = default;
+        if (!(hit.collider is BoxCollider box) || hit.normal.y < .9999f) return false;
+        var origin = box.bounds.center;
+        origin.y = box.bounds.max.y;
+        for (int i = 0; i < count; ++i)
+        {
+            if (!(hits[i] is BoxCollider next) || next == box ||
+                Mathf.Abs(next.transform.up.y) < .9999f) continue;
+            var bounds = next.bounds;
+            float dy = bounds.max.y - origin.y;
+            if (Mathf.Abs(dy) < .002f) continue;
+            var delta = Vector3.ProjectOnPlane(bounds.center - origin, Vector3.up);
+            var axis = delta.normalized;
+            float run = delta.magnitude;
+            if (run < .04f || Mathf.Abs(dy) > run) continue;
+            bool Fits(BoxCollider b)
+            {
+                var t = b.transform;
+                var size = Vector3.Scale(b.size, t.lossyScale);
+                return Mathf.Abs(Vector3.Dot(t.forward, axis)) > .9999f && Mathf.Abs(Mathf.Abs(size.z) - run) < .001f ||
+                       Mathf.Abs(Vector3.Dot(t.right, axis)) > .9999f && Mathf.Abs(Mathf.Abs(size.x) - run) < .001f;
+            }
+            if (!Fits(box) || !Fits(next)) continue;
+            flight = new KimodoSteps.Flight(origin, axis * Mathf.Sign(dy), run, Mathf.Abs(dy));
+            return true;
+        }
+        return false;
+    }
+
     public float Clearance(List<Vector3> world, int[] triangles)
     {
         if (world.Count > projected.Length)

@@ -60,6 +60,7 @@ def check_dist(folder):
             "unity/Editor/KimodoCalibrate.cs",
             "unity/Runtime/KimodoContacts.cs",
             "unity/Runtime/KimodoGround.cs",
+            "unity/Runtime/KimodoSteps.cs",
             "unity/Runtime/KimodoSurface.cs",
             "examples/game-actions.json",
             "examples/action-editor.html",

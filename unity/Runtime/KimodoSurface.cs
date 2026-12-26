@@ -35,6 +35,8 @@ sealed class KimodoSurface
     readonly int[] triangles, weld;
     List<Vector3> points;
 
+    public readonly int[] soles;
+
     public KimodoSurface(Animator actor, SkinnedMeshRenderer skin)
     {
         var mesh = skin.sharedMesh;
@@ -52,6 +54,17 @@ sealed class KimodoSurface
         var role = Roles(actor, skin.bones);
         var weights = mesh.boneWeights;
         if (weights.Length != rest.Length) throw new ArgumentException("Missing skin weights.");
+        soles = new int[weights.Length];
+        for (int i = 0; i < soles.Length; ++i)
+        {
+            var w = weights[i];
+            var part = role[w.boneIndex0];
+            if (part != Part.LLow && part != Part.RLow) continue;
+            if ((w.weight1 > 0 && role[w.boneIndex1] != part) ||
+                (w.weight2 > 0 && role[w.boneIndex2] != part) ||
+                (w.weight3 > 0 && role[w.boneIndex3] != part)) continue;
+            soles[i] = part == Part.LLow ? 1 : 2;
+        }
         var ids = new List<int>();
         var parts = new int[triangles.Length / 3];
         var centers = new Vector3[parts.Length];

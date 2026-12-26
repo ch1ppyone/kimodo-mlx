@@ -89,7 +89,11 @@ public sealed class KimodoContacts : MonoBehaviour
             Adapt();
             Resolve();
         }
-        if (groundLayers.value == 0 || !Terrain()) LiftSoles();
+        if (groundLayers.value == 0 || !Terrain())
+        {
+            steps?.Reset();
+            LiftSoles();
+        }
     }
 
     void ProtectBlendAndIK()
@@ -360,6 +364,26 @@ public sealed class KimodoContacts : MonoBehaviour
         }
     }
 
+    KimodoSteps steps;
+    float phase;
+    int state;
+
+    // Manual Animator.Update calls can advance several samples in one editor frame.
+    float SampleInterval()
+    {
+        float dt = Time.deltaTime;
+        if (actor.runtimeAnimatorController)
+        {
+            var current = actor.GetCurrentAnimatorStateInfo(0);
+            float seconds = (current.normalizedTime - phase) * current.length;
+            if (state == current.fullPathHash && seconds > 0 && seconds < .1f) dt = seconds;
+            state = current.fullPathHash;
+            phase = current.normalizedTime;
+        }
+        float frames = dt * 60;
+        return frames > .99f && frames < 1.01f || frames <= 0 ? 1f : Mathf.Clamp(frames, .25f, 3f);
+    }
+
     bool Terrain()
     {
         // Turn the full pose with a slope so the contact pass stays valid.
@@ -374,8 +398,29 @@ public sealed class KimodoContacts : MonoBehaviour
             return Physics.Raycast(p, Vector3.down, out hit, radius * 2, groundLayers, QueryTriggerInteraction.Ignore);
         }
         var upright = hips.rotation;
+        bool onSteps = false;
         if (Sample(joints[8].position, out var left) && Sample(joints[11].position, out var right))
         {
+            if (skins.Length == 1 && skins[0] && skins[0].enabled && skins[0].gameObject.activeInHierarchy &&
+                skins[0].sharedMesh && skins[0].sharedMesh.isReadable &&
+                (ground.Flight(left, out var flight) || ground.Flight(right, out flight)))
+            {
+                if (surfaces == null) PrepareTransfer();
+                if (surfaces[0] != null)
+                {
+                    var skin = skins[0];
+                    int hem = skin.sharedMesh.GetBlendShapeIndex("KimodoHem");
+                    float original = hem >= 0 ? skin.GetBlendShapeWeight(hem) : 0;
+                    // The flat-ground hem curve does not anticipate a raised shin.
+                    if (hem >= 0) skin.SetBlendShapeWeight(hem, 100);
+                    skin.BakeMesh(mesh, false);
+                    mesh.GetVertices(points);
+                    faces[0] ??= mesh.triangles;
+                    steps ??= new KimodoSteps(surfaces[0].soles, faces[0], joints, hips);
+                    onSteps = steps.Place(flight, points, surfaces[0], skin, mesh, SampleInterval());
+                    if (!onSteps && hem >= 0) skin.SetBlendShapeWeight(hem, original);
+                }
+            }
             var normal = (left.normal + right.normal).normalized;
             if (normal.y > .7f && normal.y < .9999f)
             {
@@ -404,6 +449,7 @@ public sealed class KimodoContacts : MonoBehaviour
         // Margin in metres for float error at tread edges.
         var delta = .00008f - low;
         hips.position += Vector3.up * delta;
+        steps?.Commit(onSteps);
         supportY = transform.position.y + delta;
         return true;
     }

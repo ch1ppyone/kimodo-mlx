@@ -152,6 +152,23 @@ The previous flat-floor component had 6,893 crossing poses on those same 40 leve
 
 These 57,360 fixed-step samples use root motion with state Foot IK off. Timings are medians of scenario means in headless Editor, including dispatch and excluding verification. Each character had one skinned mesh. The tests reuse motions and do not establish continuous clearance or cover arbitrary outfits. In a separate Unity update-loop check, three transfers ran for 180 frames each with Foot IK and scripted IK enabled. A 0.30 s run-to-walk fade produced 17 transition frames per character. We measured zero crossing or below-surface frames across an ascent, a descent and an uphill ramp.
 
+### Per-foot stair placement
+
+We replayed the same 100 stair scenarios at 60 Hz with the [regular stair setup](../../docs/USAGE.md#humanoid-contacts-in-unity). Five source characters × five receivers × two gaits × two directions gave 23,900 poses, including 23,800 consecutive frame pairs. A short lookahead estimates the next tread under each ankle. The component tries knee and ankle poses, checks the deformed triangles and can switch the supporting leg. The final pass checks clearance against the actual colliders.
+
+| Measurement | Previous whole-pose pass | Per-foot pass |
+| --- | ---: | ---: |
+| Crossing poses / below-surface poses | 0 / 0 | 0 / 0 |
+| Nearest measured shoe vertex over 30 mm above its tread | 542 | 0 |
+| Maximum nearest-vertex gap | 96.51 mm | 4.52 mm |
+| Absolute vertical hip displacement over 80 mm in one frame | 493 | 0 |
+| Peak absolute vertical hip displacement | 143.32 mm | 33.46 mm |
+| 99th percentile of absolute change in vertical displacement | 99.35 mm | 6.83 mm |
+
+With shoe triangle edges included, the distance to the closest support stayed between 0.0778 and 0.0824 mm around a 0.08 mm clearance margin. The median of scenario mean CPU times went from 1.80 to 3.08 ms. This measures the contact pass in headless Editor. Horizontal motion remains a limitation. For shoe vertices within 3 mm of a tread in two successive samples, mean horizontal travel per qualifying interval had a median of 6.01 mm and a peak of 200.36 mm. This includes changes of tread and does not isolate a planted phase.
+
+Another 20 scenarios used rotated flights with 8 × 28 cm steps at 30 Hz and 12 × 36 cm steps at 90 Hz. All 4,780 sampled poses cleared the surface and the 16 region-pair checks. Three separate 180-frame transfers with Foot IK and scripted IK in Unity’s update loop included two ascents, one descent and 51 frames transitioning from run to walk. No crossing or penetration was measured. Results cover these clips, five single-skin characters and regular stairs.
+
 ### Contact, posture and strike checks
 
 ![Drift before and after transfer corrections, and keys with sampled crossings](transfer.svg)

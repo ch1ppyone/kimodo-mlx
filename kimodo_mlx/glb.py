@@ -238,14 +238,15 @@ class Character:
             a["type"] != kind
             or "sparse" in a
             or "bufferView" not in a
-            or a["componentType"] not in (5121, 5123, 5126)
+            or a["componentType"] not in ((5121, 5123, 5125) if kind == "SCALAR" else (5121, 5123, 5126))
+            or (kind == "SCALAR" and a.get("normalized"))
         ):
             raise ValueError("Foot Lock needs uncompressed dense skin attributes")
         view = doc["bufferViews"][_index(a["bufferView"], doc["bufferViews"])]
         if "EXT_meshopt_compression" in view.get("extensions", {}) or view["buffer"] != 0:
             raise ValueError("Foot Lock needs a plain embedded buffer")
-        dtype = np.dtype({5121: "u1", 5123: "<u2", 5126: "<f4"}[a["componentType"]])
-        width = {"VEC3": 3, "VEC4": 4, "MAT4": 16}[kind]
+        dtype = np.dtype({5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]])
+        width = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "MAT4": 16}[kind]
         count = a["count"]
         stride = view.get("byteStride", width * dtype.itemsize)
         offset = a.get("byteOffset", 0)
@@ -269,7 +270,7 @@ class Character:
             raise ValueError("Non-finite skin data")
         return arr
 
-    def skin(self):
+    def skin(self, *, triangles=False):
         """Yield positions and four weights per vertex for skinned primitives."""
         slots = {i: j for j, i in enumerate(self.names)}
         for node in self.doc["nodes"]:
@@ -302,4 +303,13 @@ class Character:
                     or not np.allclose(ws.sum(axis=1), 1, atol=0.01)
                 ):
                     raise ValueError("Invalid joint indices or weights")
-                yield xyz, palette[js], ws / ws.sum(axis=1, keepdims=True), matrices
+                values = xyz, palette[js], ws / ws.sum(axis=1, keepdims=True), matrices
+                if not triangles:
+                    yield values
+                elif prim.get("mode", 4) == 4:
+                    indices = (
+                        self._array(prim["indices"], "SCALAR") if "indices" in prim else np.arange(len(xyz))
+                    )
+                    if indices.size % 3 or indices.max() >= len(xyz):
+                        raise ValueError("Invalid skin triangle indices")
+                    yield *values, indices.reshape(-1, 3)

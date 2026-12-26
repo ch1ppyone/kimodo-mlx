@@ -1,12 +1,27 @@
 # Character transfer tests
 
-## 777 exports on 72 skinned files
+## Adaptive sleeve clearance on two jumps
+
+We compared the previous stabilizer with the new [skin profiles](../../docs/USAGE.md#target-foot-lock) on the same saved motions. Each jump used 120 frames at 30 fps. There were 72 inputs with 14 joint hierarchies, including variations of the same characters. One had no triangles assigned to the forearm and hand regions. Each row covers 71 files × two arms × 120 frames. The ArdyRep jump was evaluated after the correction was tuned.
+
+| Jump | Arm and frame pairs with a crossing before | After | Files with a crossing after |
+| --- | ---: | ---: | ---: |
+| SOMA RP | 9,782 / 17,040 | 0 / 17,040 | 0 / 71 |
+| SOMA RP ArdyRep | 7,208 / 17,040 | 19 / 17,040 | 5 / 71 |
+
+We reopened the GLBs, applied skin weights at every key and tested edges against triangles in both directions. A face belongs to a region when its mean combined weight for that region exceeds 50%. We compared each forearm and hand with the hips, spine and chest, skipping faces that shared a welded vertex. This check misses contacts between keys, tangencies, shape changes and other body parts. It counts crossings, without scoring the visual quality of a gesture.
+
+On four development characters, the walk, jump and dance went from 2,352 flagged observations to zero out of 2,880. The additional wrist displacement averaged 6.75 cm and peaked at 29.18 cm. On a separate broad character and its Rigify variant, the first jump cleared on both rigs, while 64 of 480 dance observations and three of 480 walk observations still had crossings. Review wide characters and intentional hand contacts in the viewer.
+
+In the 216 SOMA RP walk, jump and dance exports, all three foot metrics below were unchanged from the previous stabilizer on those same inputs. Median transfer and write time was 91.8 ms on an M4 Max. The glTF validator found no new errors or warnings. The four development GLBs also reopened in Blender 5.3 with 12 actions. Private meshes and generated clips are excluded.
+
+## Earlier study with 777 exports on 72 skinned files
 
 ![Sole slip, mean gap, sampled arm collisions and bake time](rigs.svg)
 
 The matched study replayed 20 saved 120-frame clips from both checkpoints on 33 inputs. We used 14 source files, 14 Rigify versions and five VRM 0.x avatars. Both passes enabled foot locking, stabilization and smoothing at 0.7. Each export contributes one value. Timing covers transfer and GLB writing on an M4 Max, excluding model inference and independent checks. [Aggregate data by motion](rigs.json) · [Input coverage](../../docs/USAGE.md#other-skeletal-conventions)
 
-| Measurement on 660 matched exports | Earlier pass | Current pass |
+| Measurement on 660 matched exports | Earlier pass | Updated foot solver |
 | --- | ---: | ---: |
 | Mean drift of supporting sole vertices | 4.48 cm/s | 1.67 cm/s |
 | Mean gap under the supporting foot | 1.42 cm | 0.022 cm |

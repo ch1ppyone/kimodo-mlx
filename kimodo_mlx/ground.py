@@ -11,13 +11,7 @@ class Skin:
 
     def __init__(self, target):
         c = target.character
-        owners = {v: k for k, v in target.roles.items()}
-        owners.update(getattr(target, "followers", {}))
-        labels = []
-        for i in c.names:
-            while i is not None and i not in owners:
-                i = c.parent.get(i)
-            labels.append(owners.get(i, ""))
+        labels = target.skin_roles
         lower = np.array([k.endswith(("Shin", "Foot", "ToeBase")) for k in labels])
         # Only vertices whose every influence translates with the pelvis are
         # guaranteed to rise by the same amount when we extend the legs.

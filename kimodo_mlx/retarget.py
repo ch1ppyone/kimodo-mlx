@@ -181,6 +181,18 @@ class Retarget:
         return positions
 
     @cached_property
+    def skin_roles(self):
+        """Map skin palette slots, including helpers, to their driven body ancestor."""
+        c = self.character
+        owners = {i: k for k, i in self.roles.items()} | getattr(self, "followers", {})
+        labels = []
+        for i in c.names:
+            while i is not None and i not in owners:
+                i = c.parent.get(i)
+            labels.append(owners.get(i, ""))
+        return np.asarray(labels)
+
+    @cached_property
     def _skin(self):
         return ground.Skin(self)
 

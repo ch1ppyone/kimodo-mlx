@@ -4,6 +4,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial.transform import Rotation
 
+from . import clearance
 from .footwork import _swing
 
 
@@ -77,13 +78,7 @@ def _skin_samples(target):
     c = getattr(target, "character", None)
     if not callable(getattr(c, "skin", None)):
         return None
-    owners = {i: k for k, i in target.roles.items()} | getattr(target, "followers", {})
-    labels = []
-    for i in c.names:
-        while i is not None and i not in owners:
-            i = c.parent.get(i)
-        labels.append(owners.get(i, ""))
-    roles = np.asarray(labels)
+    roles = target.skin_roles
     rest = target.rest
     width = np.linalg.norm(rest["LeftArm"] - rest["RightArm"])
     if width < 1e-6:
@@ -294,4 +289,5 @@ def stabilize(target, root, deltas):
     stats = {"arm_hits_before": before, "arm_hits_after": after, "elbow_fixes": elbows, "knee_fixes": knees}
     if shape:
         stats.update(skin_hits_before=skin_before, skin_hits_after=skin_after)
+        stats.update(clearance.adjust(target, root, deltas, torso, shape[-1]))
     return stats

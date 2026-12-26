@@ -63,6 +63,7 @@ def check_dist(folder):
             "tests/test_topology.py",
             "tests/test_ground.py",
             "tests/test_limbs.py",
+            "tests/test_clearance.py",
             "tests/test_cycles.py",
             "benchmarks/study.py",
             "benchmarks/analyze_study.py",

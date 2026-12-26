@@ -12,7 +12,9 @@ public static class KimodoHumanoid
         Configure(AssetDatabase.GetAssetPath(Selection.activeObject));
     }
 
-    public static void Configure(string path)
+    public static void Configure(string path) => Configure(path, false);
+
+    internal static void Configure(string path, bool contacts)
     {
         var importer = AssetImporter.GetAtPath(path) as ModelImporter;
         if (importer == null || !path.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase))
@@ -47,8 +49,63 @@ public static class KimodoHumanoid
             humanName = n,
             limit = new HumanLimit { useDefaultValues = true }
         }).ToArray();
+        if (contacts) ContactPose(model, importer, ref description);
         importer.humanDescription = description;
         importer.SaveAndReimport();
+    }
+
+    static void ContactPose(GameObject model, ModelImporter importer, ref HumanDescription description)
+    {
+        importer.importBlendShapes = true;
+        importer.resampleCurves = true;
+        importer.animationCompression = ModelImporterAnimationCompression.Off;
+        var clips = importer.clipAnimations;
+        if (clips.Length == 0) clips = importer.defaultClipAnimations;
+        foreach (var clip in clips)
+        {
+            clip.lockRootHeightY = true;
+            clip.keepOriginalPositionY = true;
+        }
+        importer.clipAnimations = clips;
+
+        // Different actions start in different poses. Share a reference from the skin.
+        var bind = new System.Collections.Generic.Dictionary<Transform, Matrix4x4>();
+        foreach (var renderer in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+        {
+            if (!renderer.sharedMesh) continue;
+            var skin = renderer.bones;
+            var matrices = renderer.sharedMesh.bindposes;
+            for (int i = 0; i < skin.Length; ++i)
+                if (skin[i]) bind[skin[i]] = renderer.transform.localToWorldMatrix * matrices[i].inverse;
+        }
+        var transforms = model.GetComponentsInChildren<Transform>(true);
+        var names = transforms.ToLookup(t => t.name);
+        Transform Joint(string name) => names[name].Single();
+        Vector3 Position(string name) => bind[Joint(name)].GetColumn(3);
+        var axis = Position("LeftUpperArm") - Position("RightUpperArm");
+        description.upperArmTwist = description.lowerArmTwist = 0;
+        description.upperLegTwist = description.lowerLegTwist = .25f;
+        description.armStretch = description.legStretch = 0;
+        description.hasTranslationDoF = true;
+        for (int i = 0; i < transforms.Length; ++i)
+        {
+            var t = transforms[i];
+            if (!t.parent || !bind.TryGetValue(t, out var matrix)) continue;
+            var parent = bind.TryGetValue(t.parent, out var b) ? b.inverse : t.parent.worldToLocalMatrix;
+            var local = parent * matrix;
+            var bone = description.skeleton[i];
+            bone.position = local.GetColumn(3);
+            bone.rotation = local.rotation;
+            if (t.name == "LeftUpperArm" || t.name == "RightUpperArm")
+            {
+                // Some characters are bound with arms down. Build a common T pose.
+                bool left = t.name == "LeftUpperArm";
+                var direction = Position(left ? "LeftLowerArm" : "RightLowerArm") - Position(t.name);
+                var align = Quaternion.FromToRotation(direction, left ? axis : -axis);
+                bone.rotation = parent.rotation * align * matrix.rotation;
+            }
+            description.skeleton[i] = bone;
+        }
     }
 }
 

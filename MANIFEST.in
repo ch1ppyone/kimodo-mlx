@@ -5,3 +5,5 @@ include examples/game-actions.json examples/action-editor.html
 include scripts/sole_probe.py
 include unity/Editor/KimodoHumanoid.cs
 include unity/Editor/KimodoGeneric.cs
+include unity/Editor/KimodoCalibrate.cs
+include unity/Runtime/KimodoContacts.cs

@@ -116,6 +116,28 @@ We also sampled the imported clips inside Unity 6000.7.1f1 with `AnimationClip.S
 
 In the Generic pilot, cubic interpolation still produced a 0.64 mm dip on the robe run at 120 Hz. The [Generic import setup](../../docs/USAGE.md) applies linear position and rotation tangents and disables compression. Its minimum measured clearance was 0.0197 mm across the 11 clips. Humanoid converts the motion to muscles and remains experimental. The robe run had shin–torso crossings. These sampled checks cover the tested meshes and clips only. Other Avatars, transitions, game IK and times between samples need separate validation.
 
+### Humanoid contacts and Play Mode
+
+We repeated the robe run in Unity 6000.7.1f1. The original Humanoid import reproduced 11 poses with shin–torso crossings, 38 below the floor and a 0.809 mm peak dip. The [calibrated clip and component](../../docs/USAGE.md#humanoid-contacts-in-unity) reduced both counts to zero on the same 953 poses. These results require the generated Humanoid clip and the runtime component together.
+
+| Ten clips on five characters, sampled at 240 Hz | Previous Humanoid import | Calibrated playback |
+| --- | ---: | ---: |
+| Poses with crossings in 16 region pairs | 368 / 9,530 | 0 / 9,530 |
+| Poses below the bind floor | 1,309 / 9,530 | 0 / 9,530 |
+| Maximum penetration | 5.159 mm | 0 mm |
+
+The old importer used the first pose of each action as the Avatar reference. The contact importer recovers a shared reference from the bind matrices. It compares a temporary Generic import against the Humanoid clip and records the axial rotation difference for eight limb segments. The runtime component restores that roll, makes small adjustments during transitions and narrow IK stances, then measures the skinned mesh and raises the hips if necessary. The source character is also the destination in every case below.
+
+| Play Mode, 120 Hz | Scenarios | Poses | In transition | Crossing poses | Below floor |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Foot IK off, 0.30 s fades | 40 | 13,400 | 700 | 0 | 0 |
+| Foot IK on, 0.30 s fades | 40 | 13,400 | 700 | 0 | 0 |
+| Additional 0.20 s and 0.40 s fades, Foot IK off | 40 | 3,880 | 1,420 | 0 | 0 |
+
+Each set pairs a plain run with a scripted `OnAnimatorIK` pass. The latter moved stance targets laterally by up to 8 mm before weighting and used a horizontal ground plane. We checked callbacks, applied goals, ankle motion and actual transition state. The first two sets include walks, runs and both directions of `CrossFadeInFixedTime` after 1.10 s. Extra fades began at 0.60 and 2.35 s. We advanced the Animator in fixed steps, invoked LateUpdate and tested the resulting world-space meshes. The 30,680 samples include repeated segments and 490,880 region-pair checks. The median of 80 per-scenario mean contact pass times in the first two sets was 0.077 ms on the test Mac in headless Editor, including message dispatch and excluding the independent triangle checker.
+
+A separate fresh import ran 180 frames through Unity's own update loop at a simulated 60 Hz. The robe character went from run to walk with both IK paths enabled, 17 transition frames and zero measured dips. This last check measured floor clearance only. These tests cover level ground and the specified motions. They do not establish collision-free playback for arbitrary avatars, transition phases, terrain or game logic.
+
 ### Contact, posture and strike checks
 
 ![Drift before and after transfer corrections, and keys with sampled crossings](transfer.svg)

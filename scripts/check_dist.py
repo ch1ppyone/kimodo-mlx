@@ -56,6 +56,8 @@ def check_dist(folder):
             "tests/test_vrm.py",
             "unity/Editor/KimodoHumanoid.cs",
             "unity/Editor/KimodoGeneric.cs",
+            "unity/Editor/KimodoCalibrate.cs",
+            "unity/Runtime/KimodoContacts.cs",
             "examples/game-actions.json",
             "examples/action-editor.html",
             "tests/test_action_editor.py",

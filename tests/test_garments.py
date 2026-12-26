@@ -81,6 +81,24 @@ def test_opposite_sides_follow_the_near_thigh_and_keep_pelvis_dominant(rigged):
     np.testing.assert_array_equal(new[16:], ws[16:])
 
 
+def test_high_knee_fit_transfers_spine_weight_only_at_front(rigged):
+    t, _ = skirt(rigged)
+    xyz, js, ws, _, faces = next(t.character.skin(triangles=True))
+    falloff = np.zeros(len(js))
+    falloff[:16] = 0.5
+    edit = _follow(t, xyz, js, ws, falloff, faces, front=True)
+    weights = edit["WEIGHTS_0"]
+    labels = t.skin_roles[edit["JOINTS_0"]]
+    np.testing.assert_allclose(weights.sum(1), 1)
+    assert weights.min() >= 0 and (weights[:16, 0] > 0.5).all()
+    for i, side in ((2, "LeftLeg"), (6, "RightLeg")):
+        assert weights[i, labels[i] == side].sum() > 0.45
+        assert weights[i, 1] < ws[i, 1]
+    # Back panel and waist retain the original binding.
+    np.testing.assert_array_equal(weights[9:], ws[9:])
+    np.testing.assert_array_equal(edit["JOINTS_0"][9:], js[9:])
+
+
 def test_refuse_excessive_stretch(rigged):
     t, _ = skirt(rigged)
     xyz, _, _, _, faces = next(t.character.skin(triangles=True))

@@ -5,9 +5,13 @@ import numpy as np
 from .crossings import _regions
 
 
-def _follow(t, x, js, ws, falloff, faces):
-    """Transfer a little pelvic influence to the nearer thigh, tapering to zero at the centre."""
+def _follow(t, x, js, ws, falloff, faces, *, front=False):
+    """Let the nearer thigh guide the hem, keeping the pelvis dominant."""
     joints, weights = js.copy(), ws.copy()
+    if front:
+        # A high knee carries the front panel from halfway down the coat.
+        # Leave the back free and taper at the sides to clear swinging hands.
+        falloff = np.minimum(2 * falloff, 1) * np.clip((x[:, 2] + 0.08) / 0.24, 0, 1)
     for sign, side in ((1, "Left"), (-1, "Right")):
         thigh = list(t.character.names).index(t.roles[side + "Leg"])
         rows = np.flatnonzero((falloff > 0) & (sign * x[:, 0] > 0))
@@ -16,8 +20,16 @@ def _follow(t, x, js, ws, falloff, faces):
             raise ValueError("Unclear waist weights")
         match = js[rows] == thigh
         slot = np.where(match.any(1), match.argmax(1), ws[rows].argmin(1))
-        gain = 0.46 * falloff[rows] * np.clip(abs(x[rows, 0]) / 0.125, 0, 1)
-        gain = np.clip(gain, 0, ws[rows, owner] - 0.505)
+        gain = (0.49 if front else 0.46) * falloff[rows] * np.clip(abs(x[rows, 0]) / 0.125, 0, 1)
+        if front:
+            # Redistribute secondary spine weights only when there is room for the thigh.
+            spine = ws[rows] * np.isin(t.skin_roles[js[rows]], ["Spine1", "Spine2", "Chest"])
+            spare = np.maximum(gain + 0.505 - ws[rows, owner], 0)
+            fraction = np.minimum(spare / np.maximum(spine.sum(1), 1e-8), 1)
+            transfer = spine * (fraction * (match.any(1) | (ws[rows, slot] == 0)))[:, None]
+            weights[rows] -= transfer
+            weights[rows, owner] += transfer.sum(1)
+        gain = np.clip(gain, 0, weights[rows, owner] - 0.505)
         # A full four-slot palette may only give up a minor influence.
         replace = ~match.any(1)
         if (ws[rows[replace], slot[replace]] > 0.08).any():
@@ -119,15 +131,30 @@ def candidates(t, xyz, js, ws, bind, faces, group, weld, normals):
     to_mesh = t.basis.T @ np.linalg.inv(matrix[:3, :3]).T * length
     if separate:
         # A loose coat tail can swing up and back without changing its skin weights.
-        weight = hem * np.clip(-height / 0.43, 0, 1) * np.clip((0.46 - depth) / 0.5, 0, 1)
+        drop = hem * np.clip(-height / 0.43, 0, 1)
+        weight = drop * np.clip((0.46 - depth) / 0.5, 0, 1)
         options = [(weight[:, None] * f * np.array([0, 0.8, -0.6]), {}) for f in (0.11, 0.12)]
+        # The leading knee can still catch the front edge during a run.
+        raised = weight[:, None] * 0.125 * np.array([0, 0.8, -0.6])
+        raised[:, 1] += 0.05 * drop * np.clip((depth + 0.04) / 0.28, 0, 1)
+        options.append((raised, {}))
     else:
         weight = hem * np.clip(-height / np.percentile(-height[hem], 98), 0, 1)
         skin = _follow(t, x, js, ws, weight, faces)
         options = [
             (weight[:, None] * (x * [width, 0, flare] + [0, lift, advance]), skin)
-            for width, flare, lift, advance in [(-0.08, 0, 0.125, 0), (-0.09, 0.24, 0.115, 0.02)]
+            for width, flare, lift, advance in [
+                (-0.08, 0, 0.125, 0),
+                (-0.08, 0, 0.135, 0),
+                (-0.09, 0.24, 0.115, 0.02),
+            ]
         ]
+        try:
+            front = _follow(t, x, js, ws, weight, faces, front=True)
+        except ValueError:
+            pass  # A stronger follow can fail the region check even if the basic fit is safe.
+        else:
+            options.append((options[-1][0], front))
         # For long strides, allow a little more room behind both knees without reweighting.
         options.append((weight[:, None] * (x * [0.1, 0, 0.1] + [0, 0.12, -0.05]), {}))
     for offset, skin in options:
@@ -146,7 +173,7 @@ def candidates(t, xyz, js, ws, bind, faces, group, weld, normals):
             changes | skin,
             {
                 "part": "soft_hem",
-                "vertices": int(np.count_nonzero(weight)),
+                "vertices": int(np.count_nonzero(offset.any(1))),
                 "follows_thigh": bool(skin),
                 "peak_shift_cm": float(100 * length * np.linalg.norm(offset, axis=1).max()),
                 "max_edge_change": strain,

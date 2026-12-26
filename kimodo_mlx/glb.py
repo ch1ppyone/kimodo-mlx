@@ -92,6 +92,7 @@ class Character:
 
     def __init__(self, path):
         self.path = Path(path)
+        self.morph_weights = None
         try:
             self._load()
         except (AttributeError, IndexError, KeyError, TypeError, OverflowError) as exc:
@@ -182,7 +183,7 @@ class Character:
                 "type": kind,
             }
             if kind == "SCALAR":
-                item.update(min=[0.0], max=[float(values[-1])])
+                item.update(min=[float(values.min())], max=[float(values.max())])
             doc["bufferViews"].append(view)
             doc["accessors"].append(item)
             extra.extend(values.tobytes())
@@ -190,7 +191,7 @@ class Character:
 
         def channel(i, prop, values, kind):
             node = doc["nodes"][i]
-            if "matrix" in node:
+            if prop != "weights" and "matrix" in node:
                 matrix = _local(node)
                 node = doc["nodes"][i] = node.copy()
                 del node["matrix"]
@@ -214,6 +215,12 @@ class Character:
             qs = quaternions(np.stack(list(rotations.values()), axis=1))
             for i, values in zip(rotations, qs.transpose(1, 0, 2), strict=True):
                 channel(i, "rotation", values, "VEC4")
+            if self.morph_weights is not None:
+                curve = self.morph_weights.get(name)
+                if curve is None or curve.shape != (len(translation),):
+                    raise ValueError("Missing or mismatched fitted hem animation")
+                (mesh,) = (i for i, node in enumerate(doc["nodes"]) if "mesh" in node)
+                channel(mesh, "weights", curve, "SCALAR")
             new_animations.append({"name": name, "channels": channels, "samplers": samplers})
         doc["animations"][:0] = new_animations
         size = len(self.data) + len(extra)

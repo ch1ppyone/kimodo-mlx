@@ -180,6 +180,126 @@ def _reshape(xyz, part, cap, half, origin, length):
     )
 
 
+def _robe_shapes(xyz, part, cap, origin, length):
+    """Two poses of a long beveled rim. The upper seam stays fixed between poses."""
+    belt = part & (xyz[:, 1] >= origin[1])
+    lip = part & ~belt & ~cap
+    top = part & (xyz[:, 1] > xyz[part, 1].max() - 1e-5 * length)
+    outer = lip & (xyz[:, 1] > xyz[lip, 1].max() - 1e-5 * length)
+    front = xyz[:, 2] > origin[2]
+    side = np.sign(xyz[:, 0] - origin[0])
+    radius = np.abs(xyz[:, 0] - origin[0])
+    inner = radius[cap].max()
+    taper = np.clip((radius - inner) / max(radius[part].max() - inner, 1e-6 * length), 0, 1)
+    roof = origin[1] + 0.334 * length
+    rise = max(0, roof + 0.006 * length - xyz[top, 1].min())
+    if rise > 0.1 * length or xyz[outer, 1].max() + 0.6 * length >= xyz[belt, 1].min():
+        raise ValueError("Insufficient space for a moving hem")
+
+    low = xyz.copy()
+    low[cap, 1] = roof
+    low[top, 1] += rise
+    low[cap | top, 0] -= side[cap | top] * 0.026 * length
+    low[cap | top, 2] += np.where(front[cap | top], 0.008, -0.086) * length
+    mid = belt & ~top
+    low[mid, 0] -= side[mid] * (0.005 + 0.007 * taper[mid]) * length
+    low[mid & ~front, 2] -= 0.13 * length
+    low[lip, 0] += side[lip] * np.where(front[lip], 0.155, 0.17) * length
+    low[outer, 0] -= side[outer] * np.where(front[outer], 0.04, 0.035) * length
+    low[lip, 1] += np.where(front[lip], 0.07, 0.08) * length
+    low[lip & front & ~outer, 2] += 0.02 * length
+    low[lip & ~front, 2] -= 0.28 * length
+
+    high = low.copy()
+    high[lip & front, 0] -= side[lip & front] * 0.075 * length
+    high[lip, 1] += np.where(front[lip], 0.53, 0.30) * length
+    high[lip & ~front, 2] -= 0.11 * length
+    drop = np.ptp(xyz[part, 1])
+    if np.ptp(low[part, 1]) < 0.8 * drop or high[top, 1].min() - high[lip & front, 1].min() < 0.4 * drop:
+        raise ValueError("Moving hem would lose too much length")
+    return low, high, lip & front
+
+
+def _lift_curve(demand, loop):
+    """Raise both keys around a risky midpoint, easing into and out of each stride."""
+    n = (len(demand) + 1) // 2
+    limits = demand[:n].copy()
+    limits[:-1] = np.maximum(limits[:-1], demand[n:])
+    limits[1:] = np.maximum(limits[1:], demand[n:])
+    # A cosine ramp over 0.3 seconds never lowers a required peak.
+    radius = 9
+    padded = np.pad(limits, radius, mode="wrap" if loop else "edge")
+    window = np.lib.stride_tricks.sliding_window_view(padded, 2 * radius + 1)
+    ramp = 0.5 + 0.5 * np.cos(np.arange(-radius, radius + 1) * np.pi / radius)
+    return (window * ramp).max(1).astype("<f4")
+
+
+def _moving_hem(target, takes, xyz, joints, part, cap, shell, other, group, leg, source, weld, length):
+    low, high, front = _robe_shapes(xyz, part, cap, target.rest["Hips"], length)
+    delta = high - low
+    base = low[shell]
+    shift = delta[shell]
+    normals = _normals(source, part, shell, base, weld)
+    raised = _normals(source, part, shell, base + shift, weld)
+
+    def obstacles(pos):
+        outside = pos[other]
+        old = other[_contacts(xyz[shell], outside), 0]
+        must_clear = leg[other[:, 0]] | ~np.isin(group[other[:, 0]], group[old])
+        return outside[must_clear]
+
+    if len(_contacts(base, obstacles(xyz))):
+        raise ValueError("Moving hem fails at rest")
+    curves = {}
+    checked = {0.0, 1.0}
+    for name, take in takes.items():
+        required = []
+        for pos in _poses(target, take, xyz, joints):
+            avoid = obstacles(pos)
+            if not len(_contacts(base, avoid)):
+                required.append(0.0)
+                continue
+            # Refine the smallest safe lift to within 1/16 of the available travel.
+            lower, upper = 0.0, 1.0
+            for _ in range(4):
+                mid = (lower + upper) * 0.5
+                if len(_contacts(base + mid * shift, avoid)):
+                    lower = mid
+                else:
+                    upper = mid
+            required.append(upper)
+        curve = _lift_curve(np.asarray(required), getattr(take, "metrics", {}).get("loop", False))
+        samples = np.r_[curve, (curve[:-1] + curve[1:]) / 2]
+        # Clearance need not be monotonic. Replay the actual interpolated shape.
+        for weight, pos in zip(samples, _poses(target, take, xyz, joints), strict=True):
+            panel = base + weight * shift
+            if weight not in checked:
+                _normals(source, part, shell, panel, weld)
+                checked.add(weight)
+            if len(_contacts(panel, obstacles(pos))):
+                raise ValueError("Interpolated hem fails clearance")
+        curves[name] = curve
+
+    fitted = _copy_mesh(
+        target, POSITION=low, NORMAL=normals, morph={"POSITION": delta, "NORMAL": raised - normals}
+    )
+    fitted.character.morph_weights = curves
+    rest = low[part, 1].max() - low[front, 1].min()
+    travel = delta[front, 1].max()
+    return fitted, {
+        "animated": True,
+        "original_drop_cm": float(100 * np.ptp(xyz[part, 1])),
+        "rest_front_cm": float(100 * rest),
+        "front_cm": {
+            name: {
+                "mean": float(100 * (rest - travel * v.mean())),
+                "min": float(100 * (rest - travel * v.max())),
+            }
+            for name, v in curves.items()
+        },
+    }
+
+
 def _contacts(panel, other):
     """Return the indices of external triangles pierced in either direction."""
     lo, hi = panel.min(1), panel.max(1)
@@ -242,7 +362,7 @@ def _poses(target, take, xyz, joints, *, world_space=False):
         yield p
 
 
-def _copy_mesh(target, **changes):
+def _copy_mesh(target, *, morph=None, **changes):
     """Append fresh accessors. Source bytes and existing animation channels stay intact."""
     fitted = copy(target)
     for key in ("_surface", "_skin", "_sleeves", "_arm_samples"):
@@ -250,7 +370,11 @@ def _copy_mesh(target, **changes):
     fitted.character = c = copy(target.character)
     c.doc = deepcopy(c.doc)
     prim = c.doc["meshes"][0]["primitives"][0]
-    for name, value in changes.items():
+    entries = [(prim if k == "indices" else prim["attributes"], k, v) for k, v in changes.items()]
+    if morph:
+        prim["targets"] = [{}]
+        entries.extend((prim["targets"][0], k, v) for k, v in morph.items())
+    for dest, name, value in entries:
         indices = name == "indices"
         if indices:
             value = np.asarray(value, dtype="<u4").reshape(-1, 1)
@@ -274,7 +398,6 @@ def _copy_mesh(target, **changes):
         }
         if name == "POSITION":
             acc.update(min=value.min(0).tolist(), max=value.max(0).tolist())
-        dest = prim if indices else prim["attributes"]
         dest[name] = len(c.doc["accessors"])
         c.doc["bufferViews"].append(view)
         c.doc["accessors"].append(acc)
@@ -513,8 +636,10 @@ def _fit(target, takes, check_bridge):
     # Keep only candidates that survive every sample. Reuse the original contacts
     # and skeletal transforms across the entire, bounded set of possible fits.
     choices = []
+    long_hem = False
     reason = "Required clothing deformation exceeds fit limits"
     for new, details in _reshape(xyz, part, cap, half, origin, length):
+        long_hem |= "retained_length" in details
         panel = new[shell]
         try:
             normals = _normals(source, part, shell, panel, weld)
@@ -522,7 +647,7 @@ def _fit(target, takes, check_bridge):
             reason = str(exc)
             continue
         choices.append((new, details, panel, normals))
-    if not choices:
+    if not choices and not long_hem:
         raise ValueError(reason)
     sides = [[s + "Shin", s + "Foot", s + "ToeBase"] for s in ("Left", "Right")]
     leg = np.isin(roles, ["LeftLeg", "RightLeg", *sides[0], *sides[1]])
@@ -543,10 +668,22 @@ def _fit(target, takes, check_bridge):
                 else:
                     continue
                 choices.pop(i)
-            if not choices:
+            if not choices and not long_hem:
                 raise ValueError(reason)
     if not before:
         raise ValueError("No shin or foot crossing to repair")
+    if long_hem and (not choices or "retained_length" in choices[0][1]):
+        try:
+            fitted, info = _moving_hem(
+                target, takes, xyz, joints, part, cap, shell, other, group, leg, source, weld, length
+            )
+        except ValueError:
+            if not choices:
+                raise
+        else:
+            return fitted, dict(
+                applied=True, part="hem", vertices=int(part.sum()), before=int(before), after=0, **info
+            )
     new, details, _, normals = choices[0]
     return _copy_mesh(target, POSITION=new, NORMAL=normals), {
         "applied": True,

@@ -66,6 +66,23 @@ Only one of the 72 files matched the fused-shoe repair. On that Tripo example, 1
 
 **Additional runs outside the table.** On four files with skinned clothing, counts fell from 275 to 119, 315 to one, 148 to one and 16 to zero. On the long robe, no candidate cleared the run and the export retained all 478 events. The Khronos validator found zero errors and no new warnings on 31 exports covering the combined actions, paired jumps and additional accepted fits. These tests cover sampled poses and selected body regions. They do not measure free cloth dynamics or validate arbitrary imported animations.
 
+### Running in a shared outfit
+
+We fitted four actions together on seven GLBs. Two files use the same robe with different joint hierarchies. Five files cover four skinned clothing designs. We reopened all 28 clips, applied the exported morph weights before skinning and checked 16 region pairs at each of 120 keys and 119 midpoints.
+
+| Motion | Stabilized, before mesh fitting | After fitting | Remaining contacts |
+| --- | ---: | ---: | --- |
+| Run | 1,856 | 12 | Nine against the pelvis under the robe and three between the legs |
+| Walk | 1,692 | 1 | Lower leg against lower leg |
+| SOMA RP jump | 1,062 | 0 | None sampled |
+| ArdyRep jump | 1,076 | 0 | None sampled |
+
+Additional quarter-frame checks on every run found one brief coat contact during development. A little more clearance at the trailing edge removed it. In the final seven runs we found no clothing crossings at any of the 477 sampled poses per file. Across the five skinned outfits, counts for all pairs on the runs went from 900 to three. The robe runs went from 956 to nine. These files are a targeted regression set.
+
+On the two robes the original front drop was 41 cm. The previous fixed fit left 20.9 cm during walking and failed on the run. The new shape keeps 39.9 cm at rest. The front averages 28.3 cm while walking and 28.1 cm while running. At the highest lift it briefly drops to 17.3 cm. The Khronos validator found no errors or additional warnings on the seven GLBs. The moving rim needs animated morph target support in the destination viewer.
+
+**Tripo controls.** Three verified Tripo exports shared the same 24-key walk segment, including 23 midpoints. Two additional characters came from one project with the same 70-joint rig convention. Their feet were already separate. Stabilization alone reduced their counts from 35 and 46 to zero. On the fused example stabilization reduced 47 to 28 and fitting reduced 28 to zero. The two controls also had no sampled crossings across four saved jumps (956 poses). Only one fused source has been verified. The repair still requires one primitive, so the two multi-primitive controls were also inspected one primitive at a time.
+
 **Motion set.** Six original 22-joint test characters shared the same 17 actions, including running, squats, punches, kicks and jumps. A separate mesh checker found zero crossings for the tested pairs on 12,240 exported keys and 12,138 midpoints. These characters share a joint convention. The result cannot predict the outcome on a different asset.
 
 **Method.** Each region includes faces whose mean combined skin weight exceeds 50%. The checker tests edges against triangle interiors in both directions, excluding shared welded vertices. It reconstructs midpoints by interpolating local bone rotations and translations before skinning. The check can miss touching, enclosed surfaces, shape keys and brief crossings between samples.

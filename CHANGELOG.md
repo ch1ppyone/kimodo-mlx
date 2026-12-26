@@ -6,7 +6,7 @@
 - Fit planted shoes in deep crouches. Allow extra boot clearance within limits on knee bend and planted foot motion.
 - Refit separate shoulder shells and steer long wrist attachments away from the head with `--stabilize`.
 - Turn bent knees and adjust the pelvis around the base of the spine to reduce residual garment and shoe crossings with `--stabilize`.
-- Add experimental `--fit-clothing` for closed rigid hems and high boot cuffs on a new GLB copy. Check the candidate shape at rest and across all newly selected actions.
+- Add experimental `--fit-clothing` for skinned skirts and coats, long rigid robes, tall boots and a narrow class of fused shoes on a new GLB copy. Check the candidate shape at rest and across all newly selected actions.
 - Recognize additional numbered biped hierarchies with a rear chain or neck helper.
 
 - Read Rigify deformation branches from a GLB or trusted Blender scene. Read VRM 0.x and 1.0 humanoid maps and support shared skeletons with separate skin palettes.

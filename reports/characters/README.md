@@ -30,7 +30,7 @@ We exported each jump with `--foot-lock --stabilize --smooth 0.7` on 72 files fr
 
 With the same 142 measurable jumps, the previous 0.3.0 candidate had 3,599 residual pair crossings. The new one had 3,415. A separate checker reopened the exports and found no sampled crossings involving arms. The remaining pairs involved lower legs or shoes against the torso or pelvis (3,348), the opposite thigh (53) or each other (14). These counts include rigid clothing. One sample can count toward several pairs.
 
-**Initial rigid hem experiment.** The table above uses animation changes only. With the additional [clothing option](../../docs/USAGE.md#rigid-hem-fitting), one of 72 input files passed the geometry and motion checks for a two-action export. On that file, lower leg or shoe crossings with the panel fell from 261 and 274 to zero. Seven crossings between lower legs remained on the first jump. Both the fitted file and a rejected fit retained the ten original actions and passed glTF validation. The fit changes the silhouette. Existing actions were retained without a clearance check.
+**Initial rigid hem experiment.** The table above uses animation changes only. With the additional [clothing option](../../docs/USAGE.md#clothing-and-boot-fitting), one of 72 input files passed the geometry and motion checks for a two-action export. On that file, lower leg or shoe crossings with the panel fell from 261 and 274 to zero. Seven crossings between lower legs remained on the first jump. Both the fitted file and a rejected fit retained the ten original actions and passed glTF validation. The fit changes the silhouette. Existing actions were retained without a clearance check.
 
 ### Follow-up on clothing and shoes
 
@@ -45,7 +45,26 @@ We also checked a single shape for a walk and both jumps on twelve files with se
 | ArdyRep jump, 9 clips | 1,713 | 1,623 | 120 | 4 |
 | Total, 41 clips | 7,168 | 6,699 | 2,226 | 22 |
 
-The table counts region pairs on reopened GLBs at keys and midpoints. It covers the 41 previously affected clips across 25 files. Jumps use the two-action export. Walks use the three-action fit where available. Each motion is counted once. Of those 41 clips, 27 improved and 19 reached zero sampled crossings. The Khronos validator found no errors or additional warnings on 47 exports including separate and combined actions. Some boots changed by as much as 8.04 cm at the cuff. A clean sampled count does not guarantee a good silhouette, clearance between samples or correct behavior in pre-existing actions. Check [fitting limits](../../docs/USAGE.md#rigid-hem-fitting).
+The table counts region pairs on reopened GLBs at keys and midpoints. It covers the 41 previously affected clips across 25 files. Jumps use the two-action export. Walks use the three-action fit where available. Each motion is counted once. Of those 41 clips, 27 improved and 19 reached zero sampled crossings. The Khronos validator found no errors or additional warnings on 47 exports including separate and combined actions. Some boots changed by as much as 8.04 cm at the cuff. A clean sampled count does not guarantee a good silhouette, clearance between samples or correct behavior in pre-existing actions. Check [fitting limits](../../docs/USAGE.md#clothing-and-boot-fitting).
+
+### Skinned clothing, long robes and fused shoes
+
+We repeated the comparison on the same 41 previously affected clips from 25 GLBs. For each of 18 fitted files we now use **one mesh for the walk and both jumps**. We reopened all 54 of those actions and reused previous counts for unchanged files. Each event represents one intersecting region pair at a key or midpoint. The same issue can contribute many events over time.
+
+| Motion | Previous optional fit | Updated optional fit | Affected clips |
+| --- | ---: | ---: | ---: |
+| Walk | 1,986 | 173 | 5 / 24 |
+| SOMA RP jump | 120 | 14 | 2 / 8 |
+| ArdyRep jump | 120 | 0 | 0 / 9 |
+| Total | 2,226 | 187 | 7 / 41 |
+
+Five files with skinned clothing represent four designs. Their counts fell from 962 to one remaining lower-leg pair. Rest positions shifted by up to 9.14 cm. On the long robe, both joint hierarchies passed all three motions together. The front drop shrank from 41 to 20.9 cm and the back to 29.4 cm. Inspect the new silhouette before accepting the export.
+
+A two-jump check across all 72 inputs reused saved motion. Of 71 measurable files, 63 already had no measured crossings after stabilization. Four rigid and four skinned fits reduced the remaining events to 14 between lower legs on two files. The other input had no usable measurement.
+
+Only one of the 72 files matched the fused-shoe repair. On that Tripo example, 11 triangles connected the two feet. Seven replacement faces closed the shoes separately. The walk went from 122 events to zero. A second walk with ArdyRep went from 164 to zero.
+
+**Additional runs outside the table.** On four files with skinned clothing, counts fell from 275 to 119, 315 to one, 148 to one and 16 to zero. On the long robe, no candidate cleared the run and the export retained all 478 events. The Khronos validator found zero errors and no new warnings on 31 exports covering the combined actions, paired jumps and additional accepted fits. These tests cover sampled poses and selected body regions. They do not measure free cloth dynamics or validate arbitrary imported animations.
 
 **Motion set.** Six original 22-joint test characters shared the same 17 actions, including running, squats, punches, kicks and jumps. A separate mesh checker found zero crossings for the tested pairs on 12,240 exported keys and 12,138 midpoints. These characters share a joint convention. The result cannot predict the outcome on a different asset.
 

@@ -1,4 +1,4 @@
-"""Opt-in fitting of rigid hems and boot cuffs on an export copy."""
+"""Opt-in fitting of clothing and footwear on a separate GLB export."""
 
 from copy import copy, deepcopy
 
@@ -6,18 +6,11 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-from .crossings import _pierces
+from .crossings import Surface, _closed, _pierces
 from .cycles import _blend
 
 
-def _closed(tri):
-    directed = np.column_stack((tri.ravel(), np.roll(tri, 1, 1).ravel()))
-    edges, counts = np.unique(np.sort(directed, axis=1), axis=0, return_counts=True)
-    return (counts == 2).all() and len(np.unique(directed, axis=0)) == 2 * len(edges)
-
-
-def _panel(xyz, faces, hips, origin, length):
-    """Select a separate, rounded box spanning both thighs with one flat bottom quad."""
+def _components(xyz, faces):
     points, weld = np.unique(xyz.round(6), axis=0, return_inverse=True)
     weld = weld.ravel()
     tri = weld[faces]
@@ -25,6 +18,13 @@ def _panel(xyz, faces, hips, origin, length):
     graph = coo_matrix((np.ones(tri.size), edges), shape=(len(points),) * 2)
     _, group = connected_components(graph, directed=False)
     group = group[weld]
+    return group, weld
+
+
+def _panel(xyz, faces, hips, origin, length):
+    """Select a separate, rounded box spanning both thighs with one flat bottom quad."""
+    group, weld = _components(xyz, faces)
+    tri = weld[faces]
     found = []
     for i in np.unique(group[hips & (xyz[:, 1] < origin[1] - 0.3 * length)]):
         part = group == i
@@ -131,6 +131,54 @@ def _reshape(xyz, part, cap, half, origin, length):
                 ),
             )
 
+    # Last resort for ankle-length hems. The shin needs room below a low
+    # accessory in front, while the trailing foot needs depth behind the hips.
+    # Keep both edges below the waist and at least half the original drop.
+    front = xyz[:, 2] > origin[2]
+    crown = top | cap
+    roof = origin[1] + 0.316 * length
+    rise = max(0.0, roof + 0.008 * length - xyz[top, 1].min())
+    if (
+        rise > 0.10 * length
+        or xyz[lip, 1].max() + 0.55 * length > origin[1]
+        or 0.28 * length > 0.40 * half[2]
+        or not (lip & front).any()
+        or not (lip & ~front).any()
+    ):
+        return
+    new = xyz.copy()
+    new[cap, 1] = roof
+    new[top, 1] += rise
+    new[lip, 1] += np.where(front[lip], 0.50, 0.30) * length
+    original = np.ptp(xyz[part, 1])
+    drop = min(new[top, 1].min() - new[lip & side, 1].min() for side in (front, ~front))
+    if drop < 0.5 * original:
+        return
+
+    # Taper the outer bevel towards the shorter front edge.
+    direction = np.sign(xyz[:, 0] - origin[0])
+    new[belt, 0] -= direction[belt] * taper[belt] * 0.007 * length
+    new[crown, 0] -= direction[crown] * 0.006 * length
+    new[lip, 0] += direction[lip] * 0.15 * length
+    new[outer, 0] -= direction[outer] * np.where(front[outer], 0.07, 0.035) * length
+    new[front & crown, 2] += 0.03 * length
+    new[front & lip & ~outer, 2] += 0.02 * length
+    new[~front & crown, 2] -= 0.075 * length
+    new[~front & belt & ~top, 2] -= 0.07 * length
+    new[~front & lip, 2] -= 0.28 * length
+    yield (
+        new,
+        {
+            "lift_cm": float(100 * rise),
+            "flare_cm": float(15 * length),
+            "depth_cm": float(2 * length),
+            "rear_depth_cm": float(28 * length),
+            "hem_lift_cm": float(30 * length),
+            "front_lift_cm": float(50 * length),
+            "retained_length": float(drop / original),
+        },
+    )
+
 
 def _contacts(panel, other):
     """Return the indices of external triangles pierced in either direction."""
@@ -152,8 +200,8 @@ def _contacts(panel, other):
     return b[_pierces(x, y, i, i + 1) | _pierces(y, x, i + 1, i)]
 
 
-def _poses(target, take, xyz, joints, *, world_space=False):
-    """Replay keys and glTF rotation midpoints in hip space, or world space for floor checks."""
+def _world(target, take):
+    """Replay local channels at keys and glTF rotation midpoints."""
     c = target.character
     n = len(take.translation)
     world = {None: np.eye(4)}
@@ -165,13 +213,21 @@ def _poses(target, take, xyz, joints, *, world_space=False):
         local = np.tile(rest, (2 * n - 1, 1, 1))
         if node in take.rotations:
             r = take.rotations[node]
-            local[:n, :3, :3] = r
-            local[n:, :3, :3] = _blend(r[:-1], r[1:], 0.5)
+            scale = np.linalg.norm(rest[:3, 0])
+            local[:n, :3, :3] = r * scale
+            local[n:, :3, :3] = _blend(r[:-1], r[1:], 0.5) * scale
         offset = take.translation if node == target.roles["Hips"] else take.branch_translations.get(node)
         if offset is not None:
             local[:n, :3, 3] = offset
             local[n:, :3, 3] = (offset[1:] + offset[:-1]) * 0.5
         world[node] = world[parent] @ local
+    return world
+
+
+def _poses(target, take, xyz, joints, *, world_space=False):
+    c = target.character
+    n = len(take.translation)
+    world = _world(target, take)
     hip = target.roles["Hips"]
     inv = np.eye(4) if world_space else c.world[hip] @ np.linalg.inv(world[hip])
     groups = []
@@ -186,26 +242,40 @@ def _poses(target, take, xyz, joints, *, world_space=False):
         yield p
 
 
-def _copy_mesh(target, new, normals):
-    # Append fresh accessors. Other views, existing clips and source bytes stay intact.
+def _copy_mesh(target, **changes):
+    """Append fresh accessors. Source bytes and existing animation channels stay intact."""
     fitted = copy(target)
     for key in ("_surface", "_skin", "_sleeves", "_arm_samples"):
         vars(fitted).pop(key, None)
     fitted.character = c = copy(target.character)
     c.doc = deepcopy(c.doc)
-    attr = c.doc["meshes"][0]["primitives"][0]["attributes"]
-    for name, value in (("POSITION", new), ("NORMAL", normals)):
-        value = np.asarray(value, dtype="<f4")
-        view = {"buffer": 0, "target": 34962, "byteOffset": len(c.data), "byteLength": value.nbytes}
+    prim = c.doc["meshes"][0]["primitives"][0]
+    for name, value in changes.items():
+        indices = name == "indices"
+        if indices:
+            value = np.asarray(value, dtype="<u4").reshape(-1, 1)
+        elif name == "JOINTS_0":
+            value = np.asarray(value, dtype="<u2")
+        else:
+            value = np.asarray(value, dtype="<f4")
+        if not np.isfinite(value).all():
+            raise ValueError("Non-finite fitted mesh")
+        view = {
+            "buffer": 0,
+            "target": 34963 if indices else 34962,
+            "byteOffset": len(c.data),
+            "byteLength": value.nbytes,
+        }
         acc = {
-            "type": "VEC3",
-            "componentType": 5126,
+            "type": "SCALAR" if indices else "VEC" + str(value.shape[1]),
+            "componentType": 5125 if indices else 5123 if name == "JOINTS_0" else 5126,
             "count": len(value),
             "bufferView": len(c.doc["bufferViews"]),
         }
         if name == "POSITION":
             acc.update(min=value.min(0).tolist(), max=value.max(0).tolist())
-        attr[name] = len(c.doc["accessors"])
+        dest = prim if indices else prim["attributes"]
+        dest[name] = len(c.doc["accessors"])
         c.doc["bufferViews"].append(view)
         c.doc["accessors"].append(acc)
         c.data += value.tobytes()
@@ -213,17 +283,56 @@ def _copy_mesh(target, new, normals):
     return fitted
 
 
+def _transforms(target, takes):
+    c = target.character
+    nodes = [*target.roles.values(), *target.followers]
+    rest = np.stack([c.world[i][:3, :] for i in nodes])
+    inverse = np.linalg.inv(rest[:, :3, :3])
+    samples = [rest[:, None]]
+    for take in takes.values():
+        world = _world(target, take)
+        samples.append(np.stack([world[i][:, :3, :] for i in nodes]))
+    mats = np.concatenate(samples, axis=1)
+    mats[:, :, :, :3] = mats[:, :, :, :3] @ inverse[:, None]
+    return mats.transpose(0, 3, 1, 2).reshape(4 * len(nodes), -1, 3)
+
+
+def _checked(target, takes, candidates):
+    """A fit must improve the pose without introducing a crossing at any sample."""
+    baseline = result = None
+    for changes, report in candidates:
+        if baseline is None:
+            transforms = _transforms(target, takes)
+            baseline = Surface(target).evaluate(transforms)
+            best = before = int(np.bitwise_count(baseline[1:]).sum())
+        candidate = _copy_mesh(target, **changes)
+        after = Surface(candidate).evaluate(transforms)
+        if (after & ~baseline).any():
+            continue
+        count = int(np.bitwise_count(after[1:]).sum())
+        if count < best:
+            best = count
+            result = (
+                candidate,
+                dict(report, applied=True, before=before, after=count, scope="all measured pairs"),
+            )
+            if not best:
+                break
+    if result is None:
+        raise ValueError("No safe reduction of measured crossings")
+    return result
+
+
 def fit(target, takes):
     """Return a separate export target or skip the entire fit when checks fail."""
     remaining = [
         getattr(t, "metrics", {}).get("intersections", {}).get("remaining") for t in takes.values()
     ]
-    if remaining and all(
-        r is not None and not ({"Llow-torso", "Rlow-torso"} & r.keys()) for r in remaining
-    ):
-        return target, {"applied": False, "skipped": "No measured shin or shoe crossings with torso"}
+    pairs = {"Llow-torso", "Rlow-torso", "Llow-Rlow", "Llow-Rthigh", "Rlow-Lthigh"}
+    if remaining and all(r is not None and not (pairs & r.keys()) for r in remaining):
+        return target, {"applied": False, "skipped": "No measured clothing or shoe crossings"}
     try:
-        return _fit(target, takes)
+        return _fit(target, takes, any(r is None or "Llow-Rlow" in r for r in remaining))
     except (ValueError, KeyError, IndexError, TypeError, FloatingPointError, np.linalg.LinAlgError) as e:
         return target, {"applied": False, "skipped": str(e)}
 
@@ -278,7 +387,7 @@ def _boots(target, takes, xyz, faces, joints, group, weld, length, uv, normals):
         before = _boot_clearance(target, takes, xyz, new, joints, group, length, boots, roles)
     for part, shell, _, _ in boots:
         normals = _normals(normals, part, shell, new[shell], weld)
-    return _copy_mesh(target, new, normals), {
+    return _copy_mesh(target, POSITION=new, NORMAL=normals), {
         "applied": True,
         "part": "boots",
         "vertices": int(np.any(new != xyz, axis=1).sum()),
@@ -318,7 +427,7 @@ def _boot_clearance(target, takes, xyz, new, joints, group, length, boots, roles
     return before
 
 
-def _fit(target, takes):
+def _fit(target, takes, check_bridge):
     c = target.character
     if (
         c.path.suffix.lower() != ".glb"
@@ -334,20 +443,46 @@ def _fit(target, takes):
         prim.get("targets")
         or prim.get("extensions")
         or any(c.doc["accessors"][attr[name]]["componentType"] != 5126 for name in ("POSITION", "NORMAL"))
-        or set(attr) - {"POSITION", "NORMAL", "TEXCOORD_0", "WEIGHTS_0", "JOINTS_0"}
+        or any(
+            k not in {"POSITION", "NORMAL", "WEIGHTS_0", "JOINTS_0"} and not k.startswith("TEXCOORD_")
+            for k in attr
+        )
     ):
         raise ValueError("Unsupported attributes or morph targets")
+    vertices = c.doc["accessors"][attr["POSITION"]]["count"]
+    indices = c.doc["accessors"][prim["indices"]]["count"] if "indices" in prim else vertices
     if (
         sum(len(t.translation) for t in takes.values()) > 1800
-        or c.doc["accessors"][attr["POSITION"]]["count"] > 10000
-        or ("indices" in prim and c.doc["accessors"][prim["indices"]]["count"] > 48000)
-        or len(c.world) > 96
-        or len(c.names) > 64
+        or vertices > 100000
+        or indices > 360000
+        or len(c.world) > 128
     ):
-        raise ValueError("Expected a small rigid mesh")
+        raise ValueError("Mesh or action batch exceeds fitting limits")
     ((xyz, js, ws, bind, faces),) = c.skin(triangles=True)
-    if not np.all(np.count_nonzero(ws, axis=1) == 1) or not np.allclose(bind, np.eye(4), atol=1e-6):
-        raise ValueError("Requires rigid vertices and applied bind transforms")
+    if check_bridge:
+        from .shoes import split
+
+        try:
+            separated, details = split(target, xyz, js, ws, bind, faces)
+        except ValueError:
+            pass
+        else:
+            return _checked(target, takes, [({"indices": separated}, dict(part="boot_bridge", **details))])
+    if vertices > 10000 or indices > 48000:
+        raise ValueError("Expected a small garment mesh")
+    if (np.count_nonzero(ws, axis=1) > 1).any():
+        from .garments import candidates
+
+        group, weld = _components(xyz, faces)
+        source = c._array(attr["NORMAL"], "VEC3")
+        if source.shape != xyz.shape:
+            raise ValueError("Invalid source normals")
+        options = candidates(target, xyz, js, ws, bind, faces, group, weld, source)
+        return _checked(target, takes, options)
+    if not np.allclose(bind, np.eye(4), atol=1e-6):
+        raise ValueError("Requires applied bind transforms")
+    if any(k.startswith("TEXCOORD_") and k != "TEXCOORD_0" for k in attr):
+        raise ValueError("Fitting could stretch additional texture coordinates")
     if not np.allclose(target.basis, np.eye(3), atol=1e-5) or any(
         abs(np.linalg.det(m[:3, :3]) - 1) > 1e-5 for m in c.world.values()
     ):
@@ -413,7 +548,7 @@ def _fit(target, takes):
     if not before:
         raise ValueError("No shin or foot crossing to repair")
     new, details, _, normals = choices[0]
-    return _copy_mesh(target, new, normals), {
+    return _copy_mesh(target, POSITION=new, NORMAL=normals), {
         "applied": True,
         "part": "hem",
         "vertices": int(part.sum()),

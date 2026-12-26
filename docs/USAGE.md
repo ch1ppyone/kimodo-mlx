@@ -136,19 +136,30 @@ The JSON field `intersections` reports the number of measurable pairs, crossing 
 
 If the pass cannot run, `intersections.skipped` explains why. Earlier guards still apply. The test can miss touching or fully enclosed surfaces, contacts between samples, accessories and shape-key deformation. It may also flag clothing already intersecting in the rest pose. Inspect your final asset, especially after import into another tool.
 
-#### Rigid hem fitting
+#### Clothing and boot fitting
 
-`--stabilize` changes the animation and leaves the input mesh intact. If a closed skirt cuts through the shins or the tops of high boots enter the torso, try an experimental fit on a new GLB copy.
+Use `--stabilize` to adjust the motion. To also adapt the character, add `--fit-clothing` and choose a new output file. This experimental option can change positions, normals, skin weights or triangle indices in the copy.
 
 ~~~sh
 kimodo-mlx animate --character hero.glb --clip jump.npz --foot-lock --stabilize --smooth --fit-clothing --output fitted.glb
 ~~~
 
-The exporter tries a small set of shapes scaled by hip-to-ankle height. It can open a cavity inside a closed hem, flare the rim or give a trailing heel extra room. Without a matching hem it looks for a pair of tall boots. It tries a mild taper before a stronger one. It leaves boot vertices at and below the ankle in place, checks the lowest point of each boot in motion and rejects a fit that loses contact with the shin. It recomputes normals on the fitted parts. The new shape is shared by **all actions in the output**, including existing animations. Only the rest pose and newly selected actions are checked. Inspect existing animations separately. For `--actions`, every entry must enable stabilization. The fit runs once after candidate selection. Action quality scores and intersection counts describe the pose before fitting.
+For `--actions`, enable stabilization on every entry. The exporter chooses one fit for the entire batch after selecting the takes. **All actions in the output share the resulting mesh.** Only the rest pose and the new actions are checked. Inspect existing animations separately. Action quality scores and intersection counts describe the motion before fitting.
 
-The input must be an upright GLB with one skin, one mesh and one triangle primitive. Supported parts are small, separate, uniformly coloured shells. A hem needs a symmetric bevel and a flat bottom quad attached to the hips. Each boot must form a closed shell around its ankle, attached to its own foot. The fit skips blended skinning, varying UVs on the selected parts, morph targets and batches above 1,800 selected keys. It does not simulate fabric. When the fit fails a check, the export retains the original geometry and `clothing.skipped` explains why.
+The exporter selects the repair from the geometry and skin weights. It tries a bounded set of changes scaled to the character's hip-to-ankle height. The `clothing.part` field identifies the selected repair.
 
-`clothing.applied` indicates whether the export uses the new shape. On success, `part` identifies the changed geometry. For `hem`, `before` and `after` count left and right shin or shoe crossings with the panel over the new keys and midpoints. For `boots`, they count boot crossings with the torso or pelvis. Other pairs can still cross. The hem report gives the upper rim rise, lateral flare and front and rear depth changes in centimetres. The boot report gives the largest vertex displacement in `peak_shift_cm`. Inspect the silhouette before using the asset.
+| Part | Change | What to inspect |
+| --- | --- | --- |
+| `soft_hem` | Raise and sweep back a loose coat or adjust a skirt around the thighs. The lower rim can follow the nearer thigh while the pelvis retains the largest influence. | Check the drape, texture stretch and hem height. This is a fixed shape with skinning, without cloth simulation. |
+| `hem` | Hollow a closed, beveled hip panel with a flat bottom quad. For a long stride the last option raises the front and leaves extra room behind the heel. | The front can lose up to half its original height with the long-robe option. |
+| `boots` | Taper a pair of tall, rigid cuffs while preserving the soles and shin contact. | Check the calf silhouette and the lowest point of each boot. |
+| `boot_bridge` | Replace a small strip of triangles joining opposite feet with two closed patches. Only the triangle indices change. | Check textures and shading on the new faces. This only handles a narrow class of accidentally fused shoes. |
+
+Use an upright GLB with one skin, one mesh and one triangle primitive. The input limits are 1,800 selected keys and 128 nodes. Hem and cuff fits allow up to 10,000 vertices and 48,000 indices. The shoe bridge check allows 100,000 vertices and 360,000 indices. Morph targets and unsupported attributes such as tangents prevent fitting. Rigid hems and cuffs need uniform texture coordinates on the affected parts. Soft hems support varying UVs and blended skinning. The exporter skips ambiguous shapes.
+
+Check `clothing.applied` first. On rejection the export retains the original mesh and `clothing.skipped` explains why. The `before` and `after` counts cover keys and midpoints of the selected actions. For a rigid hem they count left and right shin or shoe crossings with that panel. For cuffs they count boot crossings with the torso or pelvis. For soft hems and fused shoes they count all 16 measured region pairs. These last two repairs require fewer crossings overall and no new pair at any sampled pose, including rest. Other surfaces and times can still intersect.
+
+For soft hems, `max_edge_change` is the maximum fractional change in edge length at rest and `follows_thigh` indicates a skin weight edit. For cuffs and soft hems, `peak_shift_cm` gives the largest rest displacement. Rigid hems report the rim rise, flare and depth changes in centimetres. A bridge repair reports triangle counts under `removed` and `added`.
 
 `--smooth` applies a three-frame filter before these corrections. It uses 0.7 when given without a number, takes values from 0 to 1 and defaults to off. Fast rotations receive less smoothing. The filter leaves vertical hip motion unchanged.
 

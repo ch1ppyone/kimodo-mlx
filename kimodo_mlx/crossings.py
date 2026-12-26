@@ -50,6 +50,12 @@ def _regions(labels, js, ws, faces):
     return parts
 
 
+def _closed(tri):
+    directed = np.column_stack((tri.ravel(), np.roll(tri, 1, 1).ravel()))
+    edges, counts = np.unique(np.sort(directed, axis=1), axis=0, return_counts=True)
+    return (counts == 2).all() and len(np.unique(directed, axis=0)) == 2 * len(edges)
+
+
 def _dot(a, b):
     return np.einsum("...i,...i->...", a, b)
 
@@ -257,6 +263,10 @@ class Surface:
         transforms = (
             _samples(t, root, deltas, anchors).transpose(0, 3, 1, 2).reshape(self.skin.shape[1], -1, 3)
         )
+        return self.evaluate(transforms, previous, changed)
+
+    def evaluate(self, transforms, previous=None, changed=None):
+        """Check world transforms in skin column order, including any subframe samples."""
         hits = np.zeros(transforms.shape[1], np.uint16) if previous is None else previous.copy()
         ids = (
             np.arange(len(hits))

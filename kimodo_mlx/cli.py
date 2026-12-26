@@ -148,7 +148,8 @@ def parser():
             a.add_argument(
                 "--fit-clothing",
                 action="store_true",
-                help="Experimental GLB only. With --stabilize, fit a rigid hem or high boots in a new copy. "
+                help="Experimental GLB only. With --stabilize, fit hems or boots on a new copy. "
+                "May edit shape, skin weights or triangle indices. "
                 "Only new actions and rest are checked.",
             )
             a.add_argument(

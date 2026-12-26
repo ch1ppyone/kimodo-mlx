@@ -28,7 +28,7 @@ jobs:
         env:
           VERSION: "0.3.0"
           WHEEL_SHA256: 0d2b08c8139c06b2a457a6f5a2075f04de4ebc79311f61a285aaf2db1898503b
-          SDIST_SHA256: d32ad053d448f3d8c39caf1f8dd389541d5237a69176a4b595825d28fc144fa0
+          SDIST_SHA256: 01579e1dcb3b5e1880665c153dc3b525a8a580c23876192a6b4e4eb035cf8b6b
         shell: bash
         run: |
           set -euo pipefail
@@ -41,6 +41,13 @@ jobs:
             curl --fail --silent --show-error --location --retry 3 --proto '=https' "$base/$name" --output "$name"
           done
           printf '%s  %s\n' "$WHEEL_SHA256" "$wheel" "$SDIST_SHA256" "$sdist" | sha256sum --check
+          python3 - "$sdist" <<'PY'
+          import sys, tarfile
+          with tarfile.open(sys.argv[1]) as archive:
+              for member in archive:
+                  if member.uname or member.gname or member.uid or member.gid:
+                      raise SystemExit("Remove local account metadata from the source archive")
+          PY
       - name: Publish using PyPI Trusted Publishing
         if: inputs.publish
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

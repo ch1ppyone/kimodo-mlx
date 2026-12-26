@@ -60,6 +60,8 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen --steps 30 \
 
 **Adaptive clearance.** With `--stabilize`, the exporter checks skinned triangles at animation keys and halfway between them, then adjusts arm swing, stance width and squat depth. For two saved jumps on 71 measurable files, the final check found no forearm or hand crossings against the trunk, pelvis or upper thighs. Other pairs still crossed on some rigs. [Results by motion and known limits](reports/characters/README.md)
 
+**Motion review.** On six test characters and 17 actions, mean sole drift fell from 3.13 to 0.90 cm/s with foot locking, stabilization and smoothing enabled. See the [transfer chart](reports/characters/transfer.svg), [0.2.1 generation comparison](reports/characters/generation.svg) and [remaining posture issues](reports/characters/README.md#contact-posture-and-strike-checks).
+
 **Earlier foot tests with 777 exports on 72 files.** Across 660 matched exports, mean sole drift during predicted contact fell from 4.48 to 1.67 cm/s. Median transfer time grew from 41 to 68 ms. Blender reopened 216 files and sampled 25,920 frames. The test reuses meshes and skeletons. [Measurements and limitations](reports/characters/README.md)
 
 ![Sole drift, support gap, arm intersections and transfer time](reports/characters/rigs.svg)

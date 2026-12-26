@@ -2,6 +2,10 @@
 
 ## 0.3.0 · Animate your character
 
+- Report final sole drift, support gaps, landings and unmeasured checks per action. Default take selection uses comparable sole and crossing data.
+- Fit planted shoes in deep crouches and adjust knee direction or stance for some boots and hems.
+- Recognize additional numbered biped hierarchies with a rear chain or neck helper.
+
 - Read Rigify deformation branches from a GLB or trusted Blender scene. Read VRM 0.x and 1.0 humanoid maps and support shared skeletons with separate skin palettes.
 - Recognize additional body labels on exported humanoids. See [coverage and limitations](docs/USAGE.md#other-skeletal-conventions).
 - Bake a single Unity Humanoid FBX using Blender and configure its Avatar with the optional Unity Editor script.

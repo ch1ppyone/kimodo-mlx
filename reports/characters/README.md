@@ -25,14 +25,37 @@ We exported each jump with `--foot-lock --stabilize --smooth 0.7` on 72 files fr
 
 | Jump | Pair crossings before | Pair crossings after | Files with residual crossings |
 | --- | ---: | ---: | ---: |
-| SOMA RP | 5,045 | 2,798 | 19 / 71 |
-| SOMA RP ArdyRep | 6,451 | 2,145 | 12 / 71 |
+| SOMA RP | 5,045 | 1,783 | 10 / 71 |
+| SOMA RP ArdyRep | 6,451 | 1,816 | 12 / 71 |
 
-Residuals involved lower legs, feet, clothing, arms and head-weighted geometry. A rigid hem may overlap a shin even in a neutral stance. The solver limits pose changes and reports remaining counts per pair. Median transfer and GLB write time for these 144 local exports was about 0.27 s per clip, excluding inference and the independent verification. Mesh density and the number of correction attempts affect runtime.
+Residuals involved lower legs, feet, clothing, arms and head-weighted geometry. A rigid hem may overlap a shin even in a neutral stance. The solver limits pose changes and reports remaining counts per pair. Median transfer and GLB write time for these 144 local exports was about 0.31 s per clip, excluding inference and the independent verification. Mesh density and the number of correction attempts affect runtime.
 
 **Motion set.** Six original 22-joint test characters shared the same 17 actions, including running, squats, punches, kicks and jumps. A separate mesh checker found zero crossings for the tested pairs on 12,240 exported keys and 12,138 midpoints. These characters share a joint convention. The result cannot predict the outcome on a different asset.
 
 **Method.** Each region includes faces whose mean combined skin weight exceeds 50%. The checker tests edges against triangle interiors in both directions, excluding shared welded vertices. It reconstructs midpoints by interpolating local bone rotations and translations before skinning. The check can miss touching, enclosed surfaces, shape keys and brief crossings between samples.
+
+### Contact, posture and strike checks
+
+![Drift before and after transfer corrections, and keys with sampled crossings](transfer.svg)
+
+The six-character comparison held the source motion and target mesh fixed. The raw comparison used default transfer without foot locking, smoothing or stabilization. All 102 clips showed lower mean sole drift after enabling those three options. Each clip has equal weight. The independent sole probe follows the same vertices on adjacent support frames. The mean across clips fell from 3.13 to 0.90 cm/s, with a final maximum of 2.06 cm/s. We counted 180 transitions from flight to predicted support, including running. The largest absolute landing offset was 4.73 mm.
+
+A separate check compared the greatest displacement of the striking wrist, elbow, knee or ankle from its initial position relative to the hips. Across 48 strikes, the complete correction changed median reach by −0.76%. Individual changes ranged from −6.37% to +17.80%. Peak timing stayed the same in 44 clips and moved one frame later in four. Isolating the last mesh pass, all 48 peak frames stayed the same. The largest change was an uppercut on Kai, where the wrist moved 8.78 cm at peak to clear the head. Impact force is outside the scope of this test.
+
+**Walking on other bodies.** On 72 input files including related meshes, mean frontal upper-arm angle from the downward torso axis fell from 25.80° in the earlier sleeve fit to 24.81°. The number of files averaging above 30° fell from 20 to 14. Shoulder height stayed practically unchanged. Two extremely broad variants still averaged above 80°. Six short-armed variants increased peak abduction by more than 5°. Arm-to-body checks found no crossings in 33,938 samples on 71 measurable files. Other pairs still produced 4,057 hits on 27 files. These measurements do not establish natural-looking motion on every body.
+
+### Additional rig checks
+
+- **Rigify.** Two more Basic Human rigs were generated in Blender 5.3 from our test meshes. We reopened all four IK and FK walk outputs and checked 35 deformation bones over 120 frames each. This checks animation and finite transforms. Artist-customized control rigs remain experimental.
+- **VRoid.** Four [sample exports](https://github.com/arkavo-org/VRMMetalKit/blob/main/LICENSE-MODELS.md) cover three avatars and two VRM versions. Credits go to the pixiv VRoid Project and the sample authors in VRMMetalKit. Eight walks and jumps retained their metadata. The final pass reduced 523 key and 512 midpoint pair hits to zero. No sample assets are bundled.
+- **Numbered bipeds.** With identifying labels removed, accepted mappings rose from 18 to 21 of 22 inputs. All 461 reference roles on accepted inputs matched. One extra toe had no reference. On three anonymized Tripo rigs, the jumps had no remaining hits, but the walks retained 145 pair hits. The [UniRig examples](https://github.com/VAST-AI-Research/UniRig/tree/main/examples/skeleton) yielded 19 roles on the human skeleton and three rejected nonhumans. Those files lack skinned geometry.
+- **Metadata only.** On official [Genesis 8.1](https://github.com/daz3d/DazToUnity/blob/main/Test/QA-Test-Scene-01.duf) and [Genesis 9](https://github.com/daz3d/DazToRoblox/blob/main/DazLibraryFiles/People/Genesis%209/Characters/Genesis%209%20for%20Roblox%2001.duf) scene hierarchies, 23 roles and 22 ancestor relationships matched per figure. We checked 23 labels against the [Reallusion G3 mapping](https://github.com/Reallusion/cc_blender_tools/blob/main/rigify_mapping_data.py#L95). Full skinned DAZ and CC4 exports remain untested. DUF is not an input format.
+
+### Generation compared with 0.2.1
+
+![Qwen generation on an M4 Max across both motion checkpoints and two precision settings](generation.svg)
+
+We used 32 fresh processes with three calls each, two prompts, seed 42, 90 frames and 30 steps. The candidate and final wheel shared byte-identical generation modules and asset manifest. All 48 paired motion outputs matched exactly. Repeated timings varied in both directions. The compact profile reached a median peak process footprint of 0.947 GB in 0.3.0 across eight processes, with a range of 0.926–1.029 GB. File validation and imports preceded timing, and OS file caches were retained. Character transfer, GLB writing and Llama are outside this comparison.
 
 ### Earlier transfer and foot checks
 

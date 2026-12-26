@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1184" height="864" viewBox="0 0 1184 864" role="img" aria-labelledby="title"><title id="title">Sole drift and mesh crossings in 102 motion transfers</title><rect width="1184" height="864" rx="18" fill="#f7faf9"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="38" y="40" text-anchor="start" font-size="15" fill="#00776d" font-weight="700">KIMODO MLX    /    0.3.0     •     CHARACTER TRANSFER</text>
+<text x="38" y="85" text-anchor="start" font-size="34" fill="#162a34" font-weight="700">Foot contact and mesh clearance</text>
+<text x="38" y="118" text-anchor="start" font-size="18" fill="#48616b" font-weight="400">6 characters   ×   17 movements   ×   120 keys      /      30 fps      /      12,138 additional midpoints</text>
+<rect x="38" y="143" width="262.00" height="85" rx="4" fill="#e1f3ee"/>
+<text x="54" y="181" text-anchor="start" font-size="26" fill="#00776d" font-weight="700">0.90 cm/s</text>
+<text x="54" y="209" text-anchor="start" font-size="15" fill="#48616b" font-weight="400">Mean sole drift</text>
+<rect x="320" y="143" width="262.00" height="85" rx="4" fill="#eaf0f2"/>
+<text x="336" y="181" text-anchor="start" font-size="26" fill="#162a34" font-weight="700">−71.2%</text>
+<text x="336" y="209" text-anchor="start" font-size="15" fill="#48616b" font-weight="400">Change from raw transfer</text>
+<rect x="602" y="143" width="262.00" height="85" rx="4" fill="#eaf0f2"/>
+<text x="618" y="181" text-anchor="start" font-size="26" fill="#162a34" font-weight="700">4.73 mm</text>
+<text x="618" y="209" text-anchor="start" font-size="15" fill="#48616b" font-weight="400">Largest landing gap</text>
+<rect x="884" y="143" width="262.00" height="85" rx="4" fill="#e1f3ee"/>
+<text x="900" y="181" text-anchor="start" font-size="26" fill="#00776d" font-weight="700">0 / 12,240</text>
+<text x="900" y="209" text-anchor="start" font-size="15" fill="#48616b" font-weight="400">Keys with crossings after</text>
+<text x="38" y="272" text-anchor="start" font-size="21" fill="#162a34" font-weight="700">Mean sole drift   ·   cm/s</text>
+<text x="742" y="272" text-anchor="start" font-size="21" fill="#162a34" font-weight="700">Keys with a crossing</text>
+<text x="38" y="302" text-anchor="start" font-size="15" fill="#00776d" font-weight="700">Final</text>
+<rect x="86" y="293" width="25.00" height="7" rx="3.5" fill="#00776d"/>
+<text x="136" y="302" text-anchor="start" font-size="15" fill="#48616b" font-weight="400">Raw transfer</text>
+<rect x="240" y="293" width="25.00" height="7" rx="3.5" fill="#8da1aa"/>
+<text x="742" y="302" text-anchor="start" font-size="15" fill="#48616b" font-weight="400">Before the final mesh pass  →  After</text>
+<text x="38" y="334" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Run</text>
+<rect x="178" y="321" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="321" width="80.19" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="329" width="376.72" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="334" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">1.70</text>
+<text x="686" y="334" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">7.99</text>
+<rect x="742" y="323" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="323" width="35.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="334" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">54</text>
+<text x="1093" y="334" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="360" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Walk</text>
+<rect x="178" y="347" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="347" width="82.79" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="355" width="258.95" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="360" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">1.76</text>
+<text x="686" y="360" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">5.49</text>
+<rect x="742" y="349" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="349" width="14.91" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="360" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">23</text>
+<text x="1093" y="360" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="386" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Dance</text>
+<rect x="178" y="373" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="373" width="84.93" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="381" width="196.80" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="386" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">1.80</text>
+<text x="686" y="386" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">4.18</text>
+<rect x="742" y="375" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="375" width="0.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="386" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">0</text>
+<text x="1093" y="386" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="412" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Punch</text>
+<rect x="178" y="399" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="399" width="56.43" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="407" width="178.49" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="412" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">1.20</text>
+<text x="686" y="412" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">3.79</text>
+<rect x="742" y="401" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="401" width="143.90" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="412" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">222</text>
+<text x="1093" y="412" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="438" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">SideKick</text>
+<rect x="178" y="425" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="425" width="49.66" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="433" width="162.21" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="438" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">1.05</text>
+<text x="686" y="438" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">3.44</text>
+<rect x="742" y="427" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="427" width="93.34" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="438" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">144</text>
+<text x="1093" y="438" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="464" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Elbow</text>
+<rect x="178" y="451" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="451" width="32.78" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="459" width="153.75" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="464" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.70</text>
+<text x="686" y="464" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">3.26</text>
+<rect x="742" y="453" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="453" width="207.42" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="464" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">320</text>
+<text x="1093" y="464" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="490" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">JumpingJack</text>
+<rect x="178" y="477" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="477" width="61.09" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="485" width="152.16" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="490" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">1.30</text>
+<text x="686" y="490" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">3.23</text>
+<rect x="742" y="479" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="479" width="1.94" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="490" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">3</text>
+<text x="1093" y="490" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="516" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Hook</text>
+<rect x="178" y="503" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="503" width="46.58" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="511" width="148.45" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="516" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.99</text>
+<text x="686" y="516" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">3.15</text>
+<rect x="742" y="505" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="505" width="51.86" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="516" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">80</text>
+<text x="1093" y="516" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="542" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">KneeStrike</text>
+<rect x="178" y="529" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="529" width="32.19" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="537" width="128.29" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="542" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.68</text>
+<text x="686" y="542" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">2.72</text>
+<rect x="742" y="531" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="531" width="0.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="542" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">0</text>
+<text x="1093" y="542" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="568" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">FrontKick</text>
+<rect x="178" y="555" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="555" width="40.84" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="563" width="123.80" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="568" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.87</text>
+<text x="686" y="568" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">2.63</text>
+<rect x="742" y="557" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="557" width="86.21" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="568" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">133</text>
+<text x="1093" y="568" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="594" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Squat</text>
+<rect x="178" y="581" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="581" width="24.99" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="589" width="123.21" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="594" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.53</text>
+<text x="686" y="594" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">2.61</text>
+<rect x="742" y="583" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="583" width="18.80" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="594" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">29</text>
+<text x="1093" y="594" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="620" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">HighKick</text>
+<rect x="178" y="607" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="607" width="29.10" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="615" width="121.01" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="620" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.62</text>
+<text x="686" y="620" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">2.57</text>
+<rect x="742" y="609" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="609" width="33.71" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="620" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">52</text>
+<text x="1093" y="620" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="646" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Lunge</text>
+<rect x="178" y="633" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="633" width="31.13" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="641" width="113.40" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="646" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.66</text>
+<text x="686" y="646" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">2.41</text>
+<rect x="742" y="635" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="635" width="0.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="646" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">0</text>
+<text x="1093" y="646" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="672" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Uppercut</text>
+<rect x="178" y="659" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="659" width="21.93" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="667" width="108.08" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="672" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.47</text>
+<text x="686" y="672" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">2.29</text>
+<rect x="742" y="661" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="661" width="269.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="672" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">415</text>
+<text x="1093" y="672" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="698" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Jump</text>
+<rect x="178" y="685" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="685" width="32.42" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="693" width="93.04" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="698" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.69</text>
+<text x="686" y="698" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">1.97</text>
+<rect x="742" y="687" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="687" width="0.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="698" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">0</text>
+<text x="1093" y="698" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="724" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Wave</text>
+<rect x="178" y="711" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="711" width="11.76" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="719" width="53.35" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="724" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.25</text>
+<text x="686" y="724" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">1.13</text>
+<rect x="742" y="713" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="713" width="0.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="724" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">0</text>
+<text x="1093" y="724" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="750" text-anchor="start" font-size="16" fill="#162a34" font-weight="500">Idle</text>
+<rect x="178" y="737" width="377.00" height="14" rx="4" fill="#e6edee"/>
+<rect x="178" y="737" width="3.61" height="7" rx="3.5" fill="#00776d"/>
+<rect x="178" y="745" width="13.51" height="5" rx="2.5" fill="#8da1aa"/>
+<text x="625" y="750" text-anchor="end" font-size="16" fill="#00776d" font-weight="700">0.08</text>
+<text x="686" y="750" text-anchor="end" font-size="16" fill="#48616b" font-weight="400">0.29</text>
+<rect x="742" y="739" width="269.00" height="10" rx="4" fill="#e6edee"/>
+<rect x="742" y="739" width="0.00" height="10" rx="4" fill="#8da1aa"/>
+<text x="1074" y="750" text-anchor="end" font-size="16" fill="#162a34" font-weight="500">0</text>
+<text x="1093" y="750" text-anchor="start" font-size="16" fill="#00776d" font-weight="700">→  0</text>
+<text x="38" y="802" text-anchor="start" font-size="16" fill="#48616b" font-weight="400">Sole drift compares raw transfer with foot lock, smoothing at 0.7 and stabilization. Each clip has equal weight.</text>
+<text x="38" y="828" text-anchor="start" font-size="16" fill="#48616b" font-weight="400">The last pass cleared crossings on 1,475 keys. Checks cover selected regions on these six rigs at keys and midpoints.</text>
+</g></svg>

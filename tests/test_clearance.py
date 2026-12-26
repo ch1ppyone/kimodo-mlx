@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
-from test_characters import store
+from test_characters import store, track
 from test_limbs import pose
 
 from kimodo_mlx import clearance, limbs
@@ -132,3 +132,108 @@ def test_reach_in_front_moves_forward_not_across_the_chest(rigged):
     shift = after["LeftForeArm"] - before["LeftForeArm"]
     assert np.all(after["LeftForeArm"][:, 2] > 0.23)
     assert np.all(shift[:, 2] > abs(shift[:, 0]))
+
+
+@pytest.fixture
+def collared(rigged):
+    f = rigged
+    nodes = f.doc["nodes"]
+    chest, arm = (f.rig.names.index(k) for k in ("Chest", "LeftArm"))
+    nodes[chest]["children"].remove(arm)
+    nodes[chest]["children"].append(len(nodes))
+    nodes.append({"name": "mixamorig:LeftShoulder", "children": [arm], "translation": [0.03, 0.15, 0]})
+    nodes[arm]["translation"] = [0.17, 0, 0]
+    f.doc["skins"][0]["joints"].append(len(nodes) - 1)
+    del f.doc["skins"][0]["inverseBindMatrices"]
+    f.rig.names.append("LeftShoulder")
+    f.rig.rest = np.vstack([f.rig.rest, [0.03, 0.45, 0]])
+    f.rig.parents[arm] = len(f.rig.names) - 1
+    f.rig.parents = np.append(f.rig.parents, chest)
+    store(f.path, f.doc, f.raw)
+    return f
+
+
+@pytest.mark.parametrize("loop", [False, True])
+def test_jacket_fit_exports_a_constant_attachment_and_keeps_link_lengths(collared, loop):
+    t, _, _ = pose(collared, 3)
+    jacket(t, 0.32)
+    for k in ("LeftArm", "LeftForeArm"):
+        collared.clip["global_rot_mats"][:, t.indices[k]] = Rotation.from_euler(
+            "z", [[-90], [-80], [-85]], degrees=True
+        ).as_matrix()
+    clip = {k: np.concatenate([v] * 8) for k, v in collared.clip.items()}
+    plain = t.prepare(clip)
+    take = t.prepare(clip, stabilize=True, loop=loop)
+    t.write(collared.out, {"Test": take})
+    arm = t.roles["LeftShoulder"]
+    assert set(take.branch_translations) == {arm}
+    xyz = track(Character(collared.out), arm, "translation")
+    original = t.rest["LeftShoulder"] - t.rest["Chest"]
+    assert len(xyz) == len(take.translation)
+    assert np.all(xyz == xyz[0])
+    assert xyz[0, 0] > original[0] and xyz[0, 1] < original[1]
+    np.testing.assert_allclose(np.linalg.norm(xyz, axis=1), np.linalg.norm(original), atol=1e-7)
+    assert take.metrics["stability"]["shoulder_shift_cm"] == pytest.approx(
+        np.linalg.norm(xyz[0] - original) * 100
+    )
+    assert not plain.branch_translations and not t.prepare(clip).branch_translations
+    np.testing.assert_array_equal(t.rest["LeftShoulder"] - t.rest["Chest"], original)
+
+
+def test_an_overhead_gesture_does_not_move_the_shoulder_attachment(collared):
+    t, _, _ = pose(collared, 3)
+    jacket(t, 0.32)
+    for k in ("LeftArm", "LeftForeArm"):
+        collared.clip["global_rot_mats"][:, t.indices[k]] = Rotation.from_euler(
+            "z", 90, degrees=True
+        ).as_matrix()
+    take = t.prepare(collared.clip, stabilize=True)
+    assert not take.branch_translations
+    assert "shoulder_shift_cm" not in take.metrics["stability"]
+
+
+def test_a_thigh_weighted_jacket_hem_is_part_of_the_sleeve_profile(rigged):
+    t, root, d = pose(rigged, 5)
+    jacket(t, 0.29)
+    ((xyz, joints, *_),) = t.character.skin()
+    joints[:-3, 0] = t.roles["LeftLeg"]
+    xyz[:-3, 1] -= 0.24
+    for k in ("LeftArm", "LeftForeArm"):
+        d[k][:] = Rotation.from_euler("z", -90, degrees=True).as_matrix()
+    before = t._positions(root, d)
+    clearance.adjust(t, root, d, limbs._torso(before, t.rest), 0.4)
+    after = t._positions(root, d)
+    assert np.all((after["LeftForeArm"] + d["LeftForeArm"] @ [0, -0.04, 0])[:, 0] > 0.29)
+
+
+def test_lower_arm_angle_with_a_clavicle_and_no_new_contact(collared):
+    t, root, source = pose(collared, 11)
+    jacket(t, 0.32)
+    for k in ("LeftArm", "LeftForeArm"):
+        source[k][:] = Rotation.from_euler("z", -90, degrees=True).as_matrix()
+    guard = {k: v.copy() for k, v in source.items()}
+    limbs.stabilize(t, root, guard)
+    before = t._positions(root, guard)
+    anchors = {}
+    limbs.stabilize(t, root, source, anchors)
+    after = t._positions(root, source, anchors)
+    assert np.all(after["LeftArm"][:, 1] < before["LeftArm"][:, 1])
+    assert np.all(
+        (after["LeftForeArm"] - after["LeftArm"])[:, 0] < (before["LeftForeArm"] - before["LeftArm"])[:, 0]
+    )
+    inside = after["LeftForeArm"] + source["LeftForeArm"] @ [0, -0.04, 0]
+    assert np.all(inside[:, 0] > 0.32)
+    np.testing.assert_array_equal(source["LeftHand"], guard["LeftHand"])
+
+
+@pytest.mark.parametrize("joint", [[0.10, 0.15, 0], [0.07, 0.055, 0]])
+def test_a_wide_or_shallow_shoulder_keeps_its_attachment(collared, joint):
+    t, root, d = pose(collared, 3)
+    t.rest["LeftShoulder"] = t.rest["Chest"] + joint
+    jacket(t, 0.32)
+    for k in ("LeftArm", "LeftForeArm"):
+        d[k][:] = Rotation.from_euler("z", -90, degrees=True).as_matrix()
+    anchors = {}
+    stats = limbs.stabilize(t, root, d, anchors)
+    assert not anchors
+    assert stats["sleeve_wrist_shift_cm"] > 0

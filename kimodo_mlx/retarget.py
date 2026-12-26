@@ -167,13 +167,14 @@ class Retarget:
         self.markers = [k for k in MARKERS if k in rest]
         self.mask = [MARKERS.index(k) for k in self.markers]
 
-    def _positions(self, root, deltas):
+    def _positions(self, root, deltas, anchors=None):
         positions = {"Hips": root}
 
         def joint(k):
             if k not in positions:
                 p = self.parent[k]
-                positions[k] = joint(p) + deltas[p] @ (self.rest[k] - self.rest[p])
+                origin = anchors.get(k, self.rest[k]) if anchors else self.rest[k]
+                positions[k] = joint(p) + deltas[p] @ (origin - self.rest[p])
             return positions[k]
 
         for k in self.roles:
@@ -214,7 +215,7 @@ class Retarget:
         support = [joint(i)[:, 1] - rig.rest[i, 1] for i, k in enumerate(rig.names) if k in MARKERS]
         return np.maximum(np.min(support, axis=0) + rig.rest[:, 1].min(), 0) * self.scale
 
-    def _stabilize(self, root, deltas, flags, flight):
+    def _stabilize(self, root, deltas, flags, flight, anchors):
         p = self._positions(root, deltas)
         for side in SIDES:
             ids = [i for i, k in enumerate(self.markers) if k.startswith(side)]
@@ -228,7 +229,7 @@ class Retarget:
                     deltas[leg][t] = solved[0] @ deltas[leg][t]
                     deltas[shin][t] = solved[1] @ deltas[shin][t]
 
-        ground.adjust(self, root, deltas, flags, flight)
+        ground.adjust(self, root, deltas, flags, flight, anchors)
 
     def bake(self, clip, output, *, name="Kimodo", **options):
         """Write one new action. Reuse prepare and write for multiple actions."""
@@ -269,14 +270,15 @@ class Retarget:
             raise ValueError("Expected six boolean contact flags per frame")
         flags = flags[:, self.mask]
         extra = {}
+        anchors = {}
         if smooth:
             smooth_motion(root, deltas, smooth)
         if stabilize:
             from .limbs import stabilize as adjust_limbs
 
-            extra["stability"] = adjust_limbs(self, root, deltas)
+            extra["stability"] = adjust_limbs(self, root, deltas, anchors)
         if foot_lock:
-            self._stabilize(root, deltas, flags, self._flight(rot, pos) * ~flags.any(axis=1))
+            self._stabilize(root, deltas, flags, self._flight(rot, pos) * ~flags.any(axis=1), anchors)
         if loop or in_place:
             from .cycles import finish
 
@@ -297,13 +299,17 @@ class Retarget:
             parent = _rotation(c.world[c.parent.get(i)])
             inherited = np.eye(3) if i in self.detached else deltas.get(self.parent[role], np.eye(3))
             local[i] = parent.T @ inherited.swapaxes(-1, -2) @ deltas[role] @ _rotation(c.world[i])
-        p = self._positions(root, deltas)
+        p = self._positions(root, deltas, anchors)
 
         def translation(i, world):
             inv = np.linalg.inv(c.world[c.parent.get(i)])
             return world @ inv[:3, :3].T + inv[:3, 3]
 
         branches = {i: translation(i, p[role]) for i, role in self.detached.items()}
+        for role, origin in anchors.items():
+            i = self.roles[role]
+            if i not in self.detached:
+                branches[i] = np.broadcast_to(translation(i, origin), root.shape)
         for i, role in self.followers.items():
             parent = _rotation(c.world[c.parent.get(i)])
             local[i] = parent.T @ deltas[role] @ _rotation(c.world[i])

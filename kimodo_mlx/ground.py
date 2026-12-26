@@ -162,7 +162,7 @@ def _plant(target, root, deltas, flags):
                 deltas[shin][t] = solved[1] @ deltas[shin][t]
 
 
-def adjust(target, root, deltas, flags, flight):
+def adjust(target, root, deltas, flags, flight, anchors=None):
     """Keep source flight height, then shorten a crouch if upper geometry crosses the floor."""
     if flags.any():
         _plant(target, root, deltas, flags)
@@ -171,13 +171,13 @@ def adjust(target, root, deltas, flags, flight):
     weight = np.convolve(np.pad(active.astype(float), 2, mode="edge"), [0.1, 0.2, 0.4, 0.2, 0.1], "valid")
     root[:, 1] -= np.minimum(gap - flight, 0) + active * weight * np.maximum(gap, 0)
     skin = target._skin
-    positions = target._positions(root, deltas)
+    positions = target._positions(root, deltas, anchors)
     deficit = np.maximum(0, -skin.bottom(skin.body, positions, deltas))
     if deficit.max() > 1e-6:
         _extend(positions, deltas, root, deficit)
         # Recheck shin-weighted vertices after changing knee flexion. If a body
         # part still cannot clear the floor at full reach, keep the mesh above it.
-        corrected = target._positions(root, deltas)
+        corrected = target._positions(root, deltas, anchors)
         shoes = skin.bottom(skin.soles, corrected, deltas) - flight
         body = skin.bottom(skin.body, corrected, deltas)
         root[:, 1] -= np.minimum(0, np.minimum(shoes, body))

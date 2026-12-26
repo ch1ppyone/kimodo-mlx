@@ -271,7 +271,55 @@ def _guard_arm(points, deltas, side, torso, shape):
     return hits, int((distance < 1).sum()), skin_before, skin_after
 
 
-def stabilize(target, root, deltas):
+def _settle(target, root, deltas, source, points, basis, width):
+    """Fit one shoulder attachment per side and clip to avoid pumping with every stride."""
+    guarded = target._positions(root, deltas)
+    anchors = {}
+    for i, side in enumerate(("Left", "Right"), 1):
+        if not np.any(target._sleeves[0] == i):
+            continue
+        arm, elbow = side + "Arm", side + "ForeArm"
+        shoulder = side + "Shoulder"
+        if target.parent[arm] != shoulder:
+            continue
+        parent = target.parent[shoulder]
+        if parent not in ("Chest", "Spine2", "Spine1"):
+            continue
+        sign = 1 if i == 1 else -1
+        up = basis[:, :, 1]
+        upper = _unit(points[elbow] - points[arm])
+        hanging = np.clip((-np.sum(upper * up, axis=1) - 0.34) / 0.44, 0, 1)
+        lateral = np.sum((guarded[elbow] - points[elbow]) * basis[:, :, 0], axis=1) * sign
+        need = min(0.33 * width, 0.9 * np.percentile(lateral * hanging, 75))
+
+        # Move on the sphere about the chest, preserving the original link length.
+        axis = target.basis[:, 0] * sign
+        link = target.rest[shoulder] - target.rest[parent]
+        radius, x = np.linalg.norm(link), link @ axis
+        step = min(need, 0.8 * (radius - x))
+        # Only relocate an inward attachment, closer to the midline than the shoulder tip.
+        if x >= width / 4 or step < 0.025 * width or link[1] <= 0:
+            continue
+        along = _unit(link - x * axis)
+        shift = (x + step) * axis + np.sqrt(max(0, radius**2 - (x + step) ** 2)) * along - link
+        # Keep the original socket if lowering or pulling it back costs more than the lateral gain.
+        if np.linalg.norm(shift - step * axis) > step:
+            continue
+        anchors[shoulder] = target.rest[shoulder] + shift
+        length = np.linalg.norm(target.rest[arm] - target.rest[shoulder])
+        drop = -np.sum((deltas[parent] @ shift) * up, axis=1)
+        angle = np.clip(0.7 * drop / max(length, 1e-6), 0, 0.42)
+        turn = Rotation.from_rotvec(sign * basis[:, :, 2] * angle[:, None])
+        deltas[shoulder] = turn.as_matrix() @ deltas[shoulder]
+
+        # Recover the original swing where the arm hangs, keeping intentional reaches.
+        for key in (arm, elbow):
+            undo = Rotation.from_matrix(source[key] @ deltas[key].swapaxes(1, 2)).as_rotvec()
+            deltas[key] = Rotation.from_rotvec(undo * hanging[:, None]).as_matrix() @ deltas[key]
+    return anchors
+
+
+def stabilize(target, root, deltas, anchors=None):
     """Edit world rotation deltas in place and count individual side-frames."""
     points = target._positions(root, deltas)
     elbows = knees = before = after = skin_before = skin_after = 0
@@ -280,6 +328,7 @@ def stabilize(target, root, deltas):
         elbows += _bend(points, deltas, side + "Arm", side + "ForeArm", side + "Hand")
     torso = _torso(points, target.rest)
     shape = _envelope(target, points, deltas, torso)
+    source = deltas.copy()
     for side in ("Left", "Right"):
         raw, remaining, raw_skin, remaining_skin = _guard_arm(points, deltas, side, torso, shape)
         skin_before += raw_skin
@@ -289,5 +338,20 @@ def stabilize(target, root, deltas):
     stats = {"arm_hits_before": before, "arm_hits_after": after, "elbow_fixes": elbows, "knee_fixes": knees}
     if shape:
         stats.update(skin_hits_before=skin_before, skin_hits_after=skin_after)
-        stats.update(clearance.adjust(target, root, deltas, torso, shape[-1]))
+        width = shape[-1]
+        initial = deltas.copy()
+        stats.update(clearance.adjust(target, root, deltas, torso, width))
+        if anchors is not None and target._sleeves:
+            anchors.update(_settle(target, root, deltas, source, points, torso[1], width))
+            if anchors:
+                clearance.adjust(target, root, deltas, torso, width, anchors)
+                start = target._positions(root, initial)
+                end = target._positions(root, deltas, anchors)
+                stats["sleeve_wrist_shift_cm"] = 100 * max(
+                    float(np.linalg.norm(end[k] - start[k], axis=1).max())
+                    for k in ("LeftHand", "RightHand")
+                )
+                stats["shoulder_shift_cm"] = 100 * max(
+                    float(np.linalg.norm(v - target.rest[k])) for k, v in anchors.items()
+                )
     return stats

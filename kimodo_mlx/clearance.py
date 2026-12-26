@@ -5,7 +5,7 @@ from scipy.ndimage import gaussian_filter1d, maximum_filter
 from scipy.spatial.transform import Rotation
 
 _REGIONS = (
-    ("Hips", "Spine1", "Spine2", "Chest"),
+    ("Hips", "Spine1", "Spine2", "Chest", "LeftLeg", "RightLeg"),
     ("LeftForeArm", "LeftHand"),
     ("RightForeArm", "RightHand"),
 )
@@ -38,7 +38,7 @@ def _samples(target, width):
             pairs = np.vstack((np.repeat(np.arange(len(ids))[:, None], 2, axis=1), edges))
             x = local[pairs].mean(axis=1)
             if region == 0:
-                valid = (np.abs(x[:, ::2]) < 1.1).all(1) & (x[:, 1] > -0.45) & (x[:, 1] < height + 0.1)
+                valid = (np.abs(x[:, ::2]) < 1.22).all(1) & (x[:, 1] > -1.0) & (x[:, 1] < height + 0.1)
                 x, pairs = x[valid], pairs[valid]
             if len(x):
                 parts.append((x, pairs, ids, joints, weights, rest))
@@ -106,8 +106,8 @@ def _cost(links, reach):
     bend = np.concatenate([axis, -axis], axis=1)[:, :, None]
     return np.linalg.inv(
         np.eye(6)
-        + 0.20 * np.kron([[1, -1], [-1, 1]], np.eye(3))
-        + 6 * jac.transpose(0, 2, 1) @ jac
+        + 1.2 * np.kron([[1, -1], [-1, 1]], np.eye(3))
+        + 1.6 * jac.transpose(0, 2, 1) @ jac
         + 5 * bend @ bend.transpose(0, 2, 1)
     )
 
@@ -141,7 +141,7 @@ def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign):
         normal = np.where(across[frames, worst, None], basis[:, :, 2], outward)
         jac = np.cross(levers, normal[:, None]).reshape(-1, 6) / width
         direction = (cost @ jac[:, :, None])[:, :, 0]
-        step = np.where(overlap > 0, overlap + 0.05, 0) / (0.002 + (jac * direction).sum(1))
+        step = np.where(overlap > 0, overlap + 0.037, 0) / (0.002 + (jac * direction).sum(1))
         correction = (direction * step[:, None]).reshape(-1, 2, 3)
         angle += gaussian_filter1d(correction, 2.5, axis=0, mode="nearest")
         angle /= np.maximum(
@@ -156,8 +156,8 @@ def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign):
 
     # Spread short peaks over neighboring frames before filtering so contacts do not reappear.
     mag = np.linalg.norm(angle, axis=2).max(1)
-    peak = maximum_filter(mag, 9)
-    angle *= np.minimum(1.4, 1.035 * peak / np.maximum(mag, 1e-8))[:, None, None]
+    peak = maximum_filter(mag, 7)
+    angle *= np.minimum(1.4, 1.018 * peak / np.maximum(mag, 1e-8))[:, None, None]
     for _ in range(5):
         angle = gaussian_filter1d(angle, 1.8, axis=0, mode="nearest")
         if np.linalg.norm(np.diff(angle, axis=0), axis=2).max(initial=0) < np.deg2rad(2.4):
@@ -172,6 +172,8 @@ def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign):
     rot = _rotation(angle / np.maximum(1, scale)[:, None, None])
     # Very wide garments and quick changes of direction can leave a trapped elbow.
     _, _, depth, across = gaps(rot)
+    # Reserve part of a grid cell for the unsampled strip between sleeve vertices.
+    depth = np.where(across, depth, depth + 0.03)
     if depth.max() <= 0:
         return rot
     side_gap = np.where(across, 0, depth).max(1)
@@ -190,7 +192,7 @@ def _solve(links, vectors, fixed, basis, width, surface, front, grid, sign):
     return rot
 
 
-def adjust(target, root, deltas, torso, width):
+def adjust(target, root, deltas, torso, width, anchors=None):
     if not hasattr(target, "_sleeves"):
         try:
             target._sleeves = _samples(target, width)
@@ -212,7 +214,7 @@ def adjust(target, root, deltas, torso, width):
             np.clip(yz[:, :, 1] + cols // 2, 0, cols - 1).astype(int),
         )
 
-    p = target._positions(root, deltas)
+    p = target._positions(root, deltas, anchors)
     vertices = np.zeros((len(root), len(part), 3))
     for k, ids, weights, offsets in groups:
         vertices[:, ids] += (p[k] - origin)[:, None] * weights + offsets @ deltas[k].swapaxes(1, 2)
@@ -226,6 +228,8 @@ def adjust(target, root, deltas, torso, width):
     front = profile(trunk[:, :, ::-1], 1)
     peak = 0.0
     for i, side in enumerate(("Left", "Right"), 1):
+        if anchors and side + "Shoulder" not in anchors:
+            continue
         active = part == i
         if not active.any():
             continue

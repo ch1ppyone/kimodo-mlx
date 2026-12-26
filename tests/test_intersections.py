@@ -80,7 +80,8 @@ def test_missing_pairs_are_reported_and_do_not_change_pose(rigged):
         np.testing.assert_array_equal(a.rotations[k], b.rotations[k])
 
 
-def test_wide_boots_preserve_knee_bend_and_contact(rigged):
+@pytest.mark.parametrize("scale", [3, 4.25])
+def test_wide_boots_preserve_knee_bend_and_contact(rigged, scale):
     t, root, d = pose(rigged, 6)
     p = t._positions(root, d)
     location = p["LeftFoot"][0] - [0.1, 0, 0]
@@ -88,7 +89,7 @@ def test_wide_boots_preserve_knee_bend_and_contact(rigged):
     two_parts(
         t,
         patch(t, location + PANEL[:, [2, 1, 0]], "LeftFoot"),
-        patch(t, location + TIP[:, [2, 1, 0]] * [3, 1, 1], "RightFoot"),
+        patch(t, location + TIP[:, [2, 1, 0]] * [scale, 1, 1], "RightFoot"),
     )
     report = correct(t, root, d, {}, loop=True)
     assert report["keys_after"] == report["midpoints_after"] == 0
@@ -97,6 +98,69 @@ def test_wide_boots_preserve_knee_bend_and_contact(rigged):
         after = t._positions(root, d)
         np.testing.assert_allclose(after[side + "Foot"][:, 1:], p[side + "Foot"][:, 1:], atol=1e-6)
         np.testing.assert_allclose(d[side + "Leg"][0], d[side + "Leg"][-1], atol=1e-12)
+
+
+def test_coat_clearance_in_a_shallow_bend_preserves_both_ankles(rigged):
+    t, root, d = pose(rigged, 7)
+    for side in ("Left", "Right"):
+        d[side + "Shin"][:] = Rotation.from_euler("x", 0.65).as_matrix()
+    before = t._positions(root, d)
+    ankle = before["LeftFoot"][0]
+    assert before["LeftLeg"][0, 1] - ankle[1] > 0.78 * 0.85
+    two_parts(
+        t,
+        patch(t, ankle + PANEL[:, [0, 2, 1]], "Hips"),
+        patch(t, t.rest["LeftFoot"] + TIP[:, [0, 2, 1]] * 0.2, "LeftFoot"),
+    )
+    report = correct(t, root, d, {})
+    assert report["keys_before"] == 7 and report["midpoints_before"] == 6
+    assert report["keys_after"] == report["midpoints_after"] == 0
+    assert 0 < report["pelvis_lift_cm"] <= 3.5
+    after = t._positions(root, d)
+    for side in ("Left", "Right"):
+        np.testing.assert_allclose(after[side + "Foot"], before[side + "Foot"], atol=1e-6)
+
+
+def test_sleeve_clears_the_lower_leg_without_moving_the_foot(rigged):
+    t, root, d = pose(rigged, 5)
+    turn = Rotation.from_euler("z", -90, degrees=True).as_matrix()
+    for k in ("LeftArm", "LeftForeArm", "LeftHand"):
+        d[k][:] = turn
+    before = t._positions(root, d)
+    two_parts(
+        t,
+        patch(t, before["LeftHand"][0] + PANEL[:, [2, 1, 0]], "LeftFoot"),
+        patch(t, t.rest["LeftHand"] + TIP[:, [2, 1, 0]] @ turn * 0.3, "LeftHand"),
+    )
+    report = correct(t, root, d, {})
+    assert report["keys_before"] == 5 and report["midpoints_before"] == 4
+    assert report["keys_after"] == report["midpoints_after"] == 0
+    after = t._positions(root, d)
+    np.testing.assert_array_equal(after["LeftFoot"], before["LeftFoot"])
+    assert np.all(after["LeftHand"][:, 0] > before["LeftHand"][:, 0])
+
+
+def test_knee_can_turn_inside_a_coat_without_rolling_the_boot(rigged):
+    t, root, d = pose(rigged, 5)
+    bend = Rotation.from_euler("x", 0.65).as_matrix()
+    for side in ("Left", "Right"):
+        d[side + "Shin"][:] = bend
+    before = t._positions(root, d)
+    # The vertical side seam is too tall to clear by lifting the pelvis.
+    two_parts(
+        t,
+        patch(t, before["LeftShin"][0] + PANEL[:, [2, 1, 0]], "Hips"),
+        patch(t, t.rest["LeftShin"] + TIP[:, [2, 1, 0]] @ bend * 0.63, "LeftShin"),
+    )
+    report = correct(t, root, d, {})
+    assert report["keys_before"] == 5 and report["midpoints_before"] == 4
+    assert report["keys_after"] == report["midpoints_after"] == 0
+    assert -2.2 < report["stance_cm"] < 0
+    after = t._positions(root, d)
+    for side in ("Left", "Right"):
+        foot = side + "Foot"
+        np.testing.assert_allclose(after[foot][:, 1:], before[foot][:, 1:], atol=1e-6)
+        np.testing.assert_array_equal(d[foot], np.tile(np.eye(3), (5, 1, 1)))
 
 
 def test_unresolved_crossing_keeps_original_pose(rigged):

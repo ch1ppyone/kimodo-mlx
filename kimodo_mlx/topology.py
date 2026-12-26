@@ -1,13 +1,13 @@
 """Conservative inference for anonymous, connected, Y-up biped skins."""
 
 import re
-from itertools import pairwise
+from itertools import combinations, pairwise
 
 import numpy as np
 
 # UniRig uses bone_{i} when no anatomical labels are available. The numbers
 # identify joints, but need not be sequential or encode their anatomical order.
-_GENERIC = re.compile(r"(?:bone|joint|jnt)(?:[_. -]?\d+)?|\d+", re.IGNORECASE)
+_GENERIC = re.compile(r"(?:(?:bone|joint|jnt)(?:[_. -]?\d+)?|\d+)(?:\.\d{3})?(?:_end)?", re.IGNORECASE)
 
 
 def _paired(a, b):
@@ -42,7 +42,7 @@ def infer(character) -> dict[str, int]:
         return path
 
     hips = chain(roots[0])[-1]
-    if len(children[hips]) != 3:
+    if len(children[hips]) not in (3, 4):
         return {}
     p = {i: character.world[i][:3, 3] for i in names}
     if not np.isfinite(list(p.values())).all():
@@ -51,19 +51,32 @@ def infer(character) -> dict[str, int]:
     def length(a, b):
         return np.linalg.norm(p[b] - p[a])
 
-    legs, torso = [], []
-    for start in children[hips]:
-        path = chain(start)
-        if len(path) >= 3 and all(p[a][1] - p[b][1] > 0.65 * length(a, b) for a, b in pairwise(path[:3])):
-            legs.append(path)
-        else:
-            torso.append(path)
-    if len(legs) != 2 or len(legs[0]) != len(legs[1]) or not 3 <= len(legs[0]) <= 5:
+    paths = [chain(start) for start in children[hips]]
+    trunks = [path for path in paths if len(children[path[-1]]) == 3]
+    if len(trunks) != 1:
         return {}
-    spine = torso[0]
+    spine = trunks[0]
+    paths.remove(spine)
+    if len(spine) > 5 or any(children[path[-1]] for path in paths):
+        return {}
+    # A tail may also point down. Require a unique pair of opposite legs.
+    descending = [
+        path
+        for path in paths
+        if 3 <= len(path) <= 5
+        and all(p[a][1] - p[b][1] > 0.65 * length(a, b) for a, b in pairwise(path[:3]))
+    ]
+    pairs = [
+        [a, b]
+        for a, b in combinations(descending, 2)
+        if len(a) == len(b)
+        and np.linalg.norm(((p[a[0]] + p[b[0]]) / 2 - p[hips])[::2])
+        <= 0.35 * np.linalg.norm((p[a[0]] - p[b[0]])[::2])
+    ]
+    if len(pairs) != 1:
+        return {}
+    legs = pairs[0]
     chest = spine[-1]
-    if len(spine) > 5 or len(children[chest]) != 3 or any(children[path[-1]] for path in legs):
-        return {}
     if not all(p[b][1] > p[a][1] for a, b in pairwise([hips, *spine])):
         return {}
     for j in (0, 1):
@@ -76,9 +89,6 @@ def infer(character) -> dict[str, int]:
         0.08 * leg_length < width < 1.1 * leg_length
         and 0.2 * leg_length < p[chest][1] - p[hips][1] < 1.4 * leg_length
     ):
-        return {}
-    middle = (p[legs[0][0]] + p[legs[1][0]]) / 2
-    if np.linalg.norm((middle - p[hips])[::2]) > 0.35 * width:
         return {}
     if any(abs(p[leg[0]][1] - p[hips][1]) > 0.35 * leg_length for leg in legs):
         return {}
@@ -106,10 +116,32 @@ def infer(character) -> dict[str, int]:
     def lateral(i):
         return (p[i] - p[hips]) @ axis
 
+    for path in paths:
+        if path in legs:
+            continue
+        # Ignore only an unbranched central appendage extending behind the pelvis.
+        rear = np.cross([0, 1, 0], axis)
+        if (
+            len(path) < 2
+            or abs(lateral(path[0])) > 0.25 * width
+            or any((p[i] - p[hips]) @ rear < 0.04 * leg_length for i in path)
+        ):
+            return {}
     if any(abs(lateral(i)) > 0.25 * width for i in spine):
         return {}
     branches = sorted(children[chest], key=lateral)
     head = chain(branches[1])
+    if len(head) == 1 and len(children[head[0]]) == 2:
+        # Some necks carry a short twist helper parallel to the head joint.
+        neck = head[0]
+        tip, skull = sorted(children[neck], key=lambda i: length(neck, i))
+        if (
+            not children[tip]
+            and len(children[skull]) >= 2
+            and length(neck, tip) < 0.75 * length(neck, skull)
+            and (p[tip] - p[neck]) @ (p[skull] - p[neck]) > 0.95 * length(neck, tip) * length(neck, skull)
+        ):
+            head.append(skull)
     if not 1 <= len(head) <= 3 or any(abs(lateral(i)) > 0.3 * width for i in head[:2]):
         return {}
     if len(head) == 3:

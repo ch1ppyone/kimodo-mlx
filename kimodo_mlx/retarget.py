@@ -9,7 +9,7 @@ import numpy as np
 from . import ground, rigify, topology, vrm
 from .footwork import MARKERS, _offsets, _solve, _swing
 from .glb import Character
-from .quality import dynamics
+from .quality import assess, dynamics
 from .quality import smooth as smooth_motion
 from .rigs import normalized, remap_smpl
 
@@ -338,4 +338,9 @@ class Retarget:
             "p95_slide_cm_s": float(np.percentile(values, 95)) if values.size else None,
             "marker_below_rest_cm": float(max(0, -clearance.min()) * 100),
         }
+        if foot_lock:
+            metrics["soles"] = ground.support_metrics(
+                self, p, deltas, flags, extra["travel_xz_m"] if in_place else [0, 0]
+            )
+        metrics["quality"] = assess(metrics)
         return Take(translation(self.roles["Hips"], root), local, metrics, branches)

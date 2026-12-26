@@ -118,13 +118,14 @@ def export(target, jobs, a, load_pipeline):
             winner = 0
             if len(candidates) > 1:
                 metrics = [take.metrics for take in candidates]
-                scores = ranker.costs(model, metrics) if model else rank(metrics)
-                if model:
-                    details["ranker"] = (
-                        "default (missing contacts)"
-                        if ranker.missing_contacts(metrics)
-                        else model["target"]
-                    )
+                if model and not ranker.missing_contacts(metrics):
+                    details["ranker"] = model["target"]
+                    scores = ranker.costs(model, metrics)
+                else:
+                    if model:
+                        details["ranker"] = "default (missing contacts)"
+                    details["selection"] = {}
+                    scores = rank(metrics, explain=details["selection"])
                 winner = scores.index(min(scores))
                 details["selected_seed"] = source["seed"] + winner
                 details["candidates"] = [

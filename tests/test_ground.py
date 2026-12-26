@@ -123,3 +123,38 @@ def test_no_contacts_leave_airborne_pose_intact(crouch):
     np.testing.assert_allclose(ground.clearance(target, root, deltas), flight)
     for rot in deltas.values():
         np.testing.assert_array_equal(rot, np.tile(np.eye(3), (len(root), 1, 1)))
+
+
+def test_measure_support_uses_final_soles_and_excludes_flight(crouch):
+    target, root, deltas = crouch
+    flags = np.ones((len(root), 6), dtype=bool)
+    flags[3:7] = False
+    root[3:7, 1] += 0.2
+    root[7, 1] += 0.02
+    root[9, 1] -= 0.01
+    root[:, 0] += np.linspace(0, 0.14, len(root))
+    p = target._positions(root, deltas)
+    q = ground.support_metrics(target, p, deltas, flags, [0, 0])
+    assert q["intervals"] == 18
+    assert q["slide_cm_s"] == pytest.approx(30)
+    assert q["landings"] == [{"frame": 7, "gap_cm": pytest.approx(2)}]
+    assert q["max_hover_cm"] == pytest.approx(2)
+    assert q["max_penetration_cm"] == pytest.approx(1)
+    q = ground.support_metrics(target, p, deltas, flags, [-0.14, 0])
+    assert q["slide_cm_s"] == pytest.approx(0)
+    q = ground.support_metrics(target, p, deltas, ~np.ones_like(flags), [0, 0])
+    assert q["slide_cm_s"] is q["max_hover_cm"] is None
+    assert q["landings"] == []
+
+
+def test_deep_crouch_shares_support_height_between_planted_shoes(crouch):
+    target, root, deltas = crouch
+    target.rest["LeftLeg"][1] = 0.204
+    root[:, 1] -= 0.02
+    deltas["RightShin"][:] = Rotation.from_euler("x", 0.06).as_matrix()
+    flags = np.ones((len(root), 6), bool)
+    ground.adjust(target, root, deltas, flags, np.zeros(len(root)))
+    p = target._positions(root, deltas)
+    shoes = ground.support_metrics(target, p, deltas, flags, [0, 0])
+    assert shoes["max_hover_cm"] < 0.01
+    assert shoes["max_penetration_cm"] < 0.01

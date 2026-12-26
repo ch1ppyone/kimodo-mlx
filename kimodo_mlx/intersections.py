@@ -14,7 +14,9 @@ from .retarget import SIDES, _leg_length
 BODY = 0b11
 ARMS = (1 << 7) - 1
 OPPOSITE_LEG = 0b111 << 7
+THIGH = 0b11 << 8
 TORSO = 0b11 << 10
+ARM_LEG = 0b1111 << 12
 
 
 def _flags(samples):
@@ -49,6 +51,9 @@ def _arms(t, points, deltas, flags):
             (5 + i, tip, lateral),
         ]:
             hit = (flags >> bit) & 1
+            if bit == i:
+                # A wider stance can press a sleeve against either shin.
+                hit |= (flags & ((1 << (12 + i)) | (1 << (14 + i)))) != 0
             if not hit.any():
                 continue
             gain = maximum_filter1d(hit.astype(float), 7)
@@ -83,6 +88,9 @@ def _legs(points, root, deltas, width, lift, length, loop):
             )
             near = np.clip((np.linalg.norm(v, axis=1) / length - 0.92) / 0.07, 0, 1)
             relief = np.maximum(relief, extra * near)
+        # Reject the widest stance when it would visibly lower the pelvis.
+        if width > 0.065 * length and relief.max() > 0.03 * length:
+            return False
         lift -= gaussian_filter1d(maximum_filter1d(relief, 5), 1.6, mode="nearest")
     if lift.max() > 0:
         # In a lunge the straighter leg can have much less reach left than
@@ -116,39 +124,78 @@ def _count(samples):
     return int(np.bitwise_count(samples).sum())
 
 
+def _stances(t, points, length, flags):
+    spread = (flags & OPPOSITE_LEG).any()
+    crouch = (flags & TORSO).any()
+    legs = [points[s + "Foot"] - points[s + "Leg"] for s in SIDES]
+    height = -np.mean([v[:, 1] for v in legs], axis=0)
+    depth = np.clip((0.78 - height / length) / 0.5, 0, 1) ** 2 if crouch else np.zeros(len(flags))
+    depth = gaussian_filter1d(depth, 2, mode="nearest")
+    options = [(0.008, 0.055), (0.022, 0.095), (0.035, 0.145), (0.045, 0.19)]
+    if spread:
+        options.extend(((0.065, 0.19), (0.09, 0.19)))
+    for w, h in options:
+        if spread or depth.max() * length * h > 1e-6:
+            yield w * length if spread else 0, h * length * depth, None
+
+    # Short hems can reach the shin long before a deep crouch. Spend only a
+    # fraction of the straighter leg's remaining reach and ease around the hit.
+    bend = (flags & (TORSO | THIGH)) != 0
+    if not bend.any():
+        return
+    spare = np.min(
+        [_leg_length(t.rest, s) - np.linalg.norm(v, axis=1) for s, v in zip(SIDES, legs, strict=True)],
+        axis=0,
+    )
+    active = gaussian_filter1d(maximum_filter1d(bend.astype(float), 9), 2, mode="nearest")
+    rise = np.clip(0.25 * spare, 0, 0.04 * length) * active
+    rise = np.minimum(gaussian_filter1d(rise, 1.3, mode="nearest"), rise)
+    if rise.max() > 1e-5:
+        if spread:
+            for w in (0.045, 0.065):
+                yield w * length, rise.copy(), None
+        else:
+            yield 0.0, rise.copy(), None
+            yield -0.025 * length, rise, np.deg2rad(7) * active
+
+
 def _correct(t, root, deltas, anchors, surface, loop):
     first = best = surface.check(t, root, deltas, anchors)
     flags = _flags(first)
     width = lift = drop = 0.0
     # Preserve foot orientation. A constant change in stance keeps the planted
-    # footprint fixed. Raise the pelvis only at the bottom of a deep squat.
-    spread = (flags & OPPOSITE_LEG).any()
-    crouch = (flags & TORSO).any()
-    if spread or crouch:
+    # footprint fixed. A temporary lift can clear a hem while the knees bend.
+    if (flags & (OPPOSITE_LEG | TORSO)).any():
         points = t._positions(root, deltas, anchors)
-        height = np.mean([points[s + "Leg"][:, 1] - points[s + "Foot"][:, 1] for s in SIDES], axis=0)
         length = np.mean([_leg_length(t.rest, s) for s in SIDES])
-        depth = np.clip((0.78 - height / length) / 0.5, 0, 1) ** 2 if crouch else np.zeros(len(root))
-        depth = gaussian_filter1d(depth, 2, mode="nearest")
         initial = deltas.copy()
         saved = root.copy()
-        options = [(0.008, 0.055), (0.022, 0.095), (0.035, 0.145), (0.045, 0.19)]
-        if spread:
-            options.append((0.065, 0.19))
-        for w, h in options:
-            step = w * length if spread else 0
-            rise = h * length * depth
-            if not step and rise.max() < 1e-6:
-                break
+        for step, rise, swivel in _stances(t, points, length, flags):
             candidate = initial.copy()
             origin = saved.copy()
             if not _legs(points, origin, candidate, step, rise, length, loop):
                 continue
+            if swivel is not None:
+                # Swing the knee around the hip-ankle line, keeping both foot poses.
+                posed = t._positions(origin, candidate, anchors)
+                for sign, side in zip((1, -1), SIDES, strict=True):
+                    axis = _unit(posed[side + "Foot"] - posed[side + "Leg"])
+                    roll = Rotation.from_rotvec(axis * (sign * swivel[:, None])).as_matrix()
+                    for key in ("Leg", "Shin"):
+                        candidate[side + key] = roll @ candidate[side + key]
             if loop:
                 candidate = {k: v.copy() for k, v in candidate.items()}
                 _join(candidate, t.parent)
             trial = surface.check(t, origin, candidate, anchors)
-            if _count(trial) < _count(best) and not (trial & ~first & ARMS).any():
+            if _count(trial) >= _count(best) or (step < 0 and (trial & OPPOSITE_LEG).any()):
+                continue
+            if not loop and (trial & ~first & (BODY | ARM_LEG)).any():
+                for _ in range(3):
+                    changed = _arms(t, t._positions(origin, candidate, anchors), candidate, _flags(trial))
+                    trial = surface.check(t, origin, candidate, anchors, trial, changed)
+                    if not (trial & ~first & (BODY | ARM_LEG)).any():
+                        break
+            if _count(trial) < _count(best) and not (trial & ~first & (ARMS | ARM_LEG)).any():
                 root[:] = origin
                 deltas.update(candidate)
                 best = trial
@@ -157,8 +204,8 @@ def _correct(t, root, deltas, anchors, surface, loop):
                     break
     candidate = deltas.copy()
     samples = best
-    for _ in range(8):
-        if not (samples & ARMS).any():
+    for iteration in range(8):
+        if not (samples & ARMS).any() and (iteration >= 3 or not (samples & ARM_LEG).any()):
             break
         points = t._positions(root, candidate, anchors)
         changed = _arms(t, points, candidate, _flags(samples))

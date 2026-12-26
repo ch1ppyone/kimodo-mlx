@@ -56,6 +56,8 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen --steps 30 \
   --actions examples/game-actions.json --best-of 4 --foot-lock --stabilize --smooth --output hero-actions.glb
 ~~~
 
+**Take selection.** Use `--best-of 4 --foot-lock --stabilize` to compare four seeds on your own rig. The [JSON report](docs/USAGE.md#target-foot-lock) explains which checks ran, flags crossings and ground contact issues, and lists the selected seed. The default score includes measured sole drift and residual mesh crossings when the takes have comparable coverage.
+
 **Adaptive clearance.** With `--stabilize`, the exporter checks skinned triangles at animation keys and halfway between them, then adjusts arm swing, stance width and squat depth. For two saved jumps on 71 measurable files, the final check found no forearm or hand crossings against the trunk, pelvis or upper thighs. Other pairs still crossed on some rigs. [Results by motion and known limits](reports/characters/README.md)
 
 **Earlier foot tests with 777 exports on 72 files.** Across 660 matched exports, mean sole drift during predicted contact fell from 4.48 to 1.67 cm/s. Median transfer time grew from 41 to 68 ms. Blender reopened 216 files and sampled 25,920 frames. The test reuses meshes and skeletons. [Measurements and limitations](reports/characters/README.md)

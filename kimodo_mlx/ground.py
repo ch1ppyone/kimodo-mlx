@@ -141,21 +141,27 @@ def _plant(target, root, deltas, flags):
     )
     heights = np.stack([s[:, :, 1].min(axis=1) for s in soles], axis=1)
     support = np.maximum(skin.floor, np.where(active, heights, -np.inf).max(axis=1))
+    # In a deep crouch the lower foot may have almost no room to move up.
+    # Limit the common target before the pelvis settles onto the floor.
+    reach = np.stack(
+        [np.linalg.norm(positions[s + "Leg"] - positions[s + "Foot"], axis=1) for s in sides], axis=1
+    )
+    budget = np.maximum(0, reach - 0.10)
+    both = active.all(axis=1)
+    support[both] = np.minimum(support[both], (heights + budget).min(axis=1)[both])
     for i, side in enumerate(sides):
         leg, shin, foot = (side + k for k in ("Leg", "Shin", "Foot"))
         hip, knee, ankle = positions[leg], positions[shin], positions[foot]
         xz = _track(soles[i], active[:, i], ankle)
-        lift = np.maximum(0, support - heights[:, i])
+        lift = np.maximum(np.where(both, -0.03, 0), support - heights[:, i])
         # Ease a swinging boot over the floor without flattening its flight path.
         swing = ~active[:, i] & active.any(axis=1)
         lift += swing * np.minimum(0.01, lift * 0.25)
         lift = np.where(swing, np.maximum(lift, gaussian_filter1d(lift, 1.2)), lift)
         offsets = np.column_stack((xz[:, 0], lift, xz[:, 1]))
-        # Keep the 10 cm minimum hip-to-ankle distance needed by _solve in a deep crouch.
-        budget = np.maximum(0, np.linalg.norm(hip - ankle, axis=1) - 0.10)
         distance = np.linalg.norm(offsets, axis=1)
-        offsets *= np.minimum(1, budget / np.maximum(distance, 1e-8))[:, None]
-        for t in np.flatnonzero(np.minimum(distance, budget) > 1e-6):
+        offsets *= np.minimum(1, budget[:, i] / np.maximum(distance, 1e-8))[:, None]
+        for t in np.flatnonzero(np.minimum(distance, budget[:, i]) > 1e-6):
             solved = _solve(hip[t], knee[t], ankle[t], offsets[t])
             if solved:
                 deltas[leg][t] = solved[0] @ deltas[leg][t]
@@ -181,3 +187,39 @@ def adjust(target, root, deltas, flags, flight, anchors=None):
         shoes = skin.bottom(skin.soles, corrected, deltas) - flight
         body = skin.bottom(skin.body, corrected, deltas)
         root[:, 1] -= np.minimum(0, np.minimum(shoes, body))
+
+
+def support_metrics(target, positions, deltas, flags, travel):
+    """Measure the final pose, including any loop blend or collision corrections."""
+    skin = target._skin
+    slip = []
+    heights = []
+    active = []
+    for side in ("Left", "Right"):
+        xyz = _sole(skin, side, positions, deltas)
+        if xyz is None:
+            return {"skipped": "Cannot isolate both shoe soles"}
+        y = xyz[:, :, 1]
+        on = flags[:, [k.startswith(side) for k in target.markers]].any(axis=1)
+        active.append(on)
+        heights.append((y.min(axis=1) - skin.floor) * 100)
+        t = np.flatnonzero(on[:-1] & on[1:])
+        if not len(t):
+            continue
+        # The same vertices on each side of the interval, even as the heel rolls.
+        mid = (y[t] + y[t + 1]) / 2
+        patch = mid <= mid.min(axis=1, keepdims=True) + 0.005
+        delta = (xyz[t + 1] - xyz[t])[:, :, [0, 2]] + np.asarray(travel) / (len(flags) - 1)
+        slip.extend(np.mean(np.linalg.norm(delta, axis=2), axis=1, where=patch) * 3000)
+    active = np.stack(active, axis=1)
+    heights = np.stack(heights, axis=1)
+    supported = active.any(axis=1)
+    landing = np.flatnonzero(~supported[:-1] & supported[1:]) + 1
+    gap = np.where(active, heights, np.inf).min(axis=1)
+    return {
+        "intervals": len(slip),
+        "slide_cm_s": float(np.mean(slip)) if slip else None,
+        "max_hover_cm": float(heights[active].max(initial=0)) if supported.any() else None,
+        "max_penetration_cm": float(-heights.min(initial=0)),
+        "landings": [{"frame": int(i), "gap_cm": float(gap[i])} for i in landing],
+    }

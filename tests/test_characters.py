@@ -417,6 +417,8 @@ def test_best_of_multiple_prompts_loads_once(rigged, mode):
     if mode == "fallback":
         assert report["Walk"]["ranker"] == "default (missing contacts)"
     assert report["Walk"]["selected_seed"] == report["Walk"]["generation"]["seed"] == 10
+    assert report["Walk"]["selection"] == {"drift": "marker", "crossings": False}
+    assert report["Walk"]["quality"]["status"] == "limited"
     assert len(report["Walk"]["candidates"]) == 3
     assert not track(Character(f.out), 0, "translation")[:, 2].any()
 
@@ -513,3 +515,35 @@ def test_reject_invalid_ranker_before_inference(rigged, change):
     with pytest.raises(ValueError, match="rank"):
         export(Retarget(f.path, f.rig), plan(args), args, lambda: pytest.fail("unexpected model load"))
     assert not f.out.exists()
+
+
+def test_rank_measured_contacts_and_residual_mesh_crossings():
+    from kimodo_mlx.quality import assess, rank
+
+    base = {
+        "contact_pairs": 10,
+        "slide_cm_s": 1,
+        "angular_speed_deg_frame": 2,
+        "angular_change_deg_frame2": 1,
+        "frames": 12,
+    }
+    mesh = {"pairs": 16, "keys_after": 0, "midpoints_after": 0}
+    clear = dict(base, soles={"slide_cm_s": 1, "intervals": 2}, intersections=mesh)
+    sliding = dict(clear, soles={"slide_cm_s": 6, "intervals": 2})
+    hits = dict(clear, intersections=dict(mesh, midpoints_after=2))
+    assert assess(clear)["status"] == "ok"
+    assert assess(sliding)["issues"] == ["foot_slide"]
+    assert assess(hits)["issues"] == ["mesh_crossings"]
+    assert assess(base)["status"] == "limited"
+    assert rank([clear, sliding, hits])[0] < min(rank([sliding, hits]))
+    skipped = dict(base, intersections={"skipped": "No measurable pairs"})
+    assert rank([skipped, hits, sliding]) == [3, 3, 3]
+    assert rank([dict(clear, intersections=dict(mesh, pairs=12)), hits]) == [3, 3]
+    high = {
+        "slide_cm_s": 1,
+        "intervals": 2,
+        "max_hover_cm": 2,
+        "max_penetration_cm": 1,
+        "landings": [{"frame": 2, "gap_cm": 2}],
+    }
+    assert assess(dict(clear, soles=high))["issues"] == ["raised_support", "below_floor", "landing_offset"]

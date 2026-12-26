@@ -1,8 +1,33 @@
 # Character transfer tests
 
-## Adaptive sleeve clearance on two jumps
+## Hanging arms and thigh-weighted clothing
 
-We compared the previous stabilizer with the new [skin profiles](../../docs/USAGE.md#target-foot-lock) on the same saved motions. Each jump used 120 frames at 30 fps. There were 72 inputs with 14 joint hierarchies, including variations of the same characters. One had no triangles assigned to the forearm and hand regions. Each row covers 71 files × two arms × 120 frames. The ArdyRep jump was evaluated after the correction was tuned.
+We transferred three saved SOMA RP motions to three original test characters with 22 Mixamo-style joints each. Every action has 120 keys at 30 fps. The table shows the mean absolute angle from the torso vertical to the shoulder-to-elbow segment in the frontal plane. It measures lateral arm spread and ignores forward swing. The dance includes intentional raises.
+
+| Character | Walk | Jump | Dance | Forearm or hand crossings |
+| --- | ---: | ---: | ---: | ---: |
+| Nova | 15.0° | 17.2° | 29.4° | 0 / 720 |
+| Mira | 15.1° | 17.2° | 29.3° | 0 / 720 |
+| Atlas | 15.1° | 17.2° | 29.5° | 0 / 720 |
+
+All three walks preserved the original arm swing without an additional sleeve correction. These characters were designed for motion tests. They share a joint convention and do not represent the variety of imported bodies.
+
+### Broader retargeting check
+
+The separate collection has 72 input files across 14 joint hierarchies. It includes multiple variants of some characters. One file lacked the required arm triangles. We checked each of the other 71 files at every key, counting each arm once per frame. The first jump was used during development. The second uses a different saved motion.
+
+| Jump | Arm and frame pairs with a crossing | Affected files |
+| --- | ---: | ---: |
+| SOMA RP | 0 / 17,040 | 0 / 71 |
+| SOMA RP ArdyRep | 27 / 17,040 | 5 / 71 |
+
+We reopened the baked GLBs and tested edges against triangles in both directions. Each region uses faces where the mean combined skin weight exceeds 50%. We compared forearms and hands against the hips, spine, chest **and upper thighs**. Including thighs captures garments around the waist and upper legs. We skipped triangles sharing welded vertices. This test misses upper arms, tangencies, shape changes and contacts between keys. Counts from the earlier torso-only test below use a narrower region.
+
+Across the 216 SOMA RP walk, jump and dance exports, the three foot metrics stayed unchanged from the previous pass. The largest measured bone-length error was below 0.006 mm. The glTF validator found no new errors or warnings. The clavicle fit can widen a neckline and requires an importer that keeps joint translation tracks. See [usage](../../docs/USAGE.md#target-foot-lock).
+
+## Earlier torso-only sleeve test
+
+We compared the previous stabilizer with the first version of the skin profiles on the same saved motions. Each jump used 120 frames at 30 fps. There were 72 inputs with 14 joint hierarchies, including variations of the same characters. One had no triangles assigned to the forearm and hand regions. Each row covers 71 files × two arms × 120 frames. The ArdyRep jump was evaluated after the correction was tuned.
 
 | Jump | Arm and frame pairs with a crossing before | After | Files with a crossing after |
 | --- | ---: | ---: | ---: |

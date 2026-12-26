@@ -119,14 +119,26 @@ def parser():
         a.add_argument("--steps", type=int, default=50)
         a.add_argument("--seed", type=int, default=42)
         a.add_argument("--correct", action="store_true")
-        a.add_argument("--output", type=Path, required=True)
+        a.add_argument(
+            "--output",
+            type=Path,
+            required=True,
+            help="New GLB or single-action Unity FBX / editable Rigify .blend"
+            if cmd == "animate"
+            else None,
+        )
         if cmd == "animate":
             a.add_argument(
-                "--character", type=Path, required=True, help="Skinned GLB or Mixamo FBX With Skin"
+                "--character",
+                type=Path,
+                required=True,
+                help="Skinned GLB, VRM, FBX With Skin, experimental PMX or Rigify .blend",
             )
             g = a.add_mutually_exclusive_group(required=True)
             g.add_argument("--prompt", help="One English motion description")
-            g.add_argument("--clip", type=Path, help="Reuse a Kimodo MLX SOMA77 NPZ without inference")
+            g.add_argument(
+                "--clip", type=Path, help="Reuse a SOMA77 or experimental SMPL/SMPL-X motion NPZ at 30 Hz"
+            )
             g.add_argument("--actions", type=Path, help="JSON list of named prompt or NPZ actions")
             a.add_argument(
                 "--stabilize", action="store_true", help="Limit limb flips and torso intersections"
@@ -145,12 +157,25 @@ def parser():
             movement.add_argument(
                 "--root-motion", dest="in_place", action="store_false", help="Keep travel on hips (default)"
             )
+            a.add_argument(
+                "--fbx-skeleton",
+                choices=("unity", "source"),
+                help="Unity Humanoid (default) or experimental source joint names and hierarchy",
+            )
+            a.add_argument(
+                "--rigify-mode", choices=("fk", "ik"), help="Experimental .blend controls (default fk)"
+            )
+            a.add_argument(
+                "--ranker", type=Path, help="Experimental local ranking model JSON for --best-of"
+            )
             a.add_argument("--best-of", type=int, default=1, help="Rank N consecutive seeds per prompt")
             a.add_argument("--duration", type=float, default=5)
             a.add_argument("--heading", type=float, default=0, help="radians")
             a.add_argument("--constraints", type=Path)
             a.add_argument("--bone-map", type=Path, help="JSON from SOMA roles to exact joint names")
-            a.add_argument("--blender", type=Path, help="Trusted Blender executable for FBX conversion")
+            a.add_argument(
+                "--blender", type=Path, help="Trusted Blender executable for FBX or .blend conversion"
+            )
             a.add_argument("--foot-lock", action="store_true", help="Stabilize feet on the target rig")
             a.add_argument("--name", default="Kimodo", help="Unique name of the new animation")
         elif cmd == "generate":
@@ -181,6 +206,7 @@ def model_options(a):
 
 
 def _animate(a):
+    import shutil
     import subprocess
     from tempfile import TemporaryDirectory
 
@@ -204,35 +230,55 @@ def _animate(a):
         or a.stream_encoder
         or a.motion_bits
     ):
-        raise ValueError("--clip requires a Kimodo MLX NPZ without generation options")
+        raise ValueError("--clip requires a motion NPZ without generation options")
     mapping = json.loads(a.bone_map.read_text()) if a.bone_map else None
-    if a.output.suffix.lower() != ".glb" or a.output.exists() or a.output.is_symlink():
-        raise ValueError("Choose a new .glb output path")
+    suffix = a.output.suffix.lower()
+    if suffix not in (".glb", ".fbx", ".blend") or a.output.exists() or a.output.is_symlink():
+        raise ValueError("Choose a new .glb, .fbx or .blend output path")
+    if suffix == ".blend" and a.character.suffix.lower() != ".blend":
+        raise ValueError("Editable output requires a generated Rigify .blend as input")
+    if a.fbx_skeleton and suffix != ".fbx":
+        raise ValueError("--fbx-skeleton requires .fbx output")
+    if a.rigify_mode and suffix != ".blend":
+        raise ValueError("--rigify-mode requires .blend output")
+    if suffix != ".glb" and len(jobs) != 1:
+        raise ValueError("FBX and Rigify support one action per file. Use .glb for multiple actions.")
+    convert = a.character.suffix.lower() in (".fbx", ".blend")
+    if (convert or suffix == ".fbx") and (not a.blender or not a.blender.is_file()):
+        raise ValueError(
+            "For FBX With Skin, Rigify .blend or Unity FBX output, supply --blender /path/to/blender"
+        )
+
+    def blender(source, dest, *motion):
+        script = "rigify_bake.py" if motion else "blender_character.py"
+        status = subprocess.run(
+            [
+                str(a.blender.resolve()),
+                "--background",
+                "--threads",
+                "1",
+                "--factory-startup",
+                "--disable-autoexec",
+                "--python-exit-code",
+                "1",
+                "--python",
+                str(Path(__file__).with_name(script)),
+                "--",
+                str(source.resolve(strict=True)),
+                str(dest),
+                *motion,
+            ],
+            check=False,
+            stdout=sys.stderr,
+        )
+        if status.returncode or not dest.is_file() or not dest.stat().st_size:
+            raise ValueError("Blender character conversion failed. Check the rig and Blender log.")
+
     rig = Soma(a.models_dir).full
-    if a.character.suffix.lower() == ".fbx":
-        if not a.blender or not a.blender.is_file():
-            raise ValueError("For FBX With Skin, supply --blender /path/to/blender or convert to GLB")
+    if convert:
         with TemporaryDirectory() as folder:
             glb = Path(folder) / "character.glb"
-            status = subprocess.run(
-                [
-                    str(a.blender.resolve()),
-                    "--background",
-                    "--factory-startup",
-                    "--disable-autoexec",
-                    "--python-exit-code",
-                    "1",
-                    "--python",
-                    str(Path(__file__).with_name("mixamo.py")),
-                    "--",
-                    str(a.character.resolve(strict=True)),
-                    str(glb),
-                ],
-                check=False,
-                stdout=sys.stderr,
-            )
-            if status.returncode or not glb.exists():
-                raise ValueError("Blender conversion failed. Use a Mixamo FBX With Skin.")
+            blender(a.character, glb)
             target = Retarget(glb, rig, bone_map=mapping)
     else:
         target = Retarget(a.character, rig, bone_map=mapping)
@@ -242,8 +288,32 @@ def _animate(a):
 
         return Pipeline(a.model, a.models_dir, a.precision, a.encoder, **model_options(a))
 
-    result = export(target, jobs, a, load_pipeline)
-    print(json.dumps({"output": str(a.output), **result}, indent=2))
+    if suffix != ".glb":
+        # Blender must see only the requested take, even on an already animated GLB.
+        target.character.doc.pop("animations", None)
+        if suffix == ".fbx" and a.fbx_skeleton != "source":
+            from . import unity
+
+            unity.prepare(target)
+        with TemporaryDirectory() as folder:
+            glb, dest = Path(folder) / "motion.glb", Path(folder) / ("motion" + suffix)
+            result = export(target, jobs, argparse.Namespace(**(vars(a) | {"output": glb})), load_pipeline)
+            if suffix == ".blend":
+                blender(a.character, dest, str(glb), a.rigify_mode or "fk")
+                result["rigify_mode"] = a.rigify_mode or "fk"
+            else:
+                blender(glb, dest)
+                result["fbx_skeleton"] = a.fbx_skeleton or "unity"
+            a.output.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("rb") as src, a.output.open("xb") as dst:
+                try:
+                    shutil.copyfileobj(src, dst)
+                except BaseException:
+                    a.output.unlink(missing_ok=True)
+                    raise
+    else:
+        result = export(target, jobs, a, load_pipeline)
+    print(json.dumps({"output": str(a.output), "retargeting": "Experimental", **result}, indent=2))
 
 
 def run(a):

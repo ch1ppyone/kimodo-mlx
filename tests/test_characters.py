@@ -356,7 +356,9 @@ def test_plan_rejects_bad_actions_before_inference(rigged):
         assert not f.out.exists()
 
 
-def test_best_of_multiple_prompts_loads_once(rigged):
+@pytest.mark.parametrize("mode", ["default", "learned", "fallback"])
+def test_best_of_multiple_prompts_loads_once(rigged, mode):
+    from kimodo_mlx import ranker
     from kimodo_mlx.actions import export, plan
 
     f = rigged
@@ -382,13 +384,25 @@ def test_best_of_multiple_prompts_loads_once(rigged):
             "3",
         ]
     )
+    if mode != "default":
+        args.ranker = f.path.with_name("ranker.json")
+        args.ranker.write_text(
+            json.dumps(
+                {
+                    "schema": ranker.SCHEMA,
+                    "features": list(ranker.FEATURES),
+                    "weights": [-1, 0, 0, 0, 0, 0],
+                    "target": "human",
+                }
+            )
+        )
     seen = []
 
     def generate(prompt, *, seed, **kwargs):
         seen.append((prompt, seed))
         pipe.last = {"seed": seed}
         clip = {k: v.copy() for k, v in f.clip.items()}
-        clip["foot_contacts"][:] = True
+        clip["foot_contacts"][:] = mode != "fallback" or seed != 11
         clip["root_positions"][:, 2] *= 0 if seed == 10 else 1
         return clip
 
@@ -396,6 +410,12 @@ def test_best_of_multiple_prompts_loads_once(rigged):
     pipes = [pipe]
     report = export(Retarget(f.path, f.rig), plan(args), args, pipes.pop)["animations"]
     assert seen == [("Walk.", 9), ("Walk.", 10), ("Walk.", 11), ("Sit.", 42)]
+    if mode == "learned":
+        assert report["Walk"]["ranker"] == "human"
+        assert report["Walk"]["selected_seed"] == 9
+        return
+    if mode == "fallback":
+        assert report["Walk"]["ranker"] == "default (missing contacts)"
     assert report["Walk"]["selected_seed"] == report["Walk"]["generation"]["seed"] == 10
     assert len(report["Walk"]["candidates"]) == 3
     assert not track(Character(f.out), 0, "translation")[:, 2].any()
@@ -444,3 +464,52 @@ def test_mixed_pack_checks_npz_before_starting_inference(rigged):
     pipe = SimpleNamespace(generate=lambda *args, **kwargs: f.clip, last={})
     export(actor, plan(args), args, lambda: pipe)
     assert [a["name"] for a in Character(f.out).doc["animations"]] == ["A", "B"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"weights": [0] * 5},
+        {"weights": [float("nan")] * 6},
+        {"weights": [True] * 6},
+        {"target": "other"},
+        {"features": []},
+        {"schema": None},
+    ],
+)
+def test_reject_invalid_ranker_before_inference(rigged, change):
+    from kimodo_mlx import ranker
+    from kimodo_mlx.actions import export, plan
+
+    f = rigged
+    model = f.path.with_suffix(".json")
+    model.write_text(
+        json.dumps(
+            {
+                "schema": ranker.SCHEMA,
+                "features": list(ranker.FEATURES),
+                "weights": [0] * 6,
+                "target": "human",
+            }
+            | change
+        )
+    )
+    args = parser().parse_args(
+        [
+            "animate",
+            "--character",
+            str(f.path),
+            "--prompt",
+            "Walk.",
+            "--output",
+            str(f.out),
+            "--ranker",
+            str(model),
+        ]
+    )
+    with pytest.raises(ValueError, match="best-of"):
+        plan(args)
+    args.best_of = 2
+    with pytest.raises(ValueError, match="rank"):
+        export(Retarget(f.path, f.rig), plan(args), args, lambda: pytest.fail("unexpected model load"))
+    assert not f.out.exists()

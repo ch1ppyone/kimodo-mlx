@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="414" viewBox="0 0 1000 414" role="img" aria-labelledby="title desc">
+<title id="title">Character transfer measurements</title><desc id="desc">Sole slip and gap improved while transfer time increased. Intersections remain in the sampled skinned meshes.</desc>
+<rect width="1000" height="414" rx="18" fill="#121a27"/><g font-family="system-ui, sans-serif" fill="#f3f6fb">
+<text x="34" y="46" font-size="24" font-weight="700">Character transfer</text>
+<text x="34" y="76" font-size="15" fill="#c1ccdc">Kimodo MLX 0.3.0  /  Apple M4 Max</text>
+<circle cx="722" cy="51" r="6" fill="#899bb8"/><text x="738" y="57" font-size="16">Earlier</text>
+<circle cx="850" cy="51" r="6" fill="#5bdebc"/><text x="866" y="57" font-size="16">Updated</text>
+<text x="35" y="122" font-size="17" font-weight="600">Sole drift  ·  cm/s</text>
+<rect x="35" y="138" width="338" height="13" rx="3" fill="#253247"/><rect x="35" y="138" width="338.00" height="13" rx="3" fill="#899bb8"/><text x="459" y="151" text-anchor="end" font-size="16">4.48</text>
+<rect x="35" y="170" width="338" height="13" rx="3" fill="#253247"/><rect x="35" y="170" width="125.67" height="13" rx="3" fill="#5bdebc"/><text x="459" y="183" text-anchor="end" font-size="16">1.67</text>
+<text x="515" y="122" font-size="17" font-weight="600">Support gap  ·  cm</text>
+<rect x="515" y="138" width="338" height="13" rx="3" fill="#253247"/><rect x="515" y="138" width="338.00" height="13" rx="3" fill="#899bb8"/><text x="939" y="151" text-anchor="end" font-size="16">1.417</text>
+<rect x="515" y="170" width="338" height="13" rx="3" fill="#253247"/><rect x="515" y="170" width="5.14" height="13" rx="3" fill="#5bdebc"/><text x="939" y="183" text-anchor="end" font-size="16">0.022</text>
+<text x="35" y="246" font-size="17" font-weight="600">Arm samples with contact  ·  of 540</text>
+<rect x="35" y="262" width="338" height="13" rx="3" fill="#253247"/><rect x="35" y="262" width="338.00" height="13" rx="3" fill="#899bb8"/><text x="459" y="275" text-anchor="end" font-size="16">224</text>
+<rect x="35" y="294" width="338" height="13" rx="3" fill="#253247"/><rect x="35" y="294" width="162.96" height="13" rx="3" fill="#5bdebc"/><text x="459" y="307" text-anchor="end" font-size="16">108</text>
+<text x="515" y="246" font-size="17" font-weight="600">Median export  ·  ms</text>
+<rect x="515" y="262" width="338" height="13" rx="3" fill="#253247"/><rect x="515" y="262" width="205.10" height="13" rx="3" fill="#899bb8"/><text x="939" y="275" text-anchor="end" font-size="16">41.1</text>
+<rect x="515" y="294" width="338" height="13" rx="3" fill="#253247"/><rect x="515" y="294" width="338.00" height="13" rx="3" fill="#5bdebc"/><text x="939" y="307" text-anchor="end" font-size="16">67.8</text>
+<text x="34" y="381" fill="#c1ccdc" font-size="15">660 matched transfers  ·  Arm checks used six files, three actions and every eighth frame.</text></g></svg>

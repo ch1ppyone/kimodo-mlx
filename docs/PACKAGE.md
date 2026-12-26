@@ -6,7 +6,7 @@ Generate 3D human motion from English prompts on Apple Silicon. Both NVIDIA Kimo
 
 ![An uncorrected SOMA RP jump from the front and side](https://raw.githubusercontent.com/ch1ppyone/kimodo-mlx/v0.3.0/media/soma-rp-v1.2/jump.gif)
 
-## Animate a GLB or Mixamo character
+## Animate a skinned character
 
 Install `kimodo-mlx==0.3.0` on Apple Silicon with Python 3.12 or 3.13. Start with a skinned humanoid GLB.
 
@@ -15,7 +15,7 @@ kimodo-mlx download --text-encoder qwen
 kimodo-mlx animate --character hero.glb --text-encoder qwen --prompt "A person waves." --foot-lock --output wave.glb
 ~~~
 
-Use `--stabilize --smooth` for motion cleanup or `--loop --in-place` for a repeating gait. Add `--best-of 4` to rank four generations by physical measurements. Use `--actions` with the [example JSON](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/examples/game-actions.json) to export seven actions in a single GLB. The new clips appear first and prior GLB animations stay intact. Use a fresh output path. For Mixamo FBX With Skin, supply `--blender /path/to/blender`. [Character guide](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [780 measured exports](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
+Use `--stabilize --smooth` for motion cleanup or `--loop --in-place` for a repeating gait. Add `--best-of 4` to rank four generations by physical measurements. Use `--actions` with the [example JSON](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/examples/game-actions.json) to export seven actions in a single GLB. The new clips appear first and prior GLB animations stay intact. Use a fresh output path. For skinned FBX or generated Rigify .blend input, supply `--blender /path/to/blender`. Experimental character tools include VRM humanoid maps, single-action Unity Humanoid FBX, editable Rigify FK/IK and partial PMX and SMPL support. The source archive includes an offline pack editor at `examples/action-editor.html`. The optional Editor script is in the source distribution at `unity/Editor/KimodoHumanoid.cs`. [Character guide](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [Character measurements](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
 
 ## First clip
 

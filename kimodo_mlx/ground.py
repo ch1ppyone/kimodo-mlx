@@ -12,6 +12,7 @@ class Skin:
     def __init__(self, target):
         c = target.character
         owners = {v: k for k, v in target.roles.items()}
+        owners.update(getattr(target, "followers", {}))
         labels = []
         for i in c.names:
             while i is not None and i not in owners:
@@ -94,8 +95,83 @@ def _extend(positions, deltas, root, deficit):
             deltas[shin][t] = lower @ deltas[shin][t]
 
 
+def _sole(skin, side, positions, deltas):
+    """Skin the bottom of one shoe, keeping each vertex's identity across the clip."""
+    pieces = []
+    for rest, groups in skin.soles:
+        selected = rest <= skin.floor + 0.04
+        for k, idx, *_ in groups:
+            if not k.startswith(side):
+                selected[idx] = False
+        if not selected.any():
+            continue
+        slots = selected.cumsum() - 1
+        xyz = np.zeros((len(positions["Hips"]), selected.sum(), 3))
+        for k, idx, v, w, _ in groups:
+            use = selected[idx]
+            if use.any():
+                xyz[:, slots[idx[use]]] += (
+                    v[use] @ deltas[k].swapaxes(1, 2) + positions[k][:, None] * w[use, None]
+                )
+        pieces.append(xyz)
+    return np.concatenate(pieces, axis=1) if pieces else None
+
+
+def _track(xyz, active, ankle):
+    # A heel-to-toe roll changes the supporting vertices. Measure movement on
+    # matching points, never a difference of two moving patch centroids.
+    y = (xyz[1:, :, 1] + xyz[:-1, :, 1]) / 2
+    weight = np.maximum(0, 1 - (y - y.min(axis=1, keepdims=True)) / 0.008)
+    drift = np.einsum("tv,tvc->tc", weight, np.diff(xyz, axis=0)) / weight.sum(axis=1, keepdims=True)
+    # Give the ankle a small vote to limit over-correction during toe roll.
+    drift = 0.85 * drift + 0.15 * np.diff(ankle, axis=0)
+    path = np.vstack((np.zeros(2), drift[:, [0, 2]].cumsum(axis=0)))
+    shifts = np.zeros_like(path)
+    for begin, end in np.flatnonzero(np.diff(np.r_[False, active, False])).reshape(-1, 2):
+        section = path[begin:end]
+        shifts[begin:end] = section.mean(axis=0) - section
+    shifts /= np.maximum(1, np.linalg.norm(shifts, axis=1, keepdims=True) / 0.04)
+    return np.where(active[:, None], shifts, gaussian_filter1d(shifts, 1.3, axis=0))
+
+
+def _plant(target, root, deltas, flags):
+    """Fix drift at the skinned support and bend a low swing leg before lifting the pelvis."""
+    sides = ("Left", "Right")
+    positions = target._positions(root, deltas)
+    skin = target._skin
+    soles = [_sole(skin, side, positions, deltas) for side in sides]
+    if any(s is None for s in soles):
+        return
+    active = np.stack(
+        [flags[:, [k.startswith(side) for k in target.markers]].any(axis=1) for side in sides], axis=1
+    )
+    heights = np.stack([s[:, :, 1].min(axis=1) for s in soles], axis=1)
+    support = np.maximum(skin.floor, np.where(active, heights, -np.inf).max(axis=1))
+    for i, side in enumerate(sides):
+        leg, shin, foot = (side + k for k in ("Leg", "Shin", "Foot"))
+        hip, knee, ankle = positions[leg], positions[shin], positions[foot]
+        xz = _track(soles[i], active[:, i], ankle)
+        lift = np.maximum(0, support - heights[:, i])
+        # Ease a swinging boot over the floor without flattening its flight path.
+        swing = ~active[:, i] & active.any(axis=1)
+        lift += swing * np.minimum(0.01, lift * 0.25)
+        lift = np.where(swing, np.maximum(lift, gaussian_filter1d(lift, 1.2)), lift)
+        offsets = np.column_stack((xz[:, 0], lift, xz[:, 1]))
+        # Keep the 10 cm minimum hip-to-ankle distance needed by _solve in a deep crouch.
+        budget = np.maximum(0, np.linalg.norm(hip - ankle, axis=1) - 0.10)
+        distance = np.linalg.norm(offsets, axis=1)
+        offsets *= np.minimum(1, budget / np.maximum(distance, 1e-8))[:, None]
+        for t in np.flatnonzero(np.minimum(distance, budget) > 1e-6):
+            solved = _solve(hip[t], knee[t], ankle[t], offsets[t])
+            if solved:
+                deltas[leg][t] = solved[0] @ deltas[leg][t]
+                deltas[shin][t] = solved[1] @ deltas[shin][t]
+
+
 def adjust(target, root, deltas, flags, flight):
     """Keep source flight height, then shorten a crouch if upper geometry crosses the floor."""
+    if flags.any():
+        _plant(target, root, deltas, flags)
     gap = clearance(target, root, deltas)
     active = flags.any(axis=1)
     weight = np.convolve(np.pad(active.astype(float), 2, mode="edge"), [0.1, 0.2, 0.4, 0.2, 0.1], "valid")
@@ -105,3 +181,9 @@ def adjust(target, root, deltas, flags, flight):
     deficit = np.maximum(0, -skin.bottom(skin.body, positions, deltas))
     if deficit.max() > 1e-6:
         _extend(positions, deltas, root, deficit)
+        # Recheck shin-weighted vertices after changing knee flexion. If a body
+        # part still cannot clear the floor at full reach, keep the mesh above it.
+        corrected = target._positions(root, deltas)
+        shoes = skin.bottom(skin.soles, corrected, deltas) - flight
+        body = skin.bottom(skin.body, corrected, deltas)
+        root[:, 1] -= np.minimum(0, np.minimum(shoes, body))

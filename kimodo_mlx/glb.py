@@ -17,8 +17,14 @@ def _index(i, entries):
 
 
 def _read(path):
-    if path.suffix.lower() != ".glb":
-        raise ValueError("Supply a rigged .glb character. Convert Mixamo FBX to GLB first.")
+    if path.suffix.lower() == ".pmx":
+        from .pmx import load
+
+        return load(path)
+    if path.suffix.lower() not in (".glb", ".vrm"):
+        raise ValueError(
+            "Supply a skinned GLB, VRM or PMX character, or use Blender for FBX and Rigify .blend."
+        )
     file_size = path.stat().st_size
     with path.open("rb") as stream:
         if file_size >= 2**32 or stream.read(12) != struct.pack("<4sII", b"glTF", 2, file_size):
@@ -48,6 +54,8 @@ def _read(path):
         raise ValueError("Export a self-contained GLB with embedded buffers and textures")
     if len(data) - doc["buffers"][0]["byteLength"] not in range(4):
         raise ValueError("Inconsistent GLB buffer length")
+    if path.suffix.lower() == ".vrm" and not {"VRM", "VRMC_vrm"}.intersection(doc.get("extensions", {})):
+        raise ValueError("Expected a VRM humanoid extension in .vrm input")
     return doc, data
 
 
@@ -71,7 +79,8 @@ def _local(node):
     if (
         not np.isfinite(matrix).all()
         or scale < 1e-9
-        or not np.allclose((matrix[:3, :3].T @ matrix[:3, :3]) / scale**2, np.eye(3), atol=1e-5)
+        # Blender 5.3 exports showed up to 22 ppm of scale drift on ARP thighs.
+        or not np.allclose((matrix[:3, :3].T @ matrix[:3, :3]) / scale**2, np.eye(3), rtol=4e-5, atol=1e-5)
         or np.linalg.det(matrix[:3, :3]) <= 0
     ):
         raise ValueError("Apply non-uniform, zero or reflected bone scales before export")
@@ -79,7 +88,7 @@ def _local(node):
 
 
 class Character:
-    """One skin in a self-contained GLB. Keep all existing clips and binary offsets."""
+    """One skeleton in a self-contained GLB. Keep all existing clips and binary offsets."""
 
     def __init__(self, path):
         self.path = Path(path)
@@ -92,17 +101,21 @@ class Character:
         doc, self.data = _read(self.path)
         self.doc = doc
         nodes = doc["nodes"]
-        if len(doc.get("skins", [])) != 1 or not any(n.get("skin") == 0 and "mesh" in n for n in nodes):
-            raise ValueError("Expected a character with one skin attached to a mesh")
+        skins = doc.get("skins", [])
+        used = {_index(n["skin"], skins) for n in nodes if "skin" in n}
+        if not used or len(used) != len(skins):
+            raise ValueError("Expected a character with each skin attached to a mesh")
         for node in nodes:
-            if node.get("skin") == 0:
+            if "skin" in node:
                 _index(node["mesh"], doc["meshes"])
-        joints = doc["skins"][0]["joints"]
-        self.names = {i: nodes[_index(i, nodes)].get("name", "") for i in joints}
+        self.names = {}
+        for skin in skins:
+            joints = [_index(i, nodes) for i in skin["joints"]]
+            if not joints or len(set(joints)) != len(joints):
+                raise ValueError("Empty skin or duplicate skin joint")
+            self.names.update({i: nodes[i].get("name", "") for i in joints})
         if not all(isinstance(n, str) for n in self.names.values()):
             raise ValueError("Expected string bone names")
-        if len(self.names) != len(joints):
-            raise ValueError("Duplicate skin joint")
         self.parent = {}
         for i, node in enumerate(nodes):
             for child in node.get("children", []):
@@ -110,7 +123,7 @@ class Character:
                     raise ValueError("A glTF node cannot have two parents")
                 self.parent[child] = i
         self.world = {None: np.eye(4)}
-        for joint in joints:
+        for joint in self.names:
             chain = []
             while joint not in self.world:
                 if len(chain) >= 512:
@@ -119,6 +132,16 @@ class Character:
                 joint = self.parent.get(joint)
             for i in reversed(chain):
                 self.world[i] = self.world[self.parent.get(i)] @ _local(nodes[i])
+
+        if len(skins) > 1:
+            # One shared skeleton may use different local palettes for clothes, hair and body.
+            roots = set()
+            for i in self.names:
+                while i in self.parent:
+                    i = self.parent[i]
+                roots.add(i)
+            if len(roots) != 1:
+                raise ValueError("Expected all skins to share one skeleton")
 
     def destination(self, output):
         path = Path(output)
@@ -186,6 +209,8 @@ class Character:
             times = accessor(np.arange(len(translation)) / 30, "SCALAR")
             channels, samplers = [], []
             channel(hips, "translation", translation, "VEC3")
+            for i, values in take.branch_translations.items():
+                channel(i, "translation", values, "VEC3")
             qs = quaternions(np.stack(list(rotations.values()), axis=1))
             for i, values in zip(rotations, qs.transpose(1, 0, 2), strict=True):
                 channel(i, "rotation", values, "VEC4")
@@ -246,16 +271,20 @@ class Character:
 
     def skin(self):
         """Yield positions and four weights per vertex for skinned primitives."""
-        skin = self.doc["skins"][0]
-        if "inverseBindMatrices" not in skin:
-            raise ValueError("Foot Lock needs inverse bind matrices")
-        inv = self._array(skin["inverseBindMatrices"], "MAT4").reshape(-1, 4, 4).transpose(0, 2, 1)
-        if len(inv) < len(self.names):
-            raise ValueError("Missing inverse bind matrices")
-        matrices = np.stack([self.world[i] for i in self.names]) @ inv[: len(self.names)]
+        slots = {i: j for j, i in enumerate(self.names)}
         for node in self.doc["nodes"]:
-            if node.get("skin") != 0:
+            if "skin" not in node:
                 continue
+            skin = self.doc["skins"][node["skin"]]
+            if "inverseBindMatrices" not in skin:
+                raise ValueError("Foot Lock needs inverse bind matrices")
+            inv = self._array(skin["inverseBindMatrices"], "MAT4").reshape(-1, 4, 4).transpose(0, 2, 1)
+            joints = skin["joints"]
+            if len(inv) < len(joints):
+                raise ValueError("Missing inverse bind matrices")
+            palette = np.array([slots[i] for i in joints])
+            matrices = np.zeros((len(slots), 4, 4))
+            matrices[palette] = np.stack([self.world[i] for i in joints]) @ inv[: len(joints)]
             meshes = self.doc["meshes"]
             for prim in meshes[_index(node["mesh"], meshes)]["primitives"]:
                 attr = prim["attributes"]
@@ -268,9 +297,9 @@ class Character:
                     len(js) != len(xyz)
                     or len(ws) != len(js)
                     or js.dtype.kind != "u"
-                    or js.max() >= len(matrices)
+                    or js.max() >= len(joints)
                     or ws.min() < 0
                     or not np.allclose(ws.sum(axis=1), 1, atol=0.01)
                 ):
                     raise ValueError("Invalid joint indices or weights")
-                yield xyz, js, ws / ws.sum(axis=1, keepdims=True), matrices
+                yield xyz, palette[js], ws / ws.sum(axis=1, keepdims=True), matrices

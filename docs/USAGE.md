@@ -29,9 +29,62 @@ kimodo-mlx animate --character hero.fbx --clip walk.npz --foot-lock \
   --blender /Applications/Blender.app/Contents/MacOS/Blender --output mixamo-walk.glb
 ~~~
 
+### Rigify, VRM and Unity Humanoid
+
+Use trusted Blender scenes and a local Blender executable. Blender 5.3 was used for the checks below.
+
+~~~sh
+BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+kimodo-mlx animate --character hero.blend --blender "$BLENDER" \
+  --clip walk.npz --foot-lock --stabilize --smooth --output hero-walk.glb
+kimodo-mlx animate --character avatar.vrm --clip walk.npz --output avatar-walk.glb
+kimodo-mlx animate --character hero.blend --blender "$BLENDER" \
+  --clip walk.npz --foot-lock --output Kimodo-Walk.fbx
+~~~
+
+**Rigify.** Use a generated Human or Basic Human rig in the active scene with one armature driving all visible, selectable skinned meshes. The converter reads the rest pose and exports the selected meshes and deformation bones without saving the scene. The resulting GLB plays baked animation on `DEF-*` bones. The source IK/FK controls, drivers and actions stay in the original .blend. A self-contained GLB with the standard Rigify spine from `DEF-spine` to `DEF-spine.006` also works. Blender can export thighs and shoulders as separate roots. Kimodo keys those origins in the moving body frame. Inspect custom accessories, nonstandard face rigs and extra limbs manually.
+
+**Editable Rigify controls · Experimental.** Use a fresh .blend output with one action. FK keys the rotation controls. IK keys the hands, feet and pole targets. The copy switches the [Rigify controls](https://docs.blender.org/manual/en/4.5/addons/rigging/rigify/rig_features.html), disables NLA playback and retains the preceding action. External references become absolute paths. The copy can contain the source file’s embedded scripts and local paths. Inspect it before sharing.
+
+~~~sh
+kimodo-mlx animate --character hero.blend --blender "$BLENDER" --clip walk.npz \
+  --rigify-mode fk --foot-lock --stabilize --smooth --output hero-fk.blend
+kimodo-mlx animate --character hero.blend --blender "$BLENDER" --clip walk.npz \
+  --rigify-mode ik --foot-lock --stabilize --smooth --output hero-ik.blend
+~~~
+
+Start with FK for fidelity. On two walks reopened in Blender, the largest joint position difference from the GLB was 3.01 mm in FK and 33.23 mm in IK. Inspect elbows and knees even when the hands and feet look correct.
+
+**VRM.** For .vrm and GLB with a VRM 0.x or 1.0 humanoid extension, the importer reads node indices from the embedded bone map. Explicit `--bone-map` entries take precedence. Use a standard GLB viewer for playback. The output is an animated GLB, with no VRMA conversion, expression tracking, spring simulation or MToon preview. Tests used five [CC0 avatars](https://github.com/PolygonalMind/100Avatars/releases) in VRM 0.x. Tests for 1.0 used constructed humanoid metadata on real meshes.
+
+**Unity.** Use a fresh .fbx path and one action. Blender bakes 30 fps animation on a connected, renamed humanoid skeleton. Existing actions, custom shaders and the source rig controls are outside the FBX export. Keep the GLB for multiple clips and original materials. Copy [KimodoHumanoid.cs](../unity/Editor/KimodoHumanoid.cs) into `Assets/Editor`. Import the FBX, select the file in the Project window and run **Assets → Kimodo → Configure Humanoid**. This changes the selected FBX import settings and rebuilds its Avatar. Check the bind pose and materials on your character before reusing the action on another Avatar. The Unity 6000.7.1f1 check sampled a walk on 12 imports including seven Rigify scenes. A separate check transferred that walk between 124 ordered pairs of different character families and sampled 14,880 poses. Check other actions, root motion and contact accuracy in your own project.
+
+### Other skeletal conventions
+
+Character retargeting is **Experimental**. File checks cover the specific exports below. A compatible bone name alone cannot establish that an engine accepts a file or that the skin looks right in motion.
+
+| Input | Evidence and scope |
+| --- | --- |
+| Auto-Rig Pro | 36 original skinned FBX files from one project. All mapped 22 body roles and passed walk, jump and dance in Blender. For rigs with both regular and stretch chains, use an explicit `--bone-map` to resolve ambiguous joints. Authoring controls are outside this path. |
+| Rigify | Deformation output on 14 fitted Basic Human scenes. Editable controls are **Experimental**. Tested a walk on two generated scenes, one Basic Human and one Human. |
+| VRM 0.x / 1.0 | Five real 0.x files. **Experimental** 1.0 checks used constructed metadata. A native [VRoid export](https://vroid.pixiv.help/hc/en-us/articles/15760756822297-I-want-to-learn-more-about-the-VRM-export-feature) still needs verification. |
+| UE4 Mannequin, UE5 Manny / Quinn | **Experimental** labels and body chains. No original Mannequin files or Unreal Editor import tests. See Epic’s [FBX pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-animation-pipeline-in-unreal-engine) and [IK Rig workflow](https://dev.epicgames.com/documentation/unreal-engine/retargeting-bipeds-with-ik-rig-in-unreal-engine). |
+| UniRig and Tripo | **Experimental**. Prefer a named humanoid layout such as [Mixamo](https://github.com/VAST-AI-Research/UniRig/blob/main/configs/skeleton/mixamo.yaml). [Numbered bones](https://github.com/VAST-AI-Research/UniRig/blob/main/src/data/order.py#L61-L74) are inferred only on clear, connected, Y-up bipeds. On 19 anonymized skins, 17 mapped and two required an explicit map. Three additional project FBX files from a Tripo workflow had named joints. Native anonymous exports remain unverified. |
+| Character Creator / ActorCore, Genesis 8 / 9, Bip01 | **Experimental** body labels and sample hierarchies. Original vendor exports still need testing. |
+| MMD | **Experimental** PMX 2.0/2.1 rest mesh, skeleton and skin weights. Synthetic fixtures only. |
+| SMPL / SMPL-H / SMPL-X | **Experimental** body parameter import from NPZ. Tested synthetic inputs and repacked SOMA clips. No external capture files in this check. |
+
+To keep the imported joint names and hierarchy during FBX export, add `--fbx-skeleton source`. The default is `unity`. Source mode retained all 85 bone names on one Auto-Rig Pro walk reimported into Blender. Axis conversions and bind transforms still pass through Blender. Verify them in your engine.
+
+For PMX, supply `--character avatar.pmx`. The reader uses [8 cm per unit](https://github.com/powroupi/blender_mmd_tools/wiki/1-MMD-unit-in-real-world-units), reads triangles and diffuse colors, and approximates SDEF and QDEF with linear weights. It skips external textures, morphs, constraints, physics and animation. Standard humanoid hierarchy checks still apply. The parser reads through the bone section and leaves the remaining sections unvalidated.
+
+For [SMPL-family parameters](https://github.com/vchoutas/smplx/blob/main/smplx/joint_names.py) use `--clip motion.npz` with a separate skinned target. Supply 2–300 frames at 30 Hz, Y up, radians and meters. Include `trans` or `transl` shaped (T, 3) and either `poses` shaped (T, 72/156/165) or `global_orient` (T, 3) with `body_pose` (T, 63/69). Only 22 body rotations and translation are used. The importer estimates the floor and contacts. It ignores body shape, expression and finger channels.
+
+The two SOMA 1.2 models predict a [30-joint skeleton](https://github.com/nv-tlabs/kimodo/blob/main/docs/source/key_concepts/skeleton.md). The 77-joint expansion fills the finger chains from a fixed relaxed pose. Character exports rotate the wrists and keep the target finger pose. Detailed grasps need separate hand animation.
+
 ### Game actions in one GLB
 
-Use the [seven-action example](../examples/game-actions.json) from a source checkout or make a smaller JSON list. Each action needs a unique name and exactly one `prompt` or `clip`. NPZ paths resolve relative to the JSON file. For example, with `jump.npz` beside `moves.json`, use this list.
+Open the [offline action editor](../examples/action-editor.html) from a local checkout or source archive to edit a pack, save the JSON and copy a shell command. The editor runs in English or Russian. It does not execute the command. Use the [seven-action example](../examples/game-actions.json) from a source checkout or make a smaller JSON list. Each action needs a unique name and exactly one `prompt` or `clip`. NPZ paths resolve relative to the JSON file. For example, with `jump.npz` beside `moves.json`, use this list.
 
 ~~~json
 [
@@ -51,17 +104,19 @@ The exporter builds the new actions in list order, then retains all existing GLB
 - **Travel** (`--root-motion`, default) keeps translation on the hips. No separate root bone is added. For a moving cycle, accumulate `travel_xz_m` once per `duration_s` in the target frame. The final key closes the loop. Avoid playing it twice. **In place** (`--in-place`) removes linear horizontal travel while preserving sway, height and turns. Move your game character at the original velocity to keep the feet planted. Contact speed in the report accounts for this moving ground.
 - **Selection** (`--best-of N`) runs N consecutive seeds starting at `--seed` (42 by default). It reports each candidate, its score and the selected seed when N exceeds one. The lowest score wins, with ties going to the earliest seed. Inference cost scales with N. The rule favors low contact drift and small changes in angular velocity. It can prefer a less energetic action and cannot check whether a clip matches the text.
 
+**Optional ranking model · Experimental.** With `--best-of 2` or higher, `--ranker model.json` scores the candidates using a local linear model. The JSON needs schema `kimodo-motion-rank-1`, target `human` or `sole_slip_cm_s`, the ordered [six features](../kimodo_mlx/ranker.py) and six finite numeric weights. The score is the dot product of the weights with log(1 + feature). If any take lacks contact measurements the whole group falls back to the standard rule. The CLI reports this fallback. No trained weights ship with the package. Training on sole motion alone cannot measure human preference.
+
 ### Bone names and limitations
 
-Automatic matching understands Mixamo names with or without the `mixamorig:` prefix, common humanoid names and side suffixes such as `upperarm.l`. The importer orders the spine by ancestry, scales hip travel by leg length, and maps limb directions in the character's rest frame. The GLB should have one skin, a Y-up rest pose, uniform positive scale and a neutral standing skeleton. The node transforms must describe the bind pose. Extra helper joints inherit their parents. Control rigs, arbitrary IK chains and automatic rigging are outside this release.
+Automatic matching understands Mixamo names with or without the `mixamorig:` prefix, common humanoid names and side suffixes such as `upperarm.l`. The importer orders the spine by ancestry, scales hip travel by leg length, and maps limb directions in the character's rest frame. Use one upright Y-up skeleton, a neutral rest pose and uniform positive scale. Multiple attached skins can share the skeleton with independent joint palettes. Remove unused armatures and skins before export. The node transforms must describe the bind pose. Extra helper joints inherit their parents. Only the editable Rigify path keys authoring controls. A static mesh needs skinning first.
 
 Use `--bone-map roles.json` for nonstandard names. Keys are SOMA roles and values are exact, unique GLB joint names. An example mapping is `{"Hips":"BodyRoot","LeftLeg":"L_Thigh","LeftShin":"L_Calf"}`. Hips, Head, Arm, ForeArm, Hand, Leg, Shin and Foot are required, with Left and Right prefixes on each limb. Shoulder, ToeBase, Neck1, Neck2, Spine1, Spine2 and Chest are optional. If you override spine roles, supply the whole spine mapping. Fingers keep the character's rest pose.
 
 ### Target Foot Lock
 
-`--foot-lock` first reduces horizontal drift with two-bone leg IK, then adjusts hip height using deformed lower-leg and foot vertices. It preserves horizontal hip travel and uses the source ankle and toe heights for airborne frames. This needs uncompressed dense positions, joint indices, inverse bind matrices and up to four weights per vertex. For deep crouches it checks upper-body vertices and extends the legs within reach while holding the ankles. Geometry with mixed thigh weights, extreme proportions and uneven terrain can still intersect the floor. The printed `marker_below_rest_cm` measures bone markers relative to rest. Blender's separate mesh measurement includes clothing. Check [results and limitations](../reports/characters/README.md) before relying on deep squats.
+`--foot-lock` first reduces horizontal drift with two-bone leg IK, tracks the moving contact patch on each skinned sole, then adjusts hip height using deformed lower-leg and foot vertices. It preserves horizontal hip travel and uses the source ankle and toe heights for airborne frames. This needs uncompressed dense positions, joint indices, inverse bind matrices and up to four weights per vertex. For deep crouches it checks upper-body vertices and extends the legs within reach while holding the ankles. Geometry with mixed thigh weights, extreme proportions and uneven terrain can still intersect the floor. The printed `marker_below_rest_cm` measures bone markers relative to rest. Blender's separate mesh measurement includes clothing. Check [results and limitations](../reports/characters/README.md) before relying on deep squats.
 
-`--stabilize` corrects isolated bend reversals at elbows and knees. It checks the forearm and wrist against a rounded torso volume fitted to the character, limiting the shoulder correction to 20 degrees. This approximation cannot certify clearance from the actual skin or clothing. `--smooth` applies a three-frame filter before these corrections. It uses 0.7 when given without a number, takes values from 0 to 1 and defaults to off. Fast rotations receive less smoothing. The filter leaves vertical hip motion unchanged.
+`--stabilize` corrects isolated bend reversals at elbows and knees. It checks the forearm and wrist against a rounded torso volume fitted to the character, limiting the shoulder correction to 20 degrees. When skinning data permits, a second pass samples the forearms and hands against a convex approximation of the moving torso. The `skin_hits` counters estimate contacts. Clothing and hands can still intersect. `--smooth` applies a three-frame filter before these corrections. It uses 0.7 when given without a number, takes values from 0 to 1 and defaults to off. Fast rotations receive less smoothing. The filter leaves vertical hip motion unchanged.
 
 ### Python
 

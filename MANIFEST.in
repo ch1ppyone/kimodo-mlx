@@ -1,4 +1,6 @@
 include benchmarks/study.py benchmarks/analyze_study.py benchmarks/prompts.json
 include docs/PACKAGE.md
 include CHANGELOG.md CITATION.cff uv.lock
-include examples/game-actions.json
+include examples/game-actions.json examples/action-editor.html
+include scripts/sole_probe.py
+include unity/Editor/KimodoHumanoid.cs

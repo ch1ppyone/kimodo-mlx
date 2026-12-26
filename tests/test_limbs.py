@@ -118,3 +118,67 @@ def test_forearm_center_hits_even_with_both_endpoints_clear(rigged):
     after = target._positions(root, deltas)
     center = (after["LeftHand"] + after["LeftForeArm"]) / 2
     assert np.all(center[:, 2] > 0.16)
+
+
+def jacket(target, radius):
+    """Two weighted shoulder-height rings and a small patch of a left sleeve."""
+    angles = np.arange(24) * (np.pi / 12)
+    torso = [[radius * np.cos(a), y, 0.18 * np.sin(a)] for a in angles for y in (0.90, 1.4)]
+    elbow = target.rest["LeftForeArm"]
+    arm = [elbow + [0, dy, dz] for dy in (-0.015, 0.015) for dz in (-0.01, 0.01)]
+    xyz = np.asarray(torso + arm)
+    joints = np.zeros((len(xyz), 4), dtype=int)
+    weights = np.zeros_like(joints, dtype=float)
+    joints[: len(torso), :2] = [target.roles["Chest"], target.roles["Hips"]]
+    weights[: len(torso), :2] = [0.6, 0.4]
+    joints[len(torso) :, 0] = target.roles["LeftForeArm"]
+    weights[len(torso) :, 0] = 1
+    bind = np.tile(np.eye(4), (len(target.roles), 1, 1))
+    # Exercise nontrivial inverse binds instead of treating object-local XYZ as world XYZ.
+    bind[:, :3, 3] = [1.2, 0.8, -0.3]
+    target.character.skin = lambda: [(xyz - bind[0, :3, 3], joints, weights, bind)]
+
+
+@pytest.mark.parametrize("radius", [0.18, 0.29])
+def test_sleeve_clears_a_wide_jacket_even_when_bones_miss(rigged, radius):
+    target, root, deltas = pose(rigged, 3)
+    jacket(target, radius)
+    for k in ("LeftArm", "LeftForeArm"):
+        deltas[k][:] = Rotation.from_euler("z", -78, degrees=True).as_matrix()
+    before = target._positions(root, deltas)
+    stats = stabilize(target, root, deltas)
+    after = target._positions(root, deltas)
+    assert stats["arm_hits_before"] == stats["arm_hits_after"] == 0
+    assert stats["skin_hits_before"] == (3 if radius > 0.25 else 0)
+    assert stats["skin_hits_after"] == 0
+    if radius > 0.25:
+        inside = after["LeftForeArm"] + deltas["LeftForeArm"] @ [0, -0.015, 0]
+        assert np.all(inside[:, 0] > radius - 0.006)
+    else:
+        np.testing.assert_array_equal(after["LeftHand"], before["LeftHand"])
+    np.testing.assert_allclose(deltas["LeftArm"], deltas["LeftForeArm"], atol=1e-12)
+    for key in ("LeftHand", "RightArm", "RightForeArm"):
+        np.testing.assert_array_equal(deltas[key], np.tile(np.eye(3), (len(root), 1, 1)))
+
+
+def test_geometry_guard_preserves_pose_on_strongly_disproportionate_rig(rigged):
+    target, root, deltas = pose(rigged, 5)
+    target.rest["LeftHand"] = target.rest["LeftForeArm"] + [1.2, 0, 0]
+    jacket(target, 0.375)
+    for k in ("LeftArm", "LeftForeArm"):
+        deltas[k][:] = Rotation.from_euler("z", -78, degrees=True).as_matrix()
+    wrist = target._positions(root, deltas)["LeftHand"]
+    stats = stabilize(target, root, deltas)
+    assert stats["skin_hits_after"] == stats["skin_hits_before"] == 5
+    displacement = target._positions(root, deltas)["LeftHand"] - wrist
+    assert 0 < np.linalg.norm(displacement, axis=1).max() <= 0.10 + 1e-8
+
+
+def test_stabilize_falls_back_when_skin_data_cannot_be_read(rigged):
+    target, root, deltas = pose(rigged, 3)
+    del target.character.doc["skins"][0]["inverseBindMatrices"]
+    for k in ("LeftArm", "LeftForeArm"):
+        deltas[k][:] = Rotation.from_euler("z", -95, degrees=True).as_matrix()
+    stats = stabilize(target, root, deltas)
+    assert stats["arm_hits_before"] == 3 and stats["arm_hits_after"] == 0
+    assert "skin_hits_before" not in stats

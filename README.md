@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#animate-your-character">GLB and Mixamo</a> ·
+  <a href="#animate-your-character">Animate a character</a> ·
   <a href="#blender">Blender</a> ·
   <a href="docs/GALLERY.md">Gallery</a> ·
   <a href="MODEL_CARD.md">Models</a> ·
@@ -45,6 +45,8 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen \
   --foot-lock --name Greeting --output greeting.glb
 ~~~
 
+**Experimental character tools** include editable Rigify FK and IK, Unity Humanoid FBX export, VRM maps and partial PMX and SMPL support. See [verified inputs and known limits](docs/USAGE.md#other-skeletal-conventions). Open the [action editor](examples/action-editor.html) locally to prepare a JSON pack and CLI command.
+
 Mixamo bone names are recognized automatically. For a Mixamo FBX With Skin, supply the Blender executable with `--blender`. You can reuse a previous generation with `--clip walk.npz` instead of a prompt. See the [character guide](docs/USAGE.md#animate-a-character) for bone maps, Python usage and supported rigs.
 
 **Build a game-ready set of actions.** The [example pack](examples/game-actions.json) loops Idle, Walk and Run in place and keeps Jump, Squat, Punch and Dance at full length. The command ranks four takes per action and embeds the seven winners in one GLB.
@@ -54,9 +56,9 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen --steps 30 \
   --actions examples/game-actions.json --best-of 4 --foot-lock --stabilize --smooth --output hero-actions.glb
 ~~~
 
-**780 Blender imports across three passes.** On 13 files and 20 motions, mean foot speed during predicted contact was 5.03 cm/s raw, 2.74 with the earlier Foot Lock pass and 2.71 with the updated corrections. Frames more than 1 cm below the floor fell from 256 to **0 of 31,200** in the last two passes. Eight files share a skeleton. [Measurements, data and limitations](reports/characters/README.md)
+**777 exports on 72 files.** Across 660 matched exports, mean sole drift during predicted contact fell from 4.48 to 1.67 cm/s. Median transfer time grew from 41 to 68 ms. Blender reopened 216 files and sampled 25,920 frames. The test reuses meshes and skeletons. [Measurements and limitations](reports/characters/README.md)
 
-![Contact drift, mesh clearance and selection across four seeds](reports/characters/gameplay.svg)
+![Sole drift, support gap, arm intersections and transfer time](reports/characters/rigs.svg)
 
 ## Optional Qwen encoder
 

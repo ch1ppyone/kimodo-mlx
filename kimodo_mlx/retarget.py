@@ -1,16 +1,17 @@
 """Rest-relative SOMA77 motion for a skinned humanoid glTF character."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 
 import numpy as np
 
-from . import ground
+from . import ground, rigify, topology, vrm
 from .footwork import MARKERS, _offsets, _solve, _swing
 from .glb import Character
 from .quality import dynamics
 from .quality import smooth as smooth_motion
+from .rigs import normalized, remap_smpl
 
 SIDES = ("Left", "Right")
 LIMBS = {
@@ -31,11 +32,16 @@ ROLES = {"Hips", "Spine1", "Spine2", "Chest", "Neck1", "Neck2", "Head"} | {
 def _mapping(character, overrides):
     if not isinstance(overrides, dict) or not overrides.keys() <= ROLES:
         raise ValueError("Bone map must associate SOMA body roles with exact GLB joint names")
+    semantic = vrm.humanoid(character)
+    deform = {} if semantic else rigify.deform_roles(set(character.names.values()))
+    if not semantic and not deform:
+        semantic = topology.infer(character)
+    overrides = deform | overrides
     keys = {}
     for i, name in character.names.items():
-        key = re.sub("[^a-z0-9]", "", name.lower())
-        key = re.sub(r"^mixamorig[0-9]*", "", key)
+        key = normalized(name)
         keys.setdefault(key, []).append(i)
+    remap_smpl(keys)
     result = {}
 
     def set_role(role, aliases):
@@ -43,6 +49,10 @@ def _mapping(character, overrides):
             matches = [i for i, name in character.names.items() if name == overrides[role]]
             if not matches:
                 raise ValueError(f"No joint named {overrides[role]} for {role}")
+        elif semantic:
+            matches = [semantic[role]] if role in semantic else []
+        elif deform:
+            matches = []
         else:
             matches = next((keys[k] for k in aliases if k in keys), [])
         if len(matches) > 1:
@@ -77,7 +87,7 @@ def _mapping(character, overrides):
     spine = [i for i in reversed(path) if i in candidates]
     for role in ("Spine1", "Spine2", "Chest"):
         set_role(role, [])
-    if not any(k in overrides for k in ("Spine1", "Spine2", "Chest")):
+    if not semantic and not any(k in overrides for k in ("Spine1", "Spine2", "Chest")):
         if spine:
             result["Chest"] = spine[-1]
         if len(spine) > 1:
@@ -86,7 +96,7 @@ def _mapping(character, overrides):
             result["Spine2"] = spine[len(spine) // 2]
     if len(set(result.values())) != len(result):
         raise ValueError("Each body role needs a different joint")
-    return result
+    return result, bool(deform)
 
 
 def _rotation(m):
@@ -106,6 +116,7 @@ class Take:
     translation: np.ndarray
     rotations: dict[int, np.ndarray]
     metrics: dict
+    branch_translations: dict[int, np.ndarray] = field(default_factory=dict)
 
 
 class Retarget:
@@ -113,7 +124,7 @@ class Retarget:
 
     def __init__(self, path, rig, *, bone_map=None):
         self.character = c = Character(path)
-        self.roles = _mapping(c, {} if bone_map is None else bone_map)
+        self.roles, deform = _mapping(c, {} if bone_map is None else bone_map)
         self.rig = rig
         self.indices = {k: rig.names.index(k) for k in self.roles}
         self.rest = rest = {k: c.world[i][:3, 3] for k, i in self.roles.items()}
@@ -125,7 +136,10 @@ class Retarget:
             while p is not None and p not in order:
                 p = c.parent.get(p)
             self.parent[role] = order.get(p)
-            if (role == "Hips") != (p is None):
+        self.detached = rigify.branches(self.roles, self.parent) if deform else {}
+        self.followers = dict(rigify.followers(c, self.roles)) if deform else {}
+        for role, parent in self.parent.items():
+            if (role == "Hips") != (parent is None):
                 raise ValueError(f"Incompatible hierarchy at {role}")
         left = rest["LeftLeg"] - rest["RightLeg"]
         left[1] = 0
@@ -269,12 +283,20 @@ class Retarget:
             # Unmapped helper joints keep their rest transform, inheriting the
             # nearest driven ancestor's world delta, not its local rotation.
             parent = _rotation(c.world[c.parent.get(i)])
-            inherited = deltas.get(self.parent[role], np.eye(3))
+            inherited = np.eye(3) if i in self.detached else deltas.get(self.parent[role], np.eye(3))
             local[i] = parent.T @ inherited.swapaxes(-1, -2) @ deltas[role] @ _rotation(c.world[i])
-        hips = self.roles["Hips"]
-        inv = np.linalg.inv(c.world[c.parent.get(hips)])
-        translation = root @ inv[:3, :3].T + inv[:3, 3]
         p = self._positions(root, deltas)
+
+        def translation(i, world):
+            inv = np.linalg.inv(c.world[c.parent.get(i)])
+            return world @ inv[:3, :3].T + inv[:3, 3]
+
+        branches = {i: translation(i, p[role]) for i, role in self.detached.items()}
+        for i, role in self.followers.items():
+            parent = _rotation(c.world[c.parent.get(i)])
+            local[i] = parent.T @ deltas[role] @ _rotation(c.world[i])
+            offset = c.world[i][:3, 3] - self.rest[role]
+            branches[i] = translation(i, p[role] + deltas[role] @ offset)
         markers = np.stack([p[k] for k in self.markers], axis=1)
         horizontal = markers[:, :, [0, 2]]
         if in_place:
@@ -294,4 +316,4 @@ class Retarget:
             "p95_slide_cm_s": float(np.percentile(values, 95)) if values.size else None,
             "marker_below_rest_cm": float(max(0, -clearance.min()) * 100),
         }
-        return Take(translation, local, metrics)
+        return Take(translation(self.roles["Hips"], root), local, metrics, branches)

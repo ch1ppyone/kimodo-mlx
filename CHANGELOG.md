@@ -2,12 +2,17 @@
 
 ## 0.3.0 · Animate your character
 
+- Read Rigify deformation branches from a GLB or trusted Blender scene. Read VRM 0.x and 1.0 humanoid maps and support shared skeletons with separate skin palettes.
+- Recognize additional body labels on exported humanoids. See [coverage and limitations](docs/USAGE.md#other-skeletal-conventions).
+- Bake a single Unity Humanoid FBX using Blender and configure its Avatar with the optional Unity Editor script.
+- Add experimental Rigify FK/IK controls in a separate Blender file, source skeleton FBX export, PMX mesh import, SMPL body motion, numbered biped detection, an optional local ranker and an offline action editor.
+- Track the skinned support patch and sample arm clearance against the torso. Compare 660 matched exports and check another 117 on original project files.
 - Add `kimodo-mlx animate` for skinned GLB characters, Mixamo names and optional FBX With Skin import through Blender. Keep prior GLB clips and refuse to overwrite files.
 - Reuse existing Kimodo MLX NPZ files, configure body roles by name and add named animations through the Python API.
 - Add optional target Foot Lock using leg IK, deformed mesh heights and airborne source clearance. The BVH solver and model inference stay unchanged.
 - Add adaptive smoothing, limb stabilization and reach-limited crouch correction.
 - Select a take with `--best-of`, close locomotion loops, keep hip travel or remove it, and embed a list of named actions with `--actions`.
-- Check 780 exports across three passes on 13 character files and read back 156 loop tracks. See [measurements, charts and limitations](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md).
+- Record an earlier baseline of 780 exports across three passes on 13 character files and read back 156 loop tracks. See [measurements, charts and limitations](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md).
 
 ## 0.2.1 · 20 December 2026 · Installation fix
 

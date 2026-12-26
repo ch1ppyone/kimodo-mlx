@@ -6,6 +6,7 @@ from zipfile import BadZipFile, is_zipfile
 
 import numpy as np
 
+from . import ranker
 from .quality import rank
 
 
@@ -69,24 +70,34 @@ def plan(a):
             jobs[name] = (opts, dict(prompt=prompt, **params))
         if row:
             raise ValueError(f"Unexpected options for {name}: {', '.join(row)}")
+    if a.ranker and not any(isinstance(src, dict) and src["best_of"] > 1 for _, src in jobs.values()):
+        raise ValueError("--ranker needs a prompt with --best-of greater than one")
     return jobs
 
 
 def export(target, jobs, a, load_pipeline):
     target.character.check_names(list(jobs))
+    model = ranker.load(a.ranker) if a.ranker else None
     pipe = None
-    takes, reports = {}, {}
+    takes, reports, imported = {}, {}, set()
     # Validate all saved takes before spending time on any prompt.
     for name, (opts, source) in jobs.items():
         if isinstance(source, dict):
             continue
         try:
             with np.load(source, allow_pickle=False) as clip:
+                if "global_rot_mats" not in clip and ("poses" in clip or "body_pose" in clip):
+                    from .smpl import import_motion
+
+                    clip = import_motion(clip, target.rig)
+                    imported.add(name)
                 takes[name] = target.prepare(clip, **opts)
         except (BadZipFile, KeyError) as exc:
             raise ValueError(f"Invalid Kimodo MLX NPZ for {name}: {exc}") from exc
     for name, (opts, source) in jobs.items():
         details = {"foot_lock": opts["foot_lock"]}
+        if name in imported:
+            details["motion_source"] = "SMPL body parameters (Experimental)"
         if isinstance(source, dict):
             if pipe is None:
                 constraints = json.loads(a.constraints.read_text()) if a.constraints else []
@@ -106,7 +117,14 @@ def export(target, jobs, a, load_pipeline):
                 generations.append(pipe.last.copy())
             winner = 0
             if len(candidates) > 1:
-                scores = rank([take.metrics for take in candidates])
+                metrics = [take.metrics for take in candidates]
+                scores = ranker.costs(model, metrics) if model else rank(metrics)
+                if model:
+                    details["ranker"] = (
+                        "default (missing contacts)"
+                        if ranker.missing_contacts(metrics)
+                        else model["target"]
+                    )
                 winner = scores.index(min(scores))
                 details["selected_seed"] = source["seed"] + winner
                 details["candidates"] = [

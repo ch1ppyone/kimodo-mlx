@@ -26,6 +26,8 @@ staging/
 *.onnx
 *.fbx
 *.glb
+*.vrm
+*.pmx
 *.blend*
 *.bvh
 *.mp4

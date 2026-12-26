@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Kimodo MLX · Редактор действий</title>
+<style>
+:root{color-scheme:light;--text:#1b2339;--muted:#606b83;--line:#dce1ec;--soft:#f5f6fb;--accent:#6046ce;--tint:#efedff;--error:#ad3537}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1140px,94%);background:var(--soft);color:var(--text);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.13px;padding-bottom:24px}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:0}
+input,textarea,select{width:100%;font-size:15px}textarea{resize:vertical;min-height:70px;line-height:1.42}
+button,select,input[type=range],input[type=checkbox]{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;font-size:14px;font-weight:550;white-space:nowrap;transition:background .12s,border-color .12s}
+button:hover:enabled,select:hover{border-color:#b4a9eb;color:#5237b2;background:#f3f1ff}
+button:active:enabled{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover:enabled{background:#5138b5;color:white}
+button.tiny{min-width:36px;min-height:35px;padding:7px}.subtle{background:none;border-color:transparent;color:var(--muted)}
+:focus-visible{outline:3px solid #b8abff;outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row,header,.brand,.head,.toolbar,.toggle,.source,.tabs,.status{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+header{margin-bottom:20px;padding:19px 0;border-bottom:1px solid var(--line);gap:8px}
+.brand{font-size:22px;letter-spacing:-.85px;white-space:nowrap}.brand em{font-style:normal;color:var(--accent)}
+.logo{width:36px;height:36px;padding:6px;border-radius:11px;background:linear-gradient(145deg,#7a60e6,#5237c7);stroke-width:2.5;color:white}
+h1{font-size:16px;letter-spacing:-.35px;font-weight:530;margin:0 0 0 8px;padding-left:17px;border-left:1px solid #cdd1e0;color:#58617a}
+h2{font-size:19px;letter-spacing:-.55px;font-weight:650;margin:0}
+p{margin:0}
+small,.help,.status{color:var(--muted);font-size:13px;font-weight:400}
+#lang{margin-right:5px;font-weight:600}
+.panel{background:white;border-radius:17px;border:1px solid #dee2ed;box-shadow:0 2px 6px #16184604}
+.work{display:grid;grid-template-columns:30% minmax(0,1fr);gap:16px}
+aside{display:flex;flex-direction:column;min-width:0}
+.head{padding:15px 17px 12px;gap:8px}
+.count{font-size:13px;font-weight:600;color:var(--accent);background:var(--tint);padding:2px 8px;border-radius:7px}
+#list{margin:0 9px;min-height:150px;max-height:405px;overflow:auto;scrollbar-width:thin}
+.item{border:1px solid transparent;width:100%;padding:7px 10px 7px 8px;display:grid;grid-template-columns:20px 34px minmax(0,1fr) 16px auto;text-align:left;gap:9px;border-radius:10px;margin-bottom:3px;font-size:15px}
+.item[aria-current=true],.item[aria-current=true]:hover{border-color:#dcd6ff;color:#4f34b4;background:var(--tint)}
+.item[aria-invalid=true]{color:var(--error)}
+.seq,.time{font-variant-numeric:tabular-nums;font-weight:450;font-size:12px;color:var(--muted)}
+.time{text-align:right;min-width:33px}
+.pose{display:grid;place-items:center;width:34px;height:34px;background:#edf1f9;color:#48608b;border-radius:8px}
+.pose svg{width:24px;height:24px;stroke-width:1.65}
+.item[aria-current=true] .pose{background:#6246cf;color:white}
+.label{overflow:hidden;text-overflow:ellipsis;font-weight:580}
+.length{display:block;width:100%;margin-top:5px;height:3px;border-radius:4px;background:#e2e7f2;overflow:hidden}
+.length i{display:block;height:100%;background:#a2afd0;border-radius:4px}
+.item[aria-current=true] i{background:#8065e9}
+.loop{color:var(--accent);width:15px}
+.toolbar{margin:6px 12px 12px;padding-top:10px;border-top:1px solid #edf0f6;gap:4px}
+#remove:hover:enabled{background:#fff1f1;color:var(--error);border-color:#f3c5c6}
+#details{padding:20px 23px 15px;min-width:0}
+.top{display:grid;align-items:end;grid-template-columns:1fr auto;gap:17px}
+label,legend{display:block;font-size:13px;font-weight:550;color:#46506a}
+label>span:first-child{display:block;margin:0 0 6px}
+.source{background:#eef0f6;border-radius:10px;padding:4px;gap:4px}
+.source button{background:transparent;color:var(--muted);border:0;min-height:33px;padding:6px 15px;border-radius:7px}
+.source button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #2738671c;color:var(--accent)}
+#name{font-size:17px;font-weight:600;padding:8px 11px}
+.block{margin-top:14px}
+.numbers,.options,.paths,.gen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.numbers{margin-top:10px}.numbers input{font-variant-numeric:tabular-nums}
+.options{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 22px;margin-top:18px;padding:17px 0 15px;border-block:1px solid #e8ebf3}
+.toggle{cursor:pointer;justify-content:space-between;font-size:15px;color:var(--text);align-items:flex-start}
+.toggle span:first-child{margin:0}.toggle small{display:block;margin-top:3px;font-size:12px}
+.toggle input{appearance:none;flex:none;background:#d7deec;border:0;border-radius:14px;width:36px;height:21px;padding:3px;margin:2px 0 0}
+.toggle input:before{display:block;content:"";height:15px;width:15px;background:white;border-radius:50%;box-shadow:0 1px 2px #16263325;transition:transform .12s}
+.toggle input:checked{background:var(--accent)}.toggle input:checked:before{transform:translateX(15px)}
+.smoothing{gap:17px;margin-top:13px}.smoothing label{font-size:14px}.smoothing input[type=range]{accent-color:var(--accent);padding:0;flex:1}.smoothing input[type=number]{width:89px;padding:6px 9px}
+.help{margin-top:8px}
+.status{margin-top:11px;gap:7px;color:#29755d;min-height:19px}.status svg{width:16px;height:16px}
+.error{color:var(--error)!important;overflow-wrap:anywhere}
+#cmdPanel{margin-top:16px;padding:17px 21px 18px}
+.paths,.gen{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+#advanced{margin-top:11px}
+summary{font-size:13px;color:var(--accent);font-weight:550;cursor:pointer;width:fit-content}
+.terminal{background:#1b2036;color:#edf1ff;border-radius:12px;padding:10px 15px 14px;margin-top:14px}
+.tabs{gap:3px;margin-bottom:7px}.tabs button{padding:4px 8px;background:transparent;border:0;color:#b9c0d8;font-size:13px;min-height:29px;border-radius:6px}
+.tabs button:hover:enabled,.tabs button[aria-pressed=true]{color:white;background:#343c58}
+.tabs button#copy{color:#eceeff;border:1px solid #ffffff3b;padding-inline:10px}
+pre{margin:0;font:13px/1.58 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;color:#e5e9ff}
+pre::selection{background:#6c4ce8}
+pre.invalid{color:#ffbabb}
+#feedback{padding:11px 14px;margin-bottom:14px;border:1px solid #e4e6f0;border-radius:11px;background:white;overflow-wrap:anywhere}
+footer{padding:13px 2px 0;color:var(--muted);font-size:13px}
+footer .row{gap:6px}
+@media(max-width:950px){.work{grid-template-columns:29% minmax(0,1fr);gap:12px}.item{grid-template-columns:30px minmax(0,1fr) 14px auto;gap:6px}.seq{display:none}.pose{width:30px;height:30px}.toolbar{margin-inline:8px}.toolbar button{padding:6px}.toolbar #duplicate span{display:none}#details{padding:18px}.top{gap:10px}.source button{padding:6px 10px}.options{gap:12px}h1{display:none}}
+@media(max-width:730px){header{margin-bottom:12px;padding:12px 0;gap:6px}.brand{font-size:18px;gap:7px}.logo{width:30px;height:30px;border-radius:9px;padding:5px}header button{padding:7px 10px}#open span{display:none}#lang{padding:6px;margin:0}
+.work{display:flex;flex-direction:column}
+.panel{border-radius:13px}.head{padding:10px 12px 7px}.toolbar{margin:6px 9px 8px;padding-top:6px}.toolbar #duplicate span{display:inline}
+#list{display:flex;overflow-x:auto;min-height:auto;gap:5px}.item{width:172px;flex-shrink:0;margin:0;background:#f6f7fb;padding:8px;grid-template-columns:26px minmax(0,1fr) 12px auto;font-size:14px}.pose{width:26px;height:30px}.pose svg{width:21px}
+#details,#cmdPanel{padding:14px}.numbers{grid-template-columns:1fr 1fr}.source button{padding:5px 8px}.top{grid-template-columns:minmax(0,1fr) auto}.source svg{display:none}
+.toggle{gap:5px;font-size:14px}.toggle small{font-size:11px}.toggle input{width:32px;height:19px}.toggle input:before{height:13px;width:13px}.toggle input:checked:before{transform:translateX(13px)}.options{gap:13px}
+.paths,.gen{grid-template-columns:1fr;gap:9px}.smoothing{gap:8px}.smoothing input[type=number]{width:72px}
+footer{font-size:12px}.tabs button{padding:4px 7px}.tabs button#copy{padding-inline:7px}pre{font-size:12px}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a1 1 0 01-1-1V5a2 2 0 012-2h10a1 1 0 011 1v1"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M18 7H7a4 4 0 00-4 4v2m11-10 4 4-4 4M6 17h11a4 4 0 004-4v-2m-11 10-4-4 4-4"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+</svg>
+<header>
+<div class="brand"><svg class="logo" viewBox="0 0 24 24"><path d="M5 4v16M19 4l-9 8 9 8M12 4l-6 6"/></svg><strong>Kimodo <em>MLX</em></strong></div>
+<h1 data-en="Action editor">Редактор действий</h1>
+<div class="grow"></div>
+<button id="lang" class="subtle">EN</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<button id="open" title="Открыть JSON" data-title="Open JSON"><svg><use href="#i-import"/></svg><span data-en="Open">Открыть</span></button>
+<button id="save" class="primary"><svg><use href="#i-export"/></svg><span data-en="Save JSON">Скачать JSON</span></button>
+</header>
+<div id="feedback" role="alert" hidden></div>
+<main>
+<div class="work">
+<aside class="panel">
+<div class="head"><h2 data-en="Actions">Действия</h2><span class="count" id="count"></span><span class="grow"></span>
+<button id="add" class="tiny primary" title="Новое действие" data-title="Add action"><svg><use href="#i-add"/></svg></button></div>
+<div id="list"></div>
+<div class="grow"></div>
+<div class="toolbar">
+<button id="up" class="tiny" title="Выше" data-title="Move up"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
+<button id="down" class="tiny" title="Ниже" data-title="Move down"><svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
+<button id="duplicate" title="Создать копию" data-title="Duplicate"><svg><use href="#i-copy"/></svg><span data-en="Duplicate">Дублировать</span></button>
+<span class="grow"></span>
+<button id="remove" class="tiny subtle" title="Удалить действие" data-title="Remove action"><svg><use href="#i-trash"/></svg></button>
+</div>
+</aside>
+<section class="panel" id="details">
+<div class="top">
+<label><span data-en="Action name">Название действия</span><input id="name" autocomplete="off"></label>
+<div class="source" role="group"><button id="asPrompt"><svg><use href="#i-text"/></svg><span data-en="Prompt">Текст</span></button><button id="asClip"><svg><use href="#i-clip"/></svg><span>NPZ</span></button></div>
+</div>
+<div id="textFields" class="block">
+<label><span data-en="Describe the motion in English">Описание движения на английском</span><textarea rows="2" lang="en" id="prompt"></textarea></label>
+<div class="numbers">
+<label><span data-en="Seconds">Секунды</span><input id="duration" type="number" step="any"></label>
+<label><span data-en="Frames · 30 fps">Кадры · 30 к/с</span><input id="frames" type="number" step="1" max="300"></label>
+<label><span>Seed</span><input id="seed" type="number" step="1" min="0"></label>
+<label><span>Best of</span><input id="best_of" type="number" step="1" min="1"></label>
+</div>
+<p class="help" id="seeds"></p>
+</div>
+<div id="clipFields" class="block" hidden>
+<label><span data-en="Motion NPZ · SOMA77 or experimental SMPL / SMPL-X, 30 fps">Клип NPZ · SOMA77 или экспериментальный SMPL / SMPL-X, 30 к/с</span><input id="clip" placeholder="clips/walk.npz" spellcheck="false"></label>
+<p class="help" data-en="Use an absolute path or a path relative to the JSON file. The CLI checks the archive and reads its duration.">Путь может быть абсолютным или относительно JSON. Команда проверит архив и прочитает длительность.</p>
+</div>
+<div class="options">
+<label class="toggle"><span><span data-en="Loop">Зациклить</span><small data-en="Find a repeating section. At least 16 frames.">Найти повтор. Нужно от 16 кадров.</small></span><input id="loop" type="checkbox"></label>
+<label class="toggle"><span><span data-en="In place">На месте</span><small data-en="Remove horizontal travel.">Убрать перемещение по полу.</small></span><input id="in_place" type="checkbox"></label>
+<label class="toggle"><span><span data-en="Foot lock">Фиксация стоп</span><small data-en="Reduce sliding during contact.">Уменьшить скольжение в опоре.</small></span><input id="foot_lock" type="checkbox"></label>
+<label class="toggle"><span><span data-en="Stabilize limbs">Стабилизация</span><small data-en="Reduce limb flips and clipping.">Смягчить рывки локтей и коленей.</small></span><input id="stabilize" type="checkbox"></label>
+</div>
+<div class="row smoothing"><label for="smooth" data-en="Smoothing">Сглаживание</label><input id="amount" type="range" min="0" max="1" step=".01" aria-label="Smooth"><input id="smooth" type="number" min="0" max="1" step="any"></div>
+<div class="status" role="status"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span id="validation"></span></div>
+</section>
+</div>
+<section class="panel" id="cmdPanel">
+<div class="row"><h2 data-en="Run in Terminal">Запуск в Терминале</h2><span class="grow"></span><button class="subtle" id="new" data-en="New pack">Новый пакет</button><button id="sample" data-en="Game preset">Игровой набор</button></div>
+<div class="paths">
+<label><span data-en="Character">Персонаж</span><input id="character" value="hero.glb" spellcheck="false"></label>
+<label><span data-en="JSON filename">Имя файла JSON</span><input id="filename" value="actions.json" spellcheck="false"></label>
+<label><span data-en="New output file">Новый файл анимации</span><input id="output" value="hero-actions.glb" spellcheck="false"></label>
+</div>
+<div id="blenderField" class="block" hidden>
+<label><span data-en="Blender executable">Исполняемый файл Blender</span><input id="blender" value="/Applications/Blender.app/Contents/MacOS/Blender" spellcheck="false"></label>
+<label id="fbxField" class="block" hidden><span data-en="FBX skeleton">Скелет FBX</span><select id="fbxSkeleton"><option value="unity">Unity Humanoid</option><option value="source" data-en="Source bones · experimental">Исходные кости · экспериментально</option></select></label>
+<label id="rigField" class="block" hidden><span data-en="Rigify controls · experimental">Контроллеры Rigify · экспериментально</span><select id="rigify"><option value="fk">FK</option><option value="ik">IK</option></select></label>
+</div>
+<details id="advanced">
+<summary data-en="Generation settings for all prompts">Генерация для всех текстовых действий</summary>
+<div class="gen">
+<label><span data-en="Motion model">Модель движений</span><select id="model"><option value="soma-rp-v1.2">SOMA RP 1.2</option><option value="soma-rp-ardyrep-v1.2">SOMA RP ArdyRep 1.2</option></select></label>
+<label><span data-en="Text encoder">Кодировщик текста</span><select id="encoder"><option value="qwen">Qwen</option><option value="llama">Llama</option></select></label>
+<label><span data-en="Steps">Шаги</span><input id="steps" type="number" min="1" max="1000" step="1" value="30"></label>
+</div>
+</details>
+<div class="terminal">
+<div class="tabs"><button id="commandTab" data-en="Command">Команда</button><button id="jsonTab">JSON</button><span class="grow"></span><button id="copy"><svg><use href="#i-copy"/></svg><span data-en="Copy">Копировать</span></button></div>
+<pre id="preview"></pre>
+</div>
+<p class="help" data-en="Save the JSON in your working folder. The command needs a rigged character and an unused output path. Generation settings apply to the command only.">Сохрани JSON в рабочей папке. Для запуска нужен персонаж со скелетом и свободное имя результата. Настройки генерации сохраняются только в команде.</p>
+</section>
+</main>
+<footer><span data-en="Works offline. Changes stay in this tab until you save the JSON.">Работает без сети. Скачай JSON перед закрытием вкладки, чтобы сохранить правки.</span></footer>
+<script id="starter" type="application/json">
+[
+  {
+    "name": "Idle",
+    "prompt": "A person stands still with feet apart and arms relaxed, breathing gently.",
+    "duration": 4,
+    "loop": true,
+    "in_place": true
+  },
+  {
+    "name": "Walk",
+    "prompt": "A person walks straight forward at a constant pace with natural arm swings.",
+    "duration": 4,
+    "loop": true,
+    "in_place": true
+  },
+  {
+    "name": "Run",
+    "prompt": "A person runs straight ahead continuously at a steady speed.",
+    "duration": 4,
+    "loop": true,
+    "in_place": true
+  },
+  {
+    "name": "Jump",
+    "prompt": "A person jumps vertically with both feet and lands in the same spot.",
+    "duration": 4
+  },
+  {
+    "name": "Squat",
+    "prompt": "A person does a deep squat, bending the knees and then standing up.",
+    "duration": 4
+  },
+  {
+    "name": "Punch",
+    "prompt": "A boxer throws two quick punches with the left and right hands.",
+    "duration": 4
+  },
+  {
+    "name": "Dance",
+    "prompt": "A person dances rhythmically, moving their arms and stepping from side to side.",
+    "duration": 4
+  }
+]
+</script>
+<script id="defaults" type="application/json">
+{"duration":5,"seed":42,"best_of":1,"smooth":0,"loop":false,"in_place":false,"foot_lock":false,"stabilize":false}
+</script>
+<script id="logic">
+"use strict";
+const flags = ["loop", "in_place", "foot_lock", "stabilize"];
+const generation = ["duration", "seed", "best_of"];
+const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+const text = (value) => typeof value === "string" && value.trim() !== "";
+const pathOK = value => text(value) && !/[\0\r\n]/.test(value);
+let language = "ru";
+const t = (ru, en) => language === "ru" ? ru : en;
+
+// Match round(duration * 30) in actions.plan, including half-to-even ties.
+function frames(seconds) {
+  const x = seconds * 30;
+  const n = Math.floor(x);
+  return x - n === 0.5 && n % 2 === 0 ? n : Math.round(x);
+}
+
+function errors(rows, defaults) {
+  if (!Array.isArray(rows) || !rows.length)
+    return [t("Нужен непустой список действий.", "Expected a nonempty array of actions.")];
+  const names = new Set();
+  return rows.map(row => {
+    if (!row || typeof row !== "object" || Array.isArray(row) || has(row,"prompt") === has(row,"clip"))
+      return t("Укажи либо prompt, либо clip.", "Specify exactly one of prompt or clip.");
+    if (!text(row.name) || names.has(row.name))
+      return t("Нужно непустое уникальное имя.", "Use a unique, nonempty name.");
+    names.add(row.name);
+    const clip = has(row, "clip");
+    const allowed = ["name", "smooth", ...flags, ...(clip ? ["clip"] : ["prompt", ...generation])];
+    const unknown = Object.keys(row).filter(k => !allowed.includes(k));
+    if (unknown.length) return t("Недопустимые поля — ", "Unsupported fields — ") + unknown.join(", ");
+    const options = {...defaults, ...row};
+    if (flags.some(k => typeof options[k] !== "boolean"))
+      return t("Для переключателей нужны true или false.", "Use true or false for switches.");
+    if (!Number.isFinite(options.smooth) || options.smooth < 0 || options.smooth > 1)
+      return t("Сглаживание должно быть от 0 до 1.", "Smoothing must be between 0 and 1.");
+    if (clip) {
+      if (!pathOK(row.clip) || !/[^/]\.npz$/i.test(row.clip))
+        return t("Укажи путь к файлу .npz.", "Enter a path to a .npz file.");
+      return "";
+    }
+    if (!text(row.prompt)) return t("Добавь описание движения.", "Describe the motion.");
+    const {duration,seed,best_of,loop} = options;
+    const min = loop ? 16 : 2;
+    if (!Number.isFinite(duration) || frames(duration) < min || frames(duration) > 300)
+      return t("Нужно от " + min + " до 300 кадров.", "Choose " + min + " to 300 frames.");
+    if (!Number.isSafeInteger(seed) || seed < 0)
+      return t("Seed должен быть неотрицательным целым числом.", "Seed must be a nonnegative safe integer.");
+    if (!Number.isSafeInteger(best_of) || best_of < 1)
+      return t("Best of должен быть положительным целым числом.", "Best of must be a positive safe integer.");
+    return "";
+  });
+}
+
+function problem(list) {
+  const i = list.findIndex(Boolean);
+  return i === -1 ? "" : t("Действие ", "Action ") + (i + 1) + " · " + list[i];
+}
+
+function quote(s) {
+  return /^[a-zA-Z0-9._/-]+$/.test(s) ? s : "'" + s.replaceAll("'", "'\\''") + "'";
+}
+
+function command(rows, config) {
+  const {character,filename,output,blender,model,encoder,steps} = config;
+  const fbx = /\.fbx$/i.test(output);
+  const editable = /\.blend$/i.test(output);
+  const generate = rows.some(row => has(row,"prompt"));
+  const convert = fbx || editable || /\.(fbx|blend)$/i.test(character);
+  const fileError = !pathOK(filename) || !/^[^/\\]+\.json$/i.test(filename)
+    ? t("Укажи имя файла .json без папок.", "Use a .json filename without directories.") : "";
+  let error = fileError;
+  if (!pathOK(character) || !/[^/]\.(glb|vrm|blend|fbx|pmx)$/i.test(character))
+    error = t("Для персонажа нужен GLB, VRM, FBX, PMX или .blend.", "Use GLB, VRM, FBX, PMX or .blend for the character.");
+  else if (!pathOK(output) || !/[^/]\.(glb|fbx|blend)$/i.test(output) || output === character)
+    error = t("Нужен отдельный файл .glb, .fbx или .blend.", "Choose a separate .glb, .fbx or .blend output.");
+  else if (editable && !/\.blend$/i.test(character))
+    error = t("Для вывода .blend нужен исходный риг Rigify в .blend.", "Editable output needs a Rigify .blend character.");
+  else if ((fbx || editable) && rows.length !== 1)
+    error = t("FBX и Rigify поддерживают одно действие. Для пакета выбери .glb.", "FBX and Rigify support one action. Use .glb for packs.");
+  else if (convert && !pathOK(blender))
+    error = t("Укажи путь к Blender.", "Provide a path to the Blender executable.");
+  else if (generate && (!Number.isInteger(steps) || steps < 1 || steps > 1000))
+    error = t("Укажи от 1 до 1000 шагов.", "Choose 1 to 1000 steps.");
+  const parts = ["kimodo-mlx", "animate"];
+  function arg(key, value) {
+    parts.push("--" + key + (value.startsWith("-") ? "=" : " ") + quote(value));
+  }
+  arg("character", character);
+  arg("actions", filename);
+  if (generate) {
+    arg("model",model);
+    arg("text-encoder",encoder);
+    arg("steps",String(steps));
+  }
+  if (convert) arg("blender",blender);
+  if (fbx && config.fbxSkeleton === "source") arg("fbx-skeleton","source");
+  if (editable) arg("rigify-mode",config.rigify);
+  arg("output",output);
+  return {generate,convert,fbx,editable,fileError,error,code:parts.join(" ")};
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const read = id => JSON.parse($(id).textContent);
+const defaults = read("defaults");
+const drafts = new WeakMap();
+let rows = read("starter"), index = 1, jsonMode = false, dirty = false;
+const poses = {
+  idle:[12,4,"M12 8v7m-6-2 2-4 4-1 4 1 2 4M8 21l4-6 4 6"],
+  walk:[14,4,"M6 22l4-6 2-8-4 2-2 4m6-6 4 5 4 1m-9 0 5 3 1 5"],
+  run:[16,4,"M4 20l5-3 3-7-5 1-3 3m8-4 4 3 5-5M10 15l7 1-2 6"],
+  jump:[12,5,"M4 3l5 7h6l5-7m-8 7v5-1l-5 5m5-5 5 5"],
+  squat:[13,7,"M18 11h-7l-4 6h9l-3 5m-6 0 1-3"],
+  punch:[11,5,"M5 22l5-7 6 7m-6-7 1-6h10M6 9v4l5-4"],
+  dance:[13,5,"M3 6l4 5 10-2 2-6m-8 8 2 5-4 6m4-6 5-2 2 4"]
+};
+
+function pose(row) {
+  if (has(row,"clip")) return '<svg><use href="#i-clip"/></svg>';
+  const key = row.name.toLowerCase().split(" ")[0];
+  const [x,y,d] = has(poses,key) ? poses[key] : poses.idle;
+  return '<svg viewBox="0 0 24 24"><circle cx="'+x+'" cy="'+y+'" r="2"/><path d="'+d+'"/></svg>';
+}
+function notify(message="", failed=false) {
+  $("feedback").textContent=message;
+  $("feedback").hidden=!message;
+  $("feedback").classList.toggle("error",failed);
+}
+
+function renderList(issues) {
+  $("count").textContent=rows.length;
+  $("list").replaceChildren();
+  rows.forEach((row,i)=>{
+    const button=document.createElement("button");
+    button.className="item";
+    button.setAttribute("aria-current",String(i===index));
+    button.setAttribute("aria-invalid",String(!!issues[i]));
+    button.innerHTML='<span class="seq"></span><span class="pose">'+pose(row)+'</span>'+
+      '<span class="label"><span></span><span class="length"><i></i></span></span>'+
+      '<svg class="loop"><use href="#i-loop"/></svg><span class="time"></span>';
+    button.querySelector(".seq").textContent=String(i+1).padStart(2,"0");
+    button.querySelector(".label span").textContent=row.name || t("Без имени","Untitled");
+    const s = has(row,"duration") ? row.duration : defaults.duration;
+    const clip = has(row,"clip");
+    button.querySelector(".length").hidden=clip;
+    button.querySelector(".loop").style.visibility=row.loop?"visible":"hidden";
+    button.querySelector("i").style.width=Math.max(0,Math.min(100,s*10))+"%";
+    button.querySelector(".time").textContent=clip?"NPZ":Number.isFinite(s)?Number(s.toFixed(2))+t(" с"," s"):"—";
+    button.title=issues[i]||row.name;
+    button.onclick=()=>choose(i);
+    $("list").appendChild(button);
+  });
+  $("up").disabled=index===0;
+  $("down").disabled=index===rows.length-1;
+  $("remove").disabled=rows.length===1;
+}
+
+function update() {
+  const issues=errors(rows,defaults);
+  renderList(issues);
+  const row=rows[index];
+  $("frames").min=row.loop?16:2;
+  const settings={...defaults,...row};
+  $("seeds").textContent=settings.best_of>1
+    ? t("Выбрать лучший дубль из ","Choose the best of ")+settings.best_of+t(" подряд, начиная с seed "," takes starting at seed ")+settings.seed+"."
+    : t("Один дубль. Увеличь Best of для выбора из нескольких вариантов.", "One take. Raise Best of to compare multiple candidates.");
+  const error=issues[index] || problem(issues);
+  $("validation").textContent=error || t("Формат действий проверен","Action format checked");
+  $("validation").parentElement.classList.toggle("error",!!error);
+  $("validation").previousElementSibling.style.display=error?"none":"";
+  const config={};
+  for(const key of ["character","filename","output","blender","rigify","fbxSkeleton","model","encoder"])config[key]=$(key).value;
+  config.steps=$("steps").valueAsNumber;
+  const cli=command(rows,config);
+  $("blenderField").hidden=!cli.convert;
+  $("fbxField").hidden=!cli.fbx;
+  $("rigField").hidden=!cli.editable;
+  $("advanced").hidden=!cli.generate;
+  $("save").disabled=!!(error||cli.fileError);
+  const previewError=problem(issues)||cli.fileError||(jsonMode?"":cli.error);
+  $("preview").textContent=previewError||(jsonMode?JSON.stringify(rows,null,2):cli.code);
+  $("preview").classList.toggle("invalid",!!previewError);
+  $("copy").disabled=!!previewError;
+  $("commandTab").setAttribute("aria-pressed",String(!jsonMode));
+  $("jsonTab").setAttribute("aria-pressed",String(jsonMode));
+}
+
+function choose(i,reveal=true) {
+  index=i;
+  const row={...defaults,...rows[index]};
+  const clip=has(row,"clip");
+  $("textFields").hidden=clip;
+  $("clipFields").hidden=!clip;
+  $("asPrompt").setAttribute("aria-pressed",String(!clip));
+  $("asClip").setAttribute("aria-pressed",String(clip));
+  for (const key of ["name","prompt","clip","smooth",...generation])$(key).value=row[key]??"";
+  $("frames").value=Number.isFinite(row.duration)?frames(row.duration):"";
+  $("amount").value=row.smooth;
+  for (const key of flags)$(key).checked=row[key];
+  update();
+  if (reveal) $("list").children[index].scrollIntoView({block:"nearest",inline:"nearest"});
+}
+
+function edited() {
+  dirty=true;
+  notify();
+  update();
+}
+for (const key of ["name","prompt","clip","smooth",...generation,...flags]) {
+  const field=$(key);
+  field.oninput=()=>{
+    rows[index][key]=field.type==="checkbox"?field.checked:field.type==="number"?field.valueAsNumber:field.value;
+    if(key==="smooth")$("amount").value=field.value;
+    if(key==="duration")$("frames").value=Number.isFinite(field.valueAsNumber)?frames(field.valueAsNumber):"";
+    edited();
+  };
+}
+$("frames").oninput=()=>{
+  const n=$("frames").valueAsNumber;
+  const duration=Number.isInteger(n)?n/30:NaN;
+  rows[index].duration=duration;
+  $("duration").value=Number.isFinite(duration)?duration:"";
+  edited();
+};
+$("amount").oninput=()=>{
+  $("smooth").value=$("amount").value;
+  $("smooth").oninput();
+};
+
+function switchSource(clip) {
+  const row=rows[index];
+  if(clip===has(row,"clip"))return;
+  const previous=drafts.get(row)||(clip?{clip:""}:{prompt:""});
+  const pending={};
+  for (const k of clip?["prompt",...generation]:["clip"]) {
+    if(has(row,k)){pending[k]=row[k];delete row[k]}
+  }
+  Object.assign(row,previous);
+  drafts.set(row,pending);
+  dirty=true;
+  choose(index);
+  $(clip?"clip":"prompt").focus();
+}
+$("asClip").onclick=()=>switchSource(true);
+$("asPrompt").onclick=()=>switchSource(false);
+
+function move(to) {
+  [rows[index],rows[to]]=[rows[to],rows[index]];
+  dirty=true;
+  choose(to);
+}
+$("up").onclick=()=>move(index-1);
+$("down").onclick=()=>move(index+1);
+function insert(duplicate) {
+  const row=duplicate?{...rows[index]}:{prompt:"",duration:4};
+  const base=(row.name||"Action").trim()||"Action";
+  row.name=base;
+  let n=2;
+  while(rows.some(r=>r.name===row.name))row.name=base+" "+n++;
+  rows.splice(index+1,0,row);
+  dirty=true;
+  choose(index+1);
+  $("name").select();
+}
+$("add").onclick=()=>insert(false);
+$("duplicate").onclick=()=>insert(true);
+$("remove").onclick=()=>{
+  if (!confirm(t("Удалить действие «","Remove action “")+rows[index].name+t("»?","”?")))return;
+  rows.splice(index,1);
+  dirty=true;
+  choose(Math.min(index,rows.length-1));
+};
+function replace(next,filename,unsaved=false) {
+  const issue=problem(errors(next,defaults));
+  if(issue&&!unsaved){notify(issue,true);return}
+  if(dirty&&!confirm(t("Заменить текущий набор? Несохранённые изменения пропадут.","Replace this pack? Unsaved edits will be lost.")))return;
+  rows=next;
+  dirty=unsaved;
+  notify();
+  $("filename").value=filename;
+  choose(0);
+}
+$("sample").onclick=()=>replace(read("starter"),"actions.json");
+$("new").onclick=()=>replace([{name:"Action",prompt:"",duration:4}],"actions.json",true);
+$("open").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const [file]=e.target.files;
+  e.target.value="";
+  if(!file)return;
+  try {
+    const data=JSON.parse(await file.text());
+    replace(data,file.name);
+  }catch{notify(t("Не удалось прочитать JSON. Текущий набор сохранён.","Could not read the JSON. Your current pack is unchanged."),true)}
+};
+$("save").onclick=()=>{
+  const blob=new Blob([JSON.stringify(rows,null,2)+"\n"],{type:"application/json"});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(blob);
+  link.download=$("filename").value;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  dirty=false;
+};
+for(const id of ["character","filename","output","blender","rigify","fbxSkeleton","model","encoder","steps"])$(id).oninput=update;
+$("commandTab").onclick=()=>{jsonMode=false;update()};
+$("jsonTab").onclick=()=>{jsonMode=true;update()};
+$("copy").onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($("preview").textContent);
+    const label=$("copy").querySelector("span");
+    label.textContent=t("Скопировано","Copied");
+    setTimeout(()=>label.textContent=t("Копировать","Copy"),1700);
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents($("preview"));
+    const selection=getSelection();
+    selection.removeAllRanges();selection.addRange(range);
+    notify(t("Текст выделен. Нажми ⌘C или Ctrl+C.","Text selected. Press ⌘C or Ctrl+C."));
+  }
+};
+function translate(){
+  const ru=language==="ru";
+  document.documentElement.lang=language;
+  document.title="Kimodo MLX · "+t("Редактор действий","Action editor");
+  $("lang").textContent=ru?"EN":"RU";
+  for(const el of document.querySelectorAll("[data-en]")){
+    el.dataset.ru??=el.textContent;
+    el.textContent=ru?el.dataset.ru:el.dataset.en;
+  }
+  for(const el of document.querySelectorAll("[data-title]")){
+    el.dataset.original??=el.title;
+    el.title=ru?el.dataset.original:el.dataset.title;
+    el.setAttribute("aria-label",el.title);
+  }
+}
+$("lang").onclick=()=>{language=t("en","ru");translate();update()};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+translate();
+choose(index,false);
+</script>
+</body>
+</html>

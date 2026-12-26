@@ -1,4 +1,40 @@
-# Animation on 13 character files
+# Character transfer tests
+
+## 777 exports on 72 skinned files
+
+![Sole slip, mean gap, sampled arm collisions and bake time](rigs.svg)
+
+The matched study replayed 20 saved 120-frame clips from both checkpoints on 33 inputs. We used 14 source files, 14 Rigify versions and five VRM 0.x avatars. Both passes enabled foot locking, stabilization and smoothing at 0.7. Each export contributes one value. Timing covers transfer and GLB writing on an M4 Max, excluding model inference and independent checks. [Aggregate data by motion](rigs.json) · [Input coverage](../../docs/USAGE.md#other-skeletal-conventions)
+
+| Measurement on 660 matched exports | Earlier pass | Current pass |
+| --- | ---: | ---: |
+| Mean drift of supporting sole vertices | 4.48 cm/s | 1.67 cm/s |
+| Mean gap under the supporting foot | 1.42 cm | 0.022 cm |
+| Exports with mean support gap above 2 cm | 184 | 0 |
+| Largest mean support gap | 6.69 cm | 0.77 cm |
+| Mean drift of joint markers | 2.53 cm/s | 2.20 cm/s |
+| Mean change in angular speed | 1.023°/frame² | 1.105°/frame² |
+| Median transfer and write time | 41.1 ms | 67.8 ms |
+
+The [sole probe](../../scripts/sole_probe.py) follows weighted vertices at the bottom of each foot during predicted contact. The solver and the probe both use contact flags and mesh geometry. This comparison measures foot placement, with no human ratings. It cannot establish realism. Lower slip came with higher angular change and longer export times.
+
+An additional 36 Auto-Rig Pro exports from one project and three skinned FBX files from a Tripo workflow each received a walk, jump and dance from SOMA RP. Across the 72 files we counted 14 distinct ordered joint-name and parent sequences. The test reuses meshes, skeletons and motions.
+
+Blender 5.3 reopened 216 GLBs and sampled every frame. None of the 25,920 samples fell more than 1 cm below the corresponding rest mesh. Khronos glTF Validator produced the same error and warning lists before and after transfer. Two tangent errors on one source file remained. Private character files and their generated motions are excluded.
+
+### Arm clearance
+
+For six files and three actions, we sampled every eighth frame and tested up to 320 forearm and hand edges on each side against skinned torso triangles. Before foot locking, the number of arm samples with at least one intersection fell from 224 to 108 out of 540. The total number of crossing edges fell from 4,599 to 3,136. One file still had hits in 82 of 90 samples. Its wave got worse, from 936 to 980 crossing edges. Wrist displacement from the previous pass averaged 4.0 cm. These sparse triangle checks are separate from the solver's approximate contact counters.
+
+### Ranking and editing
+
+A model trained on 1,458 automatic sole comparisons selected the lowest-drift take in 29 of 42 four-seed groups. The default rule found 33, and selecting by the joint marker alone found 27. The learned score and default rule chose the same take in 34 groups. Average sole drift was 1.028 and 1.038 cm/s respectively. The 56 saved clips were reused on three other characters. Training used no human votes. The standard rule remains the default.
+
+For editable Rigify output we compared 19 deformation joint positions per frame on two 120-frame walks, after reopening the .blend copies. Maximum hand and foot error was below 0.19 mm. On the full Human rig one knee differed by 33.22 mm in IK. Unity 6000.7.1f1 sampled 124 directed walk transfers between different avatar families across 12 FBX imports. The 14,880 poses had finite values. Neither check covers all actions or gameplay behavior.
+
+## Earlier study on 13 files
+
+The following measurements and charts describe earlier versions of the correction algorithms. Rerunning the current exporter will produce different values.
 
 Kimodo MLX 0.3.0 · Apple M4 Max, 48 GiB · Blender 5.3 · Python 3.12 · MLX 0.32.5
 

@@ -9,7 +9,9 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen --prompt "A person w
 
 Bundle named actions with `--actions`, rank consecutive seeds with `--best-of` and create loops in place or with travel on the hips. See the [example JSON](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/examples/game-actions.json).
 
-On 13 files and 20 motions, `--foot-lock --stabilize --smooth` reduced mean contact speed from 5.03 to 2.71 cm/s versus raw export. Blender 5.3 measured no frames deeper than 1 cm below rest height across 31,200 frames in the final pass. Eight files share one skeleton. [Character setup](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#animate-a-character) · [Charts and measurements](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
+Experimental character tools include editable Rigify controls, Unity Humanoid and source skeleton FBX, VRM humanoid maps, a local action editor and partial PMX and SMPL import. See [coverage by format](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/docs/USAGE.md#other-skeletal-conventions).
+
+Across 660 matched transfers with Foot Lock, stabilization and smoothing, mean sole slip fell from 4.48 to 1.67 cm/s. Median transfer time increased from 41 to 68 ms. A separate set of 39 project characters added 117 exports. [Charts and measurements](https://github.com/ch1ppyone/kimodo-mlx/blob/v0.3.0/reports/characters/README.md)
 
 ## Install the wheel
 

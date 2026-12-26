@@ -57,6 +57,7 @@ public static class KimodoHumanoid
     static void ContactPose(GameObject model, ModelImporter importer, ref HumanDescription description)
     {
         importer.importBlendShapes = true;
+        importer.isReadable = true;
         importer.resampleCurves = true;
         importer.animationCompression = ModelImporterAnimationCompression.Off;
         var clips = importer.clipAnimations;

@@ -138,6 +138,20 @@ Each set pairs a plain run with a scripted `OnAnimatorIK` pass. The latter moved
 
 A separate fresh import ran 180 frames through Unity's own update loop at a simulated 60 Hz. The robe character went from run to walk with both IK paths enabled, 17 transition frames and zero measured dips. This last check measured floor clearance only. These tests cover level ground and the specified motions. They do not establish collision-free playback for arbitrary avatars, transition phases, terrain or game logic.
 
+### Humanoid transfer, slopes and steps
+
+Five different characters supplied a walk and a run each. With [the transfer or ground options](../../docs/USAGE.md#humanoid-contacts-in-unity) enabled, we tested all 20 directed transfers on level ground. On each of four surfaces we ran all 25 source and receiver combinations. The slopes were ±12° and the stairs used 10 cm rises and 32 cm treads, built from BoxColliders. A separate mesh checker compared vertices against the analytic surface, tested triangle edges across risers and counted crossings in 16 region pairs.
+
+| Unity 6000.7.1f1 Play Mode at 60 Hz | Scenarios | Poses | Crossings | Below surface including edges | Median pass time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Other Avatar, flat | 40 | 9,560 | 0 | 0 | 1.08 ms |
+| Original Avatar, stairs and slopes | 40 | 9,560 | 0 | 0 | 0.50 ms |
+| Other Avatar, stairs and slopes | 160 | 38,240 | 0 | 0 | 1.58 ms |
+
+The previous flat-floor component had 6,893 crossing poses on those same 40 level transfers. When used unchanged on the 40 original-Avatar terrain scenarios, it put shoe vertices below the surface in 5,166 poses, rising to 5,169 with edge checks. The new options target clearance. In 542 of 23,900 stair poses the nearest measured shoe vertex was over 30 mm above its tread, with a maximum of 96.51 mm. A triangle edge or other part of the mesh can support the pose. Peak hip movement reached 147.11 mm in one frame including forward travel. Expect uneven motion on stairs. This is a visual correction to the skeleton. The game controls root height and collision physics.
+
+These 57,360 fixed-step samples use root motion with state Foot IK off. Timings are medians of scenario means in headless Editor, including dispatch and excluding verification. Each character had one skinned mesh. The tests reuse motions and do not establish continuous clearance or cover arbitrary outfits. In a separate Unity update-loop check, three transfers ran for 180 frames each with Foot IK and scripted IK enabled. A 0.30 s run-to-walk fade produced 17 transition frames per character. We measured zero crossing or below-surface frames across an ascent, a descent and an uphill ramp.
+
 ### Contact, posture and strike checks
 
 ![Drift before and after transfer corrections, and keys with sampled crossings](transfer.svg)

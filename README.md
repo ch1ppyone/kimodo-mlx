@@ -45,7 +45,7 @@ kimodo-mlx animate --character hero.glb --text-encoder qwen \
   --foot-lock --name Greeting --output greeting.glb
 ~~~
 
-**Foot contact in Unity.** With `--foot-lock`, the exporter checks the moving soles between frames and can add height keys at 120 Hz. For playback on the same model use [Configure Generic](docs/USAGE.md#rigify-vrm-and-unity-humanoid). For Unity Humanoid on the same character, [create a calibrated clip](docs/USAGE.md#humanoid-contacts-in-unity) and add KimodoContacts to the Animator. [See the Play Mode results](reports/characters/README.md#humanoid-contacts-and-play-mode).
+**Foot contact in Unity.** With `--foot-lock`, the exporter checks the moving soles between frames and can add height keys at 120 Hz. For playback on the same model use [Configure Generic](docs/USAGE.md#rigify-vrm-and-unity-humanoid). For Unity Humanoid, [create a calibrated clip](docs/USAGE.md#humanoid-contacts-in-unity) and add KimodoContacts to the Animator. Try **Adapt Avatar** for walks and runs on a different rig and **Ground Layers** for steps and slopes. Both options are experimental. [See the Play Mode results](reports/characters/README.md#humanoid-contacts-and-play-mode).
 
 **Experimental character tools** include editable Rigify FK and IK, Unity Humanoid FBX export, VRM maps and partial PMX and SMPL support. See [verified inputs and known limits](docs/USAGE.md#other-skeletal-conventions). Open the [action editor](examples/action-editor.html) locally to prepare a JSON pack and CLI command.
 
